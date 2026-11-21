@@ -1,0 +1,531 @@
+
+\section{Introduction}
+Parametric building energy simulations are helpful in the optimization of building design parameters. If the number of variables is large, then a large number of combinations will need to be simulated and analyzed. Analyzing a large output data and converting it to decisions is always a difficult task and requires expertise. Machine Learning (ML) techniques can be used to interpret a large amount of data.In this chapter, a method is proposed that is based on identifying clusters bound by axis-aligned hyper-rectangles (AAHR) because hyper-rectangle boundaries can be easily described with simple rules.
+
+
+\section{Problem statement}
+From any parametric run of $n$ variables with $m$ values for each variable, we get $S=m^n$ number of simulations known as the design space. These n variables are also referred to as dimensions or features. For each simulation, there is an output known as $E$. Out of these $S$ solutions, based on the value of $E$, we select $R$ number of solutions, where $R<S$. We need to cluster $R$ solutions into $k$ clusters ($k$ is not known) such that each cluster can be explained. 
+Suppose, we have data with n features, then we need to find clusters in the data such that:
+
+
+ 
+
+ 
+\begin{enumerate} 
+\item	They are easily explainable using the following types of expressions: \\
+${a_1\leq feature_1\leq b_1, a_2 \leq feature_2 \leq b_2, and~ a_n \leq feature_n \leq b_n}$ \\
+(clusters are shown in Figure \ref{fig:1b}, where clustering is applied to data as shown in Figure \ref{fig:1a}). 
+\item	A priori, it is not known how many clusters are in space and need to be discovered. 
+\item	The clusters can overlap.
+\item	Some data points may not belong to any cluster.
+\item	The clusters have to be ranked based on the size. 
+\item	The clusters should be selected above a user given threshold.
+\end{enumerate}
+There are two ways to calculate the size of the clusters: 
+
+\begin{itemize}
+\item	Based on the volume of the cluster. 
+\item	Based on the number of points in each cluster.
+\end{itemize}
+Figure \ref{fig:1a} shows the example space ($R$), where clusters need to be identified.
+
+%#################################
+
+\begin{figure}
+\begin{subfigure}{0.45\textwidth}
+\includegraphics[width=\linewidth]{Figure/Fig1.jpg}
+\caption{Data points in R.} \label{fig:1a}
+\end{subfigure}
+\hspace*{\fill} % separation between the subfigures
+\begin{subfigure}{0.45\textwidth}
+\includegraphics[width=\linewidth]{Figure/Fig2.jpg}
+\caption{Describable Clusters in R data points} \label{fig:1b}
+\end{subfigure}
+
+\caption{Data points in $R$ and Describle Clusters}
+\label{fig:4-1} \label{fig:1}
+\end{figure}
+
+
+
+%##################################3
+
+%\begin{figure} 
+%\begin{center}
+%\begin{minipage}{16pc}
+%\includegraphics[width=25pc]{Figure/Fig1.jpg}
+%\end{center}
+%\caption{\label{label1}Data points in R.}
+%\end{minipage}\hspace{2pc}%
+%\end{figure}
+
+%############ Figure 1(b)##############
+
+%\begin{figure}
+%\begin{center}
+%\begin{minipage}{16pc}
+%\includegraphics[width=25pc]{Figure/Fig2.jpg}
+%\end{center}
+%\caption{\label{label2}Describable Clusters in R data points.}
+%\end{minipage} 
+%\end{figure}
+
+
+
+\section{Conventional clustering algorithms}
+
+Conventional clustering algorithms were applied to see if they satisfy the requirements given in the problem statement. The following sections give the clusters when K-Means, Density-Based Spatial Clustering of Applications with Noise (DBSCAN), and Expectation Maximization (EM) clustering are applied. All these clustering techniques were applied to the same dataset, as shown in Figure \ref{fig:1a}.
+
+\subsection{K-Means}
+K-means clustering \cite{Macqueen1967} aims at dividing $n$ observations into $k$ clusters, where each observation belongs to the cluster with the nearest mean.
+
+Given an initial set of $k$ means $m_1^{(1)},\ldots,m_k^{(1)}$, the algorithm proceeds by alternating between two steps.
+
+\noindent\textbf{Assignment step:} Assign each observation to the cluster whose mean has the least squared Euclidean distance; this is intuitively the ``nearest'' mean.
+
+\begin{equation}
+S_i^{(t)} = \left\{ x_p : \left\| x_p - m_i^{(t)} \right\|^2 \leq \left\| x_p - m_j^{(t)} \right\|^2 \; \forall j, 1 \leq j \leq k \right\}
+\label{eq:kmeans_assign}
+\end{equation}
+
+where each $x_p$ is assigned to exactly one $S^{(t)}$, even if it could be assigned to two or more of them.
+
+\noindent\textbf{Update step:} Calculate the new means to be the centroids of the observations in the new clusters.
+
+\begin{equation}
+m_i^{(t+1)} = \frac{1}{\left| S_i^{(t)} \right|} \sum_{x_j \in S_i^{(t)}} x_j
+\label{eq:kmeans_update}
+\end{equation}
+
+The algorithm has converged when the assignments no longer change.
+
+K-Means clustering is applied to the same dataset as shown in Figure \ref{fig:1a}, and clusters generated are shown in Figure \ref{fig_KM}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=30pc]{Figure/Kmeans2.jpg}
+\end{center}
+\caption{Clustering with K-Means method.}
+\label{fig:4-2}
+\label{fig_KM}
+\end{figure}
+
+\subsection{EM Clustering}
+Expectation Maximisation (EM) \cite{Dempster1977} is an iterative process that begins with a ``naive'' or random initialisation and then alternates between the expectation and maximisation steps until the algorithm reaches convergence. The EM clustering algorithm computes probabilities of cluster memberships based on a probability distribution. This clustering algorithm maximises the overall probability or likelihood of the data, given the (final) clusters.
+
+Given the statistical model which generates a set $X$ of observed data, a set of unobserved latent data or missing values $Z$, and a vector of unknown parameters $\theta$, along with a likelihood function $L(\theta; X, Z)$, the maximum likelihood estimate (MLE) of the unknown parameters is determined by maximising the marginal likelihood of the observed data.
+
+\begin{equation}
+L(\theta; X) = p\left( X \mid \theta \right) = \int p\left( X, Z \mid \theta \right) dZ
+\label{eq:em_mle}
+\end{equation}
+
+The EM algorithm seeks to find the MLE of the marginal likelihood by iteratively applying these two steps:
+
+\noindent\textbf{Expectation step (E step):}
+
+\begin{equation}
+Q\left( \theta \mid \theta^{(t)} \right) = E_{Z \mid X, \theta^{(t)}} \left[ \log L(\theta; X, Z) \right]
+\label{eq:em_estep}
+\end{equation}
+
+Define $Q\left( \theta \mid \theta^{(t)} \right)$ as the expected value of the log likelihood function of $\theta$, with respect to the current conditional distribution of $Z$ given $X$ and the current estimates of the parameters $\theta^{(t)}$.
+
+\noindent\textbf{Maximization step (M step):}
+
+\begin{equation}
+\theta^{(t+1)} = \arg\max_{\theta} Q\left( \theta \mid \theta^{(t)} \right)
+\label{eq:em_mstep}
+\end{equation}
+
+Find the parameters that maximise this quantity.
+
+EM clustering is applied to the same dataset as shown in Figure \ref{fig:1a}, and clusters generated are shown in Figure \ref{fig_EM}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=20pc]{Figure/2018-12-20_11-24-52.jpg}
+\end{center}
+\caption{Clustering with EM method.}
+\label{fig:4-3}
+\label{fig_EM}
+\end{figure}
+
+\subsection{DBSCAN}
+Density-based spatial clustering of applications with noise \cite{Ester1996} finds core samples of high density and expands clusters from them. This algorithm is suitable for data with clusters of similar density. The key idea of the DBSCAN algorithm is that for each point of a cluster, the neighbourhood of a given radius has to contain at least a minimum number of points.
+
+\begin{itemize}
+\item $\varepsilon$-Neighbourhood -- objects within a radius of $\varepsilon$ from an object.
+\item ``High density'' -- the $\varepsilon$-neighbourhood of an object contains at least \textit{MinPts} objects.
+\end{itemize}
+
+DBSCAN clustering is applied to the same dataset as shown in Figure \ref{fig:1a}, and clusters generated are shown in Figure \ref{fig_DBSCAN}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=20pc]{Figure/2018-12-20_11-22-18.jpg}
+\end{center}
+\caption{Clustering with DBSCAN method.}
+\label{fig:4-4}
+\label{fig_DBSCAN}
+\end{figure}
+
+\section{Explainable clustering}
+
+An explainable AI is an artificial intelligence whose actions can be easily understood by humans \cite{ref1}. An essential criterion for their explanation is that they must be interpretable. There are several AI methods that can generate rules that are humanly describable, such as Decision Tree (Kulesza et al.) \cite{Kulesza2013}, Association rules (Duling) \cite{Duling2017}, Dirichlet multinomial mixture (Yin \& Wang) \cite{Yin2014}, and evolutionary algorithms (Carter \& Levine) \cite{Carter2007}. One of the methods for explainable clustering is identifying axis aligned hyper rectangles (AAHR) in the data (Gao) \cite{Gao2007}. Generally, hyper-rectangle boundaries can be easily described with simple rules and are easily understandable. AAHR clustering is applied to the same dataset, as shown in Figure \ref{fig:1a}, and clusters generated are shown in Figure \ref{fig_Descriable}.
+
+Rules generated from this method are as follows:
+
+\noindent\textbf{One-variable rules}
+\begin{enumerate}
+\item $feature_1$: range 2 to 4; size: 54 square units
+\item $feature_1$: range 11 to 12; size: 36 square units
+\item $feature_2$: range 15 to 17; size: 54 square units
+\end{enumerate}
+
+\noindent\textbf{Two variable rules}
+\begin{enumerate}[resume]
+\item $feature_1$: range 6 to 8 and $feature_2$: range 6 to 10; size: 8 square units
+\end{enumerate}
+
+Furthermore, rules 1 and 2 can be combined as follows:
+\begin{itemize}
+\item $feature_1$: range 2 to 7 and 11 to 12
+\end{itemize}
+
+%##############Figure Explainable clusters
+\begin{figure}
+\begin{center}
+\includegraphics[width=25pc]{Figure/Fig2.jpg}
+\end{center}
+\caption{Describable clusters in $R$ data points.}
+\label{fig:4-5}
+\label{fig_Descriable}
+\end{figure}
+
+\section{Comparison of clustering techniques}
+It can be seen from Figures \ref{fig_KM}, \ref{fig_EM} and \ref{fig_DBSCAN} that conventional clustering algorithms are unable in providing clusters that are easily explainable. Distance-based clustering methods are unable to extract simple rules from the underlying commonalities in each cluster, whereas explainable clustering can be used where cluster commonalities are easily communicated to users as simple rules. The comparisons of different clustering techniques are shown in Table \ref{table:comparison}. 
+
+\begin{center}
+\begin{table}[h]
+\caption{Comparison of clustering techniques.}
+\label{tab:4-1}
+\label{table:comparison}
+%\footnotesize\rm
+\centering
+\begin{tabular}{lcccc}
+\br
+Feature                                                                               & K-Means & DBSCAN & EM  & AAHR\\
+\br
+\begin{tabular}[c]{@{}l@{}}Need to pre-define\\   the number of clusters\end{tabular} & Yes     & No     & Yes & No   \\
+\begin{tabular}[c]{@{}l@{}}Output\\   clusters overlap\end{tabular}                   & No      & No     & Yes & Yes  \\
+\begin{tabular}[c]{@{}l@{}}Each point\\   belongs to some cluster\end{tabular}        & Yes     & No     & Yes & No   \\
+Humanly describable                                                                   & No      & No     & No  & Yes\\
+\br
+
+\end{tabular}
+\end{table}
+\end{center}
+
+
+\section{Algorithms for finding Axis Aligned Hyper Rectangles}
+Axis-parallel hyper-rectangles provide interpretable generalizations for multi-dimensional data points with numerical attributes~\cite{Gao2007}. Gao \cite{Gao2007} proposed a novel rectangle-based rule learning approach that finds rule sets with small cardinality. Algorithm~\ref{algo:strategies} shows the steps to find axis aligned hyper-rectangles.
+
+\begin{algorithm}[H]
+\KwIn{A data file containing all energy simulation results}
+\KwOut{List of strategies}
+\BlankLine
+\emph{Read the data from the input file containing all simulation results}\;
+\emph{Initialize parameterlist with list of variables from the input data}\;
+\BlankLine
+\emph{Initialize $threshold$ for energy}\;
+\For{read all rows in csv}{
+  \eIf{energy $<$ threshold}{
+    update value $\gets$ true\;
+  }{
+    update value $\gets$ false\;
+  }
+}
+\For{$i \gets parameterlist$}{
+  $uniqueList \gets$ unique $i$\;
+  \For{$j \gets uniqueList$}{
+    \emph{Initialize $count = 0$}\;
+    \For{read all rows}{
+      \If{value == false}{
+        $count = count + 1$\;
+      }
+    }
+    \If{$count = 0$}{
+      \emph{append $i$,$j$ to singlevariable list}\;
+    }
+  }
+}
+\Return{singlevariable list}\;
+\caption{Algorithm to find strategies from the energy simulation data}
+\label{algo:strategies}
+\end{algorithm}
+
+Algorithm~\ref{algo:strategies} is not suitable for high dimensional data. For high dimensional data, a faster algorithm is required. Ordonez et al. \cite{Ordonez1999} presented a clustering algorithm to discover low and high-density hyper-rectangles in subspaces of multidimensional data for data mining applications. Eckstein et al.~\cite{Eckstein2002} presented an algorithm to find maximum box (containing a maximum number of points) and showed its application in data science. Dumitrescu and Jiang \cite{Dumitrescu2016} provided an algorithm for finding the size of the maximal empty hyper-rectangles. Lemley et al.~\cite{Lemley2017} provided an algorithm for finding hyper-rectangles in high dimensional data that runs in polynomial time with respect to the number of dimensions. This algorithm discovers large empty holes in the dataset, and the same can be utilized to find AAHR. We have used the algorithm developed by Lemley et al.~\cite{Lemley2017} in this chapter, which can provide easily understandable rules from the parametric building energy simulation data. 
+
+\section{Case studies}
+A building energy simulation model is prepared and simulated for five locations: London, New Delhi, San Francisco, Singapore, and Abu Dhabi. Building simulation model fixed parameters are provided in Table \ref{table:fixedinput}. Energy simulations have been performed in EnergyPlus v8.6. Input variable building parameters for the case study are provided in Table \ref{table:inputs}.
+
+%table4
+
+\begin{center}
+\begin{table}[h]
+\caption{Building model fixed parameters.}
+\label{table:fixedinput}
+\label{tab:4-4}
+%\footnotesize\rm
+\centering
+\begin{tabular}{ll}
+\br
+
+Component & Value
+\\\br
+Building Dimensions &	20 m x 20 m five zones \\
+Roof U factor	&3.911 W/m$^2$.K\\
+Lighting Power Density (LPD)&	9 W/m$^2$\\
+Daylight controls	&In all perimeter spaces \\
+Equipment Power Density (EPD)&	10 W/m$^2$\\
+Occupancy &	10 m$^2$ /person \\
+HVAC type	&IdealLoadsAirSystem\\
+Cooling set point	& \SI{24}{\celsius} \\
+Heating set point	&\SI{20}{\celsius} \\
+Schedule&	Office, 9 AM to 6 PM\\
+\\\br
+\end{tabular}
+\end{table}
+\end{center}
+%table 2
+
+
+\begin{center}
+\begin{table}[h]
+\caption{Input variable parameters for the case study.}
+\label{tab:4-2}
+\label{table:inputs}
+%\footnotesize\rm
+\centering
+\begin{tabular}{lrrr}
+\br
+Parameter & Min & Max & No. of values \\
+
+%\begin{tabular}[c]{@{}l@{}}No.\\   of values\end{tabular} \\
+
+\br
+Window to Wall Ratio (WWR) (\%) & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{80} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{16} \\
+Wall Insulation (W\_Insu) thickness (mm) & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{125} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{6} \\
+Overhang Profile Angle (OPA) (Degree)    & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{45} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{9} \\
+Glass ID (G\_ID) (Refer Table \ref{table:glass})         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{6} \\
+\br
+
+
+
+\end{tabular}
+\end{table}
+\end{center}
+
+%table3
+
+\begin{center}
+\begin{table}[h]
+\caption{Glazing parameters for the case study.}
+\label{tab:4-3}
+\label{table:glass}
+%\footnotesize\rm
+\centering
+\begin{tabular}{llcrr}
+\br
+G\_ID & Pane & \begin{tabular}[c]{@{}l@{}}U-value\\   (W/m$^2$.K)\end{tabular} & SHGC & VLT  \\
+\br
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{1} & Single        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{6.2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.80} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.80} \\
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{2} & Single        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{5.6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.66} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.65} \\
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{3} & Triple        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.62} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.73} \\
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{4} & Single        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{5.6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.40} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.33} \\
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{5} & Double        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{1.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.27} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.49} \\
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{6} & Double        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{1.8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.18} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.32} \\
+\br
+\end{tabular}
+\end{table}
+\end{center}
+
+
+
+
+
+Locations selected are in different climatic zones (ASHRAE 90.1 2016)\cite{ASHRAE9012016} —Singapore (0A, extremely hot and humid), Abu Dhabi (0B, extremely hot and dry), New Delhi (1B, very hot and dry), San Francisco (3C, warm marine), and London (4A, mixed humid).
+Equation \ref{eq:1}  is used to find the threshold energy value to find low energy solutions. \\
+
+\begin{equation} \label{eq:1}
+Cut~off~Energy=Min Energy+(Max Energy - Min Energy)\times 20\% 
+\end{equation}
+
+
+\subsection[Integration of Lemley et al. algorithm for finding strategies]{Integration of Lemley et al.\ \cite{Lemley2017} algorithm for finding strategies}
+
+%4.7.1        Integration of Lemley et al. [149] algorithm for finding strategies
+To use the algorithm developed by Lemley et al. for finding strategies, the data needs to fetch from the database based on cutoff range and request id. Steps to use the algorithm are shown in Figure~\ref{fig:4-6}.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=25pc]{figures/4_6.png}
+\end{center}
+\caption{Steps to use Lemley et al.\ \cite{Lemley2017} algorithm for finding strategies}
+\label{fig:4-6}
+\end{figure}
+
+ 
+
+One change has been made in the code (\texttt{attamptverify.cpp}) \cite{holesindata} to read the delimiter as a comma instead of a space.
+
+\begin{verbatim}
+int main(int argc, char *argv[]){
+
+    string filename = "cavRigPDBMetrics.txt";
+    int stopcondition = 100;
+    string delimiter = ",";  // Delimiter is changed to comma
+    int strategy = 1;
+
+    if (argc > 1){
+        filename = argv[1];
+        cout << "filename" << filename;
+    }
+    if (argc > 2){
+        stopcondition = stoi(argv[2]);
+    }
+    if (argc > 3)
+    {
+        delimiter = argv[3];
+    }
+    if (argc > 4)
+    {
+        strategy = stoi(argv[4]);
+    }
+\end{verbatim}
+
+Sample input data for the Lemley et al.\ algorithm -- \texttt{test3DWithHoles.csv}
+
+\begin{verbatim}
+0, 0, 0,
+0, 0, 1,
+0, 0, 2,
+0, 0, 3,
+0, 1, 0,
+0, 1, 1,
+0, 1, 2,
+0, 1, 3,
+0, 2, 0,
+0, 2, 1,
+0, 2, 2,
+0, 2, 3,
+\end{verbatim}
+
+Each row of input data has three coordinates ($x$, $y$, $z$). When this input data is processed with the algorithm, it generates empty rectangles as shown in Figure~\ref{fig:4-7}.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=25pc]{figures/4_7.png}
+\end{center}
+\caption{Execution of code on Linux terminal}
+\label{fig:4-7}
+\end{figure}
+
+\subsection{Results and discussions}
+Strategies that were identified by the algorithm for all the mentioned cities are shown in Tables~\ref{tab:4-5} to~\ref{tab:4-8}. We can see that clusters are now describable in terms of rules; for example, single-variable rule chooses WWR 5\% to 20\% for San Francisco. Such rules are easily understandable. 
+It was found that single-variable rules have been identified for San Francisco only, which has a warm marine climate. For all the other cities, there are no single-variable rules for the given set of inputs, and restriction on at least two variables needs consideration. 
+
+\begin{center}
+\begin{table}[h]
+\centering
+\caption{Strategies identified for San Francisco}
+\label{tab:4-5}
+\label{table:SFO}
+%\arrayrulecolor{black}
+\begin{tabular}{!{\color{black}\vrule}l!{\color{black}\vrule}l!{\color{black}\vrule}} 
+\hline
+Restriction                      & Design Freedom                             \\ 
+\hline
+WWR 5\% to 20\%                  & G\_ID: Any, OPA: Any, W\_Insu: Any         \\ 
+\hline
+G\_ID 6                          & WWR: Any, OPA: Any, W\_Insu: Any           \\ 
+\hline
+WWR 5\% to 35\% AND G\_ID 4 to 6 & \multirow{2}{*}{OPA: Any, W\_Insu: Any}    \\ 
+\cline{1-1}
+WWR 5\% to 50\% AND G\_ID 5 to 6 &                                            \\ 
+\hline
+WWR 5\% to 30\% AND OPA 30 to 45 & \multirow{2}{*}{G\_ID: Any, W\_Insu: Any}  \\ 
+\cline{1-1}
+WWR 5\% to 35\% AND OPA 40 to 45 &                                            \\ 
+\hline
+G\_ID 4 to 6 AND OPA 30 to 45    & WWR: Any, W\_Insu: Any                     \\
+\hline
+\end{tabular}
+%\arrayrulecolor{black}
+\end{table}
+
+\end{center}
+
+The results for San Francisco are shown in Table \ref{table:SFO}. It can be seen that a low WWR is one of the strategies for designing an efficient building. If WWR is restricted to 20\%, all other studied parameters can be chosen in any range, and the building energy consumption will still lie in the lowest 20\% range. Another variable strategy concerns choosing a high-performance glass ($G\_ID$ 6). Two variable strategies are low to medium WWR with a high-performance glass and low to medium WWR with a large overhang. Also, for $G\_ID$ 4 to 6, large overhang is the restriction. \\
+
+For New Delhi and Singapore, the results are shown in Table \ref{table:NewDelhi}. It can be seen that for New Delhi, strategies are low to medium WWR with a high-performance glass and low to medium WWR with a large overhang. Also, for WWR in a 5\%--15\% range, there is need of a 50 mm to 125 mm insulation to keep the building energy consumption in its lowest 20\% range. For Singapore, the strategies are low to medium WWR with high-performance glass and low to medium WWR with a large overhang. Also, for a WWR in the 5\%--15\% range, there is need of a 50 mm to 125 mm insulation to keep the building energy consumption in its lowest 20\% range. The results for London are shown in Table \ref{table:London}, and it can be seen that if WWR is kept between 10\% and 15\%, then there is a need for a 100 mm to 125 mm external wall insulation. If the WWR requirements in the building are 25\%, then the external wall insulation needs to be 125 mm. It can be seen from Table~\ref{tab:4-8} that strategies for Abu Dhabi are low to medium WWR with a high-performance glass and low to medium WWR with a large overhang. Also, for WWR in a 5\%--15\% range, there is need of a 50 mm to 125 mm insulation to keep the building energy consumption in its lowest 20\% range.
+
+
+
+% Table for New Delhi
+
+% \usepackage{multirow}
+% \usepackage{colortbl}
+
+
+\begin{center}
+\begin{table} [h]
+\caption{Strategies identified for New Delhi and Singapore.}
+\label{tab:4-6}
+\label{table:NewDelhi}
+\begin{tabular}{|l|l|l|}
+\hline
+Restrictions in New Delhi                                                                                    & Restrictions in Singapore                                                                    & Design Freedom                                                                        \\ \hline
+\begin{tabular}[c]{@{}l@{}}WWR 5\% to 60\% \\ AND G\_ID 6\end{tabular}                                       & \begin{tabular}[c]{@{}l@{}}WWR 15\% to 30\% \\ AND G\_ID 5 to 6\end{tabular}                 & \multirow{3}{*}{\begin{tabular}[c]{@{}l@{}}OPA: Any\\   W\_Insu: Any\end{tabular}}    \\ \cline{1-2}
+\begin{tabular}[c]{@{}l@{}}WWR 5\% to 35\% \\ AND G\_ID 5 to 6\end{tabular}                                  & \multirow{2}{*}{\begin{tabular}[c]{@{}l@{}}WWR 15\% to 55\% \\ AND\\   G\_ID 6\end{tabular}} &                                                                                       \\ \cline{1-1}
+\begin{tabular}[c]{@{}l@{}}WWR 5\% to 10\% \\ AND G\_ID 3 to 6\end{tabular}                                  &                                                                                              &                                                                                       \\ \hline
+\multirow{2}{*}{\begin{tabular}[c]{@{}l@{}}WWR 5\% to 15\% \\ AND OPA 40 to 45\end{tabular}}                 & \begin{tabular}[c]{@{}l@{}}WWR 5\% to 10\% \\ AND OPA 20 to 45\end{tabular}                  & \multirow{2}{*}{\begin{tabular}[c]{@{}l@{}}G\_ID:  Any\\   W\_Insu: Any\end{tabular}} \\ \cline{2-2}
+                                                                                                             & WWR 15\% AND OPA 45                                                                          &                                                                                       \\ \hline
+\multirow{2}{*}{\begin{tabular}[c]{@{}l@{}}G\_ID 5 to 6 \\ AND OPA 35 to 45\end{tabular}}                    & \begin{tabular}[c]{@{}l@{}}G\_ID 6 \\ AND OPA 15 to 45\end{tabular}                          & \multirow{2}{*}{\begin{tabular}[c]{@{}l@{}}WWR: Any\\   W\_Insu: Any\end{tabular}}    \\ \cline{2-2}
+                                                                                                             & \begin{tabular}[c]{@{}l@{}}G\_ID 5 \\ AND OPA 40 to 45\end{tabular}                          &                                                                                       \\ \hline
+\multirow{2}{*}{\begin{tabular}[c]{@{}l@{}}WWR 5\% to 15\% \\ AND W\_Insu \\   50 mm to 125 mm\end{tabular}} & \begin{tabular}[c]{@{}l@{}}WWR 5\% to 10\% \\ AND W\_Insu 50 mm to 125 mm\end{tabular}       & \multirow{2}{*}{\begin{tabular}[c]{@{}l@{}}OPA: Any\\   G\_ID:  Any\end{tabular}}     \\ \cline{2-2}
+                                                                                                             & \begin{tabular}[c]{@{}l@{}}WWR 15\% \\ AND W\_Insu 75 mm to 125 mm\end{tabular}              &                                                                                       \\ \hline
+\end{tabular}
+\end{table}
+\end{center}
+
+
+
+
+The results presented in Tables 5-7 illustrate the method presented in the paper. However, in practice, the allowed ranges for key variables need to be chosen to suit the type of building being defined. For example WWR$<$20\% is only applicable to particular building types, e.g. big box retail, warehouses and prisons.
+
+\begin{center}
+\begin{table}[h]
+\caption{Strategies identified for Abu Dhabi and London.}
+\label{tab:4-8}
+\label{table:London}
+\begin{tabular}{|l|l|l|}
+\hline
+Restriction for Abu Dhabi                                                                                    & Restriction for London                                                                    & Design Freedom                                                                     \\ \hline
+\begin{tabular}[c]{@{}l@{}}WWR 10\% to 30\% \\ AND G\_ID 5 to 6\end{tabular}                                 & Rules were not found                                                                      & \multirow{2}{*}{\begin{tabular}[c]{@{}l@{}}OPA: Any\\   W\_Insu: Any\end{tabular}} \\ \cline{1-2}
+\begin{tabular}[c]{@{}l@{}}WWR 5\% to 20\% \\ AND G\_ID 3\end{tabular}                                       & Rules were not found                                                                      &                                                                                    \\ \hline
+\begin{tabular}[c]{@{}l@{}}WWR 5\% to 15\% \\ AND OPA 40 to 45\end{tabular}                                  & Rules were not found                                                                      & \begin{tabular}[c]{@{}l@{}}G\_ID:\\   Any, W\_Insu:\\   Any\end{tabular}           \\ \hline
+G\_ID 6 AND OPA 25 to 45                                                                                     & Rules were not found                                                                      & \multirow{2}{*}{WWR: Any, W\_Insu: Any}                                            \\ \cline{1-2}
+G\_ID 5 AND OPA 40 to 45                                                                                     & Rules were not found                                                                      &                                                                                    \\ \hline
+\multirow{2}{*}{\begin{tabular}[c]{@{}l@{}}WWR 5\% to 15\% \\ AND W\_Insu \\   50 mm to 125 mm\end{tabular}} & \begin{tabular}[c]{@{}l@{}}WWR 10\% to 15\% AND\\   W\_Insu 100 mm to 125 mm\end{tabular} & \multirow{2}{*}{OPA: Any, G\_ID: Any}                                              \\ \cline{2-2}
+                                                                                                             & \begin{tabular}[c]{@{}l@{}}WWR 25\% AND\\   W\_Insu 125 mm\end{tabular}                   &                                                                                    \\ \hline
+\end{tabular}
+\end{table}
+\end{center}
+
+
+\section{Summary}
+We have used AAHR to find out strategies from parametric building energy simulation data. These strategies are easy to understand, as they have been written down in form of rules. A building energy simulation model has been developed and simulated for five cities in different climates. The strategies identified for all the five cities have been discussed in this chapter. We have shown that AAHR is the effective clustering technique for building energy simulation data to produce \textit{humanly explainable rules} -- design strategies. There are possibly other clustering methods that are need of further investigation and research. 
+
+

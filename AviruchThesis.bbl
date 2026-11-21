@@ -1,0 +1,1260 @@
+\begin{thebibliography}{100}
+\providecommand{\url}[1]{#1}
+\csname url@rmstyle\endcsname
+\providecommand{\newblock}{\relax}
+\providecommand{\bibinfo}[2]{#2}
+\providecommand\BIBentrySTDinterwordspacing{\spaceskip=0pt\relax}
+\providecommand\BIBentryALTinterwordstretchfactor{4}
+\providecommand\BIBentryALTinterwordspacing{\spaceskip=\fontdimen2\font plus
+\BIBentryALTinterwordstretchfactor\fontdimen3\font minus
+  \fontdimen4\font\relax}
+\providecommand\BIBforeignlanguage[2]{{%
+\expandafter\ifx\csname l@#1\endcsname\relax
+\typeout{** WARNING: IEEEtran.bst: No hyphenation pattern has been}%
+\typeout{** loaded for the language `#1'. Using the pattern for}%
+\typeout{** the default language instead.}%
+\else
+\language=\csname l@#1\endcsname
+\fi
+#2}}
+
+\bibitem{U.S.EnergyInformationAdministration2016}
+\BIBentryALTinterwordspacing
+{U.S. Energy Information Administration}, \emph{{International Energy Outlook
+  2016}}, 2016, vol. 0484(2016), no. May 2016. [Online]. Available:
+  \url{www.eia.gov/forecasts/ieo/pdf/0484(2016).pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{eia201706}
+\BIBentryALTinterwordspacing
+``{US Energy Inforamtion Administration}.'' [Online]. Available:
+  \url{https://www.eia.gov/tools/faqs/faq.php?id=86&t=1}
+\BIBentrySTDinterwordspacing
+
+\bibitem{AEO2018}
+\BIBentryALTinterwordspacing
+AEO, ``{Annual Energy Outlook 2018 with projections to 2050}, Tech. Rep.~8,
+  2018. [Online]. Available:
+  \url{https://www.eia.gov/outlooks/aeo/pdf/0383(2017).pdf%5Cnhttp://www.eia.gov/outlooks/aeo/pdf/0383(2017).pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{U.SEnergyInformationAdministration2016}
+\BIBentryALTinterwordspacing
+{U.S Energy Information Administration}, \emph{{International Energy Outlook
+  2016}}, 2016, vol. 0484, no. May. [Online]. Available:
+  \url{http://www.eia.gov/forecasts/ieo/world.cfm}
+\BIBentrySTDinterwordspacing
+
+\bibitem{global2030}
+\BIBentryALTinterwordspacing
+``{Global Construction 2030},'' Tech. Rep., nov 2010. [Online]. Available:
+  \url{www.globalconstruction2030.com http://arxiv.org/abs/1011.1669
+  http://dx.doi.org/10.1088/1751-8113/44/8/085201}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Rawal2014}
+R.~Rawal and Y.~Shukla, ``{Residential Buildings in India : Energy Use
+  Projections and Savings Potentials},'' \emph{Gbpn}, vol. 2030, no. September,
+  pp. 1193--1206, 2014.
+
+\bibitem{WorldBusinessCouncilforSustainableDevelopment2009}
+{World Business Council for Sustainable Development}, ``{Transforming the
+  Market: Energy Efficiency in Buildings},'' 2009.
+
+\bibitem{Soliman2017}
+\BIBentryALTinterwordspacing
+A.~M. Soliman, ``{Appropriate teaching and learning strategies for the
+  architectural design process in pedagogic design studios},'' \emph{Frontiers
+  of Architectural Research}, vol.~6, no.~2, pp. 204--217, 2017. [Online].
+  Available: \url{http://dx.doi.org/10.1016/j.foar.2017.03.002}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Stenqvist2003}
+J.~E. Stenqvist, ``{Design by Phases - Part 1},'' \emph{Plumbing Systems and
+  Design}, 2003.
+
+\bibitem{Aksamija2015}
+\BIBentryALTinterwordspacing
+A.~Aksamija, ``{A strategy for energy performance analysis at the early design
+  stage: predicted vs. actual building energy performance},'' \emph{Journal of
+  Green Building}, vol.~10, no.~3, pp. 161--176, 2015. [Online]. Available:
+  \url{http://www.journalofgreenbuilding.com/doi/10.3992/jgb.10.3.161}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Paulson1976}
+\BIBentryALTinterwordspacing
+B.~C. Paulson, ``{Design to Reduce Construction Costs},'' \emph{Journal of
+  Construction Division}, vol.~2, no.~04, p. 587, jun 1976. [Online].
+  Available: \url{http://cedb.asce.org/cgi/WWWdisplay.cgi?7078
+  http://www.tandfonline.com/doi/abs/10.1080/19397030902947041}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Young2005}
+N.~Young, ``{INTEROPERABILTY - A Growing Understanding and Momentum Update from
+  the United States},'' in \emph{International Conference for Government and
+  Industry}, no. June, Norway, 2005.
+
+\bibitem{Koenigsberger1974}
+O.~H. Koenigsberger, T.~G. Ingersoll, A.~Mayhew, and S.~V. Szokolay,
+  \emph{{Manual of Tropical Housing and Building: Climatic Design}}, 1974.
+
+\bibitem{Hong2000}
+T.~Hong, S.~K. Chou, and T.~Y. Bong, ``{Building simulation: An overview of
+  developments and information sources},'' \emph{Building and Environment},
+  vol.~35, no.~4, pp. 347--361, 2000.
+
+\bibitem{DOE}
+\BIBentryALTinterwordspacing
+DOE, ``{Buildign Energy Modelling}.'' [Online]. Available:
+  \url{https://www.energy.gov/eere/buildings/building-energy-modeling-0}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Hong2014}
+\BIBentryALTinterwordspacing
+T.~Hong, L.~Yang, D.~Hill, and W.~Feng, ``{Data and analytics to inform energy
+  retrofit of high performance buildings},'' \emph{Applied Energy}, vol. 126,
+  pp. 90--106, 2014. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.apenergy.2014.03.052}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Gustafsson2000}
+\BIBentryALTinterwordspacing
+S.-I. Gustafsson, ``{Optimisation and simulation of building energy systems},''
+  \emph{Applied Thermal Engineering}, vol.~20, no.~18, pp. 1731--1741, 2000.
+  [Online]. Available:
+  \url{http://www.sciencedirect.com/science/article/pii/S1359431100000041}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Kim1998}
+B.~S. Kim and L.~O. Degelman, ``{An interface system for computerized energy
+  analyses for building designers},'' \emph{Energy and Buildings}, vol.~27,
+  no.~1, pp. 97--107, 1998.
+
+\bibitem{Bogenstatter2000}
+\BIBentryALTinterwordspacing
+U.~Bogenst{\"{a}}tter, ``{Prediction and optimization of life-cycle costs in
+  early design},'' \emph{Building Research \& Information}, vol.~28, no. 5-6,
+  pp. 376--386, sep 2000. [Online]. Available:
+  \url{http://www.tandfonline.com/doi/full/10.1080/096132100418528}
+\BIBentrySTDinterwordspacing
+
+\bibitem{MendezEchenagucia2015}
+\BIBentryALTinterwordspacing
+T.~{M{\'{e}}ndez Echenagucia}, A.~Capozzoli, Y.~Cascone, and M.~Sassone, ``{The
+  early design stage of a building envelope: Multi-objective search through
+  heating, cooling and lighting energy performance analysis},'' \emph{Applied
+  Energy}, vol. 154, pp. 577--591, sep 2015. [Online]. Available:
+  \url{http://www.sciencedirect.com/science/article/pii/S030626191500553X
+  http://linkinghub.elsevier.com/retrieve/pii/S030626191500553X}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Petersen2010}
+\BIBentryALTinterwordspacing
+S.~Petersen and S.~Svendsen, ``{Method and simulation program informed
+  decisions in the early stages of building design},'' \emph{Energy and
+  Buildings}, vol.~42, no.~7, pp. 1113--1119, 2010. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.enbuild.2010.02.002}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Ren2013}
+J.~Ren, ``{High-Performance Building Design and Decision-Making Support for
+  Architects in the Early Design Phases},'' Ph.D. dissertation, The Royal
+  Institute of Technology, 2013.
+
+\bibitem{Marsh2016}
+\BIBentryALTinterwordspacing
+R.~Marsh, ``{LCA profiles for building components: strategies for the early
+  design process},'' \emph{Building Research \& Information}, vol.~44, no.~4,
+  pp. 358--375, 2016. [Online]. Available:
+  \url{http://www.scopus.com/inward/record.url?eid=2-s2.0-84946595135&partnerID=tZOtx3y1%5Cnhttp://www.tandfonline.com/doi/full/10.1080/09613218.2016.1102013}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Hemsath2013}
+\BIBentryALTinterwordspacing
+T.~L. Hemsath, ``{Conceptual energy modeling for architecture, planning and
+  design: Impact of using building performance simulation in early design
+  stages},'' \emph{Proceedings of BS 2013: 13th Conference of the International
+  Building Performance Simulation Association}, pp. 376--384, 2013. [Online].
+  Available:
+  \url{http://www.scopus.com/inward/record.url?eid=2-s2.0-84886645991&partnerID=tZOtx3y1}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Attia2012}
+\BIBentryALTinterwordspacing
+S.~Attia, E.~Gratia, A.~{De Herde}, and J.~L.~M. Hensen, ``{Simulation-based
+  decision support tool for early stages of zero-energy building design},''
+  \emph{Energy and Buildings}, vol.~49, pp. 2--15, 2012. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.enbuild.2012.01.028}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Kreiner2015}
+\BIBentryALTinterwordspacing
+H.~Kreiner, A.~Passer, and H.~Wallbaum, ``{A new systemic approach to improve
+  the sustainability performance of office buildings in the early design
+  stage},'' \emph{Energy and Buildings}, vol. 109, pp. 385--396, 2015.
+  [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.enbuild.2015.09.040%5Cnhttp://linkinghub.elsevier.com/retrieve/pii/S0378778815302589%5Cnhttp://www.sciencedirect.com/science/article/pii/S0378778815302802}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Gerber2014}
+\BIBentryALTinterwordspacing
+D.~J. Gerber and S.~H.~E. Lin, ``{Designing in complexity: Simulation,
+  integration, and multidisciplinary design optimization for architecture},''
+  \emph{Simulation}, vol.~90, no.~8, pp. 936--959, aug 2014. [Online].
+  Available: \url{http://journals.sagepub.com/doi/10.1177/0037549713482027}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Jin2014a}
+\BIBentryALTinterwordspacing
+Q.~Jin and M.~Overend, ``{Sensitivity of fa{\c{c}}ade performance on
+  early-stage design variables},'' \emph{Energy and Buildings}, vol.~77, pp.
+  457--466, 2014. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.enbuild.2014.03.038}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Attia2013d}
+S.~Attia, M.~Hamdy, W.~O'Brien, and S.~Carlucci, ``{Computational optimisation
+  for zero energy building design : Interviews results with twenty eight
+  international experts},'' \emph{13th Conference of International Building
+  Performance Simulation Association}, pp. 3698--3705, 2013.
+
+\bibitem{Sams2017}
+\BIBentryALTinterwordspacing
+P.~Sams, ``{What architects should know about building modeling in early
+  design},'' 2017. [Online]. Available:
+  \url{https://www.aia.org/articles/51836-what-architects-should-know-about-building-m}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Haglund2010}
+\BIBentryALTinterwordspacing
+K.~L. Haglund, ``{Decision-making methodology \& selection tools for
+  high-performance window systems in U. S. climates},'' in \emph{BEST 2
+  Conference}, 2010, pp. 1--13. [Online]. Available:
+  \url{http://c.ymcdn.com/sites/www.nibs.org/resource/resmgr/BEST/BEST2_052_WB13-4.pdf%5Cn31/07/2014}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Dutta2017}
+\BIBentryALTinterwordspacing
+A.~Dutta, A.~Samanta, and S.~Neogi, ``{Influence of orientation and the impact
+  of external window shading on building thermal performance in tropical
+  climate},'' \emph{Energy and Buildings}, vol. 139, pp. 680--689, 2017.
+  [Online]. Available: \url{http://dx.doi.org/10.1016/j.enbuild.2017.01.018}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Nembrini2014}
+\BIBentryALTinterwordspacing
+J.~Nembrini, S.~Samberger, and G.~Labelle, ``{Parametric scripting for early
+  design performance simulation},'' \emph{Energy and Buildings}, vol.~68, no.
+  PART C, pp. 786--798, 2014. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.enbuild.2013.09.044}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Lin2014}
+\BIBentryALTinterwordspacing
+S.-H. Lin and D.~J. Gerber, ``{Evolutionary energy performance feedback for
+  design: Multidisciplinary design optimization and performance boundaries for
+  design decision support},'' \emph{Energy \& Buildings}, vol.~84, pp.
+  426--441, 2014. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.enbuild.2014.08.034}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Carlos2012}
+\BIBentryALTinterwordspacing
+J.~S. Carlos and M.~C. Nepomuceno, ``{A simple methodology to predict heating
+  load at an early design stage of dwellings},'' \emph{Energy and Buildings},
+  vol.~55, pp. 198--207, 2012. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.enbuild.2012.06.033}
+\BIBentrySTDinterwordspacing
+
+\bibitem{BleilDeSouza2012}
+\BIBentryALTinterwordspacing
+C.~{Bleil De Souza}, ``{Contrasting paradigms of design thinking: The building
+  thermal simulation tool user vs. the building designer},'' \emph{Automation
+  in Construction}, vol.~22, pp. 112--122, mar 2012. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.autcon.2011.09.008
+  http://linkinghub.elsevier.com/retrieve/pii/S0926580511001695}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Donn2010}
+\BIBentryALTinterwordspacing
+M.~Donn, S.~Selkowitz, and B.~Bordass, ``{Simulation in the Service of Design
+  – Asking the Right Questions},'' \emph{Building Simulation 2009: Eleventh
+  International IBPSA Conference}, pp. 1314--1321, 2010. [Online]. Available:
+  \url{http://escholarship.org/uc/item/0hd6n72b.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{comfen}
+``{COMFEN 3 . 0 – Evolution of an Early Design Tool for Commercial Facades
+  and Fenestration Systems},'' no. March, 2012.
+
+\bibitem{Mourshed2003}
+\BIBentryALTinterwordspacing
+M.~M. Mourshed, D.~Kelliher, and M.~Keane, ``{ArDOT: A Tool to Optimise
+  Environmental Design of Buildings},'' in \emph{IBPSA International
+  Conference}, vol.~50, no.~43, 2003, pp. 919--926. [Online]. Available:
+  \url{http://zuse.ucc.ie/iruse/papersNew/IBPSA2003Monjur.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{UCLA2016}
+\BIBentryALTinterwordspacing
+UCLA, ``{Climate consultant},'' 2016. [Online]. Available:
+  \url{http://www.energy-design-tools.aud.ucla.edu/climate-consultant/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Milne}
+M.~Milne, R.~Liggett, A.~Benson, and Y.~Bhattacharya, ``{Climate Consultant 4.0
+  Design Guidelines for Each Unique Climate}.''
+
+\bibitem{Hitchcock2008}
+\BIBentryALTinterwordspacing
+R.~J. Hitchcock, E.~S. Lee, and C.~Huizenga, ``{COMFEN: A Commercial
+  Fenestration/ Fa{\c{c}}ade Design Tool},'' \emph{Proceedings of SimBuild
+  2008, Third National Conference of IBPSA-USA}, pp. 246--252, 2008. [Online].
+  Available:
+  \url{http://www.ibpsa.us/simbuild2008/technical_sessions/SB08-DOC-TS12-3-Hitchcock.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{energyplus2017}
+\BIBentryALTinterwordspacing
+``{Building Technology Program: EnergyPlus Energy Simulation Software}.''
+  [Online]. Available: \url{http://apps1.eere.energy.gov/buildings/energyplus/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{genopt}
+\BIBentryALTinterwordspacing
+``{GenOpt-generic optimization program}.'' [Online]. Available:
+  \url{http://simulationresearch.lbl.gov/GO/index.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{doe2dotcom}
+\BIBentryALTinterwordspacing
+``{DOE-2}.'' [Online]. Available: \url{http://doe2.com/DOE2/index.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Papamichael1997}
+K.~Papamichael, J.~LaPorta, and H.~Chauvet, ``{Building Design Advisor:
+  automated integration of multiple simulation tools},'' \emph{Automation in
+  Construction}, vol.~6, pp. 341--352, 1997.
+
+\bibitem{JEplus2015}
+\BIBentryALTinterwordspacing
+JEplus, ``{JEPlus – An EnergyPlus simulation manager for parametrics},''
+  2015. [Online]. Available: \url{http://www.jeplus.org/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Zhang2010a}
+\BIBentryALTinterwordspacing
+Y.~Zhang and I.~Korolija, ``{Performing complex parametric simulations with
+  jEPlus},'' \emph{SET2010-9th International Conference on Sustainable
+  {\ldots}}, 2010. [Online]. Available:
+  \url{http://www.iesd.dmu.ac.uk/$\sim$yzhang/wiki/lib/exe/fetch.php?media=software:java:set2010-shanghai-se-102.pdf%5Cnhttp://scholar.google.com/scholar?hl=en&btnG=Search&q=intitle:Performing+complex+parametric+simulations+with+jEPlus#0}
+\BIBentrySTDinterwordspacing
+
+\bibitem{covetool}
+\BIBentryALTinterwordspacing
+``{cove.tool, Automated Buiding Performance Guidance}.'' [Online]. Available:
+  \url{www.covetool.com}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Urban2007}
+B.~J. Urban, ``{The MIT Design Advisor: simple and rapid energy simulation of
+  early-stage building designs},'' Ph.D. dissertation, 2007.
+
+\bibitem{RahmaniAsl2015}
+\BIBentryALTinterwordspacing
+M.~{Rahmani Asl}, S.~Zarrinmehr, M.~Bergin, and W.~Yan, ``{BPOpt: A framework
+  for BIM-based performance optimization},'' \emph{Energy and Buildings}, vol.
+  108, pp. 401--412, 2015. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.enbuild.2015.09.011}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Palonen2013}
+M.~Palonen, M.~Hamdy, and A.~Hasan, ``{MOBO A New Software for Multi-Objective
+  Building Performance Optimization},'' \emph{13th Conference of International
+  Building Performance Simulation Association}, no. August, pp. 2567--2574,
+  2013.
+
+\bibitem{DigitalAlchemy2018}
+\BIBentryALTinterwordspacing
+{Digital Alchemy}, ``{Simergy - Graphical User Interface for EnergyPlus},''
+  Tech. Rep., 2018. [Online]. Available:
+  \url{https://d-alchemy.com/html/products/DAProducts_Simergy.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Autodesk}
+\BIBentryALTinterwordspacing
+Autodesk, ``{Green Building Studio},'' pp. 1--8. [Online]. Available:
+  \url{https://gbs.autodesk.com/GBS/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{doe22015}
+\BIBentryALTinterwordspacing
+``{DOE-2}.'' [Online]. Available: \url{http://doe2.com/doe2/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{JamesJ.Hirsch&Associates2016}
+\BIBentryALTinterwordspacing
+{James J. Hirsch \& Associates}, ``{The Quick Energy Simulation Tool
+  (eQUEST)},'' 2016. [Online]. Available: \url{http://www.doe2.com/equest/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{IES-VE}
+\BIBentryALTinterwordspacing
+IES-VE, ``{IES-VE}.'' [Online]. Available: \url{https://www.iesve.com}
+\BIBentrySTDinterwordspacing
+
+\bibitem{TRNSYS}
+\BIBentryALTinterwordspacing
+TRNSYS, ``{TRNSYS Transient system simulation tool}.'' [Online]. Available:
+  \url{http://www.trnsys.com/#1}
+\BIBentrySTDinterwordspacing
+
+\bibitem{modellica}
+\BIBentryALTinterwordspacing
+``{Modelica}.'' [Online]. Available: \url{https://www.modelica.org/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Carrier}
+\BIBentryALTinterwordspacing
+Carrier, ``{HAP}.'' [Online]. Available:
+  \url{https://www.carrier.com/commercial/en/us/software/hvac-system-design/hourly-analysis-program/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{openstudio}
+\BIBentryALTinterwordspacing
+``{OpenStudio}.'' [Online]. Available: \url{https://www.openstudio.net/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{designbuilder}
+\BIBentryALTinterwordspacing
+``{DesignBuilder},'' 2016. [Online]. Available: \url{www.DesignBuilder.co.uk}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Hopfe2006}
+C.~J. Hopfe, C.~Struck, and J.~Hensen, ``{Design Optimization During the
+  Different Design Stages},'' in \emph{7th Int. Conf. on Adaptive Computing in
+  Design and Manufacture}, no. January 2016, Bristol, 2006, pp. 275--278.
+
+\bibitem{Tian2015a}
+\BIBentryALTinterwordspacing
+Z.~Tian, W.~Chen, P.~Tang, J.~Wang, and X.~Shi, ``{Building Energy Optimization
+  Tools and Their Applicability in Architectural Conceptual Design Stage},''
+  \emph{Energy Procedia}, vol.~78, pp. 2572--2577, 2015. [Online]. Available:
+  \url{http://www.sciencedirect.com/science/article/pii/S1876610215020202}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Negendahl2015}
+\BIBentryALTinterwordspacing
+K.~Negendahl, ``{Building performance simulation in the early design stage: An
+  introduction to integrated dynamic models},'' \emph{Automation in
+  Construction}, vol.~54, pp. 39--53, 2015. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.autcon.2015.03.002}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Ostergard2016}
+\BIBentryALTinterwordspacing
+T.~{\O}sterg{\aa}rd, R.~L. Jensen, and S.~E. Maagaard, ``{Building simulations
+  supporting decision making in early design - A review},'' \emph{Renewable and
+  Sustainable Energy Reviews}, vol.~61, pp. 187--201, 2016. [Online].
+  Available: \url{http://dx.doi.org/10.1016/j.rser.2016.03.045}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Rallapalli2014}
+H.~Rallapalli, V.~Garg, R.~Rawal, and {Rallapalli Hema}, ``{Survey for the
+  Development of an Early Design Tool for Architects},'' in \emph{2nd Asia
+  Conference of International Building Performance Simulation Association,
+  Japan}, no. Bogenst{\"{a}}tter 2000, Japan, 2014.
+
+\bibitem{Kang2014}
+\BIBentryALTinterwordspacing
+H.~J. Kang and E.~K. Rhee, ``{Development of a Sustainable Design Guideline for
+  a School Building in the Early Design Stage},'' \emph{Journal of Asian
+  Architecture and Building Engineering}, vol.~13, no.~2, pp. 467--474, may
+  2014. [Online]. Available:
+  \url{https://www.scopus.com/inward/record.uri?eid=2-s2.0-84900797305&partnerID=40&md5=985aa5dadc10047dc6830f9026be59bc
+  https://www.tandfonline.com/doi/full/10.3130/jaabe.13.467}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Garg2010c}
+\BIBentryALTinterwordspacing
+V.~Garg, K.~Chandrasen, S.~Tetali, and J.~Mathur, ``{EnergyPlus Simulation
+  Speedup Using Data Parallelization Concept},'' in \emph{ASME 2010 4th
+  International Conference on Energy Sustainability, Volume 2}.\hskip 1em plus
+  0.5em minus 0.4em\relax ASME, 2010, pp. 1041--1047. [Online]. Available:
+  \url{http://proceedings.asmedigitalcollection.asme.org/proceeding.aspx?articleid=1607741}
+\BIBentrySTDinterwordspacing
+
+\bibitem{ajawa2014}
+\BIBentryALTinterwordspacing
+V.~Garg, A.~Jawa, J.~Mathur, and A.~Bhatia, ``{Development and analysis of a
+  tool for speed up of EnergyPlus through parallelization},'' \emph{Journal of
+  Building Performance Simulation}, vol.~7, no.~3, pp. 179--191, may 2014.
+  [Online]. Available:
+  \url{http://www.tandfonline.com/doi/abs/10.1080/19401493.2013.808264}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Zhang2009}
+Y.~Zhang, ``{“ PARALLEL ” EnergyPlus and the development of a parametric
+  analysis tool},'' in \emph{Eleventh International IBPSA Conference}, Glasgow,
+  Scottland, 2009, pp. 1382--1388.
+
+\bibitem{ekici2009}
+B.~B. Ekici and U.~T. Aksoy, ``{Prediction of building energy consumption by
+  using artificial neural networks},'' \emph{Advances in Engineering Software},
+  vol.~40, no.~5, pp. 356--362, 2009.
+
+\bibitem{Yu2010}
+\BIBentryALTinterwordspacing
+Z.~Yu, F.~Haghighat, B.~C.~M. Fung, and H.~Yoshino, ``{A decision tree method
+  for building energy demand modeling},'' \emph{Energy and Buildings}, vol.~42,
+  no.~10, pp. 1637--1646, 2010. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.enbuild.2010.04.006}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Wang2018}
+\BIBentryALTinterwordspacing
+Z.~Wang, Y.~Wang, and R.~S. Srinivasan, ``{A novel ensemble learning approach
+  to support building energy use prediction},'' \emph{Energy and Buildings},
+  vol. 159, pp. 109--122, 2018. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.enbuild.2017.10.085}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Melo2013}
+\BIBentryALTinterwordspacing
+A.~P. Melo, R.~Lamberts, D.~C{\'{o}}stola, and J.~L.~M. Hensen, ``{Development
+  of a method to predict building energy consumption through an artificial
+  neural network approach},'' \emph{13th Conference of International Building
+  Performance Simulation Association}, pp. 644--651, 2013. [Online]. Available:
+  \url{www.ibpsa.org/proceedings/BS2013/p_2016.pdf‎}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Ngo2018}
+\BIBentryALTinterwordspacing
+N.-T. Ngo, ``{Early Predicting Cooling Loads for Energy-Efficient Design in
+  Office Buildings by Machine Learning},'' \emph{Energy and Buildings}, vol.
+  182, pp. 264--273, 2018. [Online]. Available:
+  \url{https://linkinghub.elsevier.com/retrieve/pii/S0378778818320243}
+\BIBentrySTDinterwordspacing
+
+\bibitem{tsanas2012}
+A.~Tsanas and A.~Xifara, ``{Accurate quantitative estimation of energy
+  performance of residential buildings using statistical machine learning
+  tools},'' no. February, pp. 1--9, 2012.
+
+\bibitem{ZeyuWang2015}
+{Zeyu Wang} and R.~S. Srinivasan, ``{A review of artificial intelligence based
+  building energy prediction with a focus on ensemble prediction models},'' in
+  \emph{Proceedings of the 2015 Winter Simulation Conference}, 2015, pp.
+  3438--3448.
+
+\bibitem{Castellano2003}
+G.~Castellano, A.~M. Fanelli, and C.~Mencar, ``{Discovering Human
+  Understandable Fuzzy Diagnostic Rules from Medical Data},'' \emph{Proceedings
+  of Third European Symposium on Intelligent Technologies (ESIT 2003)}, vol.~2,
+  pp. 227--233, 2003.
+
+\bibitem{Pazzani2001}
+M.~J. Pazzani, S.~Mani, and W.~R. Shankle, ``{Acceptance of rules generated by
+  machine learning among medical experts},'' \emph{Methods of Information in
+  Medicine}, vol.~40, no.~5, pp. 380--385, 2001.
+
+\bibitem{Jarvis2004}
+\BIBentryALTinterwordspacing
+M.~Jarvis, G.~Nuzzo-Jones, and N.~Heffernan, ``{Applying Machine Learning
+  Techniques to Rule Generation in Intelligent Tutoring Systems},''
+  \emph{Intelligent Tutoring Systems SE - 51}, vol. 3220, pp. 541--553, 2004.
+  [Online]. Available: \url{http://dx.doi.org/10.1007/978-3-540-30139-4_51}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Ganzfried2017}
+\BIBentryALTinterwordspacing
+S.~Ganzfried and F.~Yusuf, ``{Computing Human-Understandable Strategies:
+  Deducing Fundamental Rules of Poker Strategy},'' \emph{Games}, vol.~8, no.~4,
+  p.~49, 2017. [Online]. Available: \url{http://www.mdpi.com/2073-4336/8/4/49}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Marquez-Chamorro2017}
+A.~E. M{\'{a}}rquez-Chamorro, M.~Resinas, A.~Ruiz-Cort{\'{e}}s, and M.~Toro,
+  ``{Run-time prediction of business process indicators using evolutionary
+  decision rules},'' \emph{Expert Systems with Applications}, vol.~87, pp.
+  1--14, 2017.
+
+\bibitem{Narayanan2018a}
+\BIBentryALTinterwordspacing
+M.~Narayanan, E.~Chen, J.~He, B.~Kim, S.~Gershman, and F.~Doshi-Velez, ``{How
+  do Humans Understand Explanations from Machine Learning Systems? An
+  Evaluation of the Human-Interpretability of Explanation},'' pp. 1--16, 2018.
+  [Online]. Available: \url{http://arxiv.org/abs/1802.00682}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Kulesza2013}
+\BIBentryALTinterwordspacing
+T.~Kulesza, S.~Stumpf, M.~Burnett, S.~Yang, I.~Kwan, and W.-K. Wong, ``{Too
+  Much, Too Little, or Just Right? Ways Explanations Impact End Users' Mental
+  Models},'' pp. 3--10, 2013. [Online]. Available:
+  \url{http://openaccess.city.ac.uk/6344/%0Ahttp://dx.doi.org/10.1109/VLHCC.2013.6645235%0Ahttp://openaccess.city.ac.uk/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Zeng2015}
+Z.~Zeng, C.~Miao, C.~Leung, and C.~J. Jih, ``{Building More Explainable
+  Artificial Intelligence with Argumentation},'' in \emph{The Twenty-Third
+  AAAI/SIGAI Doctoral Consortium Building}, no. 2014, 2015, pp. 1--2.
+
+\bibitem{Bhandari2012}
+M.~Bhandari, S.~Shrestha, and J.~New, ``{Evaluation of weather datasets for
+  building energy simulation},'' \emph{Energy and Buildings}, vol.~49, pp.
+  109--118, 2012.
+
+\bibitem{Hensen1999}
+\BIBentryALTinterwordspacing
+J.~Hensen, ``{Simulation of building energy and indoor environmental quality -
+  some weather data issues},'' \emph{Proceedings of the International Workshop
+  on Climate data and their applications in engineering}, pp. 1--15, 1999.
+  [Online]. Available:
+  \url{http://www.bwk.tue.nl/bps/hensen/publications/99_climate_prague.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Kikumoto2015}
+\BIBentryALTinterwordspacing
+H.~Kikumoto, R.~Ooka, Y.~Arima, and T.~Yamanaka, ``{Study on the future weather
+  data considering the global and local climate change for building energy
+  simulation},'' \emph{Sustainable Cities and Society}, vol.~14, no.~1, pp.
+  404--413, 2015. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.scs.2014.08.007}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Ciobanu2014}
+\BIBentryALTinterwordspacing
+D.~Ciobanu, E.~Eftimie, and C.~Jaliu, ``{The influence of measured/simulated
+  weather data on evaluating the energy need in buildings},'' \emph{Energy
+  Procedia}, vol.~48, pp. 796--805, 2014. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.egypro.2014.02.092}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Taylor2014}
+\BIBentryALTinterwordspacing
+J.~Taylor, M.~Davies, A.~Mavrogianni, Z.~Chalabi, P.~Biddulph, E.~Oikonomou,
+  P.~Das, and B.~Jones, ``{The relative importance of input weather data for
+  indoor overheating risk assessment in dwellings},'' \emph{Building and
+  Environment}, vol.~76, pp. 81--91, 2014. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.buildenv.2014.03.010}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Pillai2014}
+\BIBentryALTinterwordspacing
+G.~G. Pillai, G.~A. Putrus, and N.~M. Pearsall, ``{Generation of synthetic
+  benchmark electrical load profiles using publicly available load and weather
+  data},'' \emph{International Journal of Electrical Power and Energy Systems},
+  vol.~61, pp. 1--10, 2014. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.ijepes.2014.03.005}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Erba2017}
+\BIBentryALTinterwordspacing
+S.~Erba, F.~Causone, and R.~Armani, ``{The effect of weather datasets on
+  building energy simulation outputs},'' \emph{Energy Procedia}, vol. 134, pp.
+  545--554, 2017. [Online]. Available:
+  \url{https://doi.org/10.1016/j.egypro.2017.09.561}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Zhu2016}
+\BIBentryALTinterwordspacing
+M.~Zhu, Y.~Pan, Z.~Huang, and P.~Xu, ``{An alternative method to predict future
+  weather data for building energy demand simulation under global climate
+  change},'' \emph{Energy and Buildings}, vol. 113, pp. 74--86, 2016. [Online].
+  Available: \url{http://dx.doi.org/10.1016/j.enbuild.2015.12.020}
+\BIBentrySTDinterwordspacing
+
+\bibitem{gamble2010}
+N.~Humphrey, E.~Seibert, and D.~Gamble, ``{Selection of appropriate weather
+  files for building energy simulation},'' in \emph{ACEEE Summer Study on
+  Energy Efficiency in Buildings}, no. Cdd, 2010, pp. 167--177.
+
+\bibitem{Adelard2000a}
+\BIBentryALTinterwordspacing
+L.~Adelard, H.~Boyer, F.~Garde, and J.-c. Gatina, ``{A detailled weather data
+  generator for buildings simulation},'' \emph{Energy and Buildigns}, vol.~31,
+  no.~1, pp. 75--88, 2000. [Online]. Available:
+  \url{http://www.sciencedirect.com/science/article/pii/S0378778899000092}
+\BIBentrySTDinterwordspacing
+
+\bibitem{ASHRAE90.1-20132013}
+{ASHRAE 90.1}, \emph{{Energy Standard for Buildings Except Low- Rise
+  Residential Buildings}}.\hskip 1em plus 0.5em minus 0.4em\relax Atlanta:
+  American Society of Heating, Refrigerating and Air Conditioning Engineers),
+  2016.
+
+\bibitem{Briggs2003}
+R.~S. Briggs, R.~G. Lucas, and Z.~T. Taylor, ``{Climate classification for
+  building energy codes and standards: Part 1-development process},''
+  \emph{Transactions-American Society of Heating Refrigerating and Air
+  Conditioning Engineers}, vol. 109, no.~1, pp. 109--121, 2003.
+
+\bibitem{NFRC}
+\BIBentryALTinterwordspacing
+NFRC, ``{The National Fenestration Rating Council}.'' [Online]. Available:
+  \url{http://www.nfrc.org}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Marinoski2012}
+\BIBentryALTinterwordspacing
+D.~L. Marinoski, S.~Guths, and R.~Lamberts, ``{Development of a calorimeter for
+  determination of the solar factor of architectural glass and
+  fenestrations},'' \emph{Building and Environment}, vol.~47, no.~1, pp.
+  232--242, 2012. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.buildenv.2011.07.017}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Kim2016}
+\BIBentryALTinterwordspacing
+S.~S. Kim, M.~J. Bae, and Y.~D. Kim, ``{Policies and Status of Window Design
+  for Energy Efficient Buildings},'' \emph{Procedia Engineering}, vol. 146, pp.
+  155--157, 2016. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.proeng.2016.06.366}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Huang2014}
+\BIBentryALTinterwordspacing
+Y.~Huang, J.~Niu, and T.~Chung, ``{Comprehensive analysis on thermal and
+  daylighting performance of glazing and shading designs on office building
+  envelope in cooling-dominant climates},'' \emph{Applied Energy}, vol. 134,
+  pp. 215--228, 2014. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.apenergy.2014.07.100}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Bellia2013}
+\BIBentryALTinterwordspacing
+L.~Bellia, F.~{De Falco}, and F.~Minichiello, ``{Effects of solar shading
+  devices on energy requirements of standalone office buildings for Italian
+  climates},'' \emph{Applied Thermal Engineering}, vol.~54, no.~1, pp.
+  190--201, 2013. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.applthermaleng.2013.01.039}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Huang2012}
+\BIBentryALTinterwordspacing
+Y.~Huang, J.~L. Niu, and T.~M. Chung, ``{Energy and carbon emission payback
+  analysis for energy-efficient retrofitting in buildings - Overhang shading
+  option},'' \emph{Energy and Buildings}, vol.~44, no.~1, pp. 94--103, 2012.
+  [Online]. Available: \url{http://dx.doi.org/10.1016/j.enbuild.2011.10.027}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Babaizadeh2015}
+\BIBentryALTinterwordspacing
+H.~Babaizadeh, N.~Haghighi, S.~Asadi, R.~Broun, and D.~Riley, ``{Life cycle
+  assessment of exterior window shadings in residential buildings in different
+  climate zones},'' \emph{Building and Environment}, vol.~90, pp. 168--177,
+  2015. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.buildenv.2015.03.038}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Ihara2015}
+\BIBentryALTinterwordspacing
+T.~Ihara, A.~Gustavsen, and B.~P. Jelle, ``{Effect of facade components on
+  energy efficiency in office buildings},'' \emph{Applied Energy}, vol. 158,
+  pp. 422--432, 2015. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.apenergy.2015.08.074}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Yao2014}
+\BIBentryALTinterwordspacing
+J.~Yao, ``{An investigation into the impact of movable solar shades on energy,
+  indoor thermal and visual comfort improvements},'' \emph{Building and
+  Environment}, vol.~71, pp. 24--32, 2014. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.buildenv.2013.09.011}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Choi2017}
+\BIBentryALTinterwordspacing
+S.~J. Choi, D.~S. Lee, and J.~H. Jo, ``{Lighting and cooling energy assessment
+  of multi-purpose control strategies for external movable shading devices by
+  using shaded fraction},'' \emph{Energy and Buildings}, vol. 150, pp.
+  328--338, 2017. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.enbuild.2017.06.030}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Casini2018}
+\BIBentryALTinterwordspacing
+M.~Casini, ``{Active dynamic windows for buildings: A review},''
+  \emph{Renewable Energy}, vol. 119, pp. 923--934, 2018. [Online]. Available:
+  \url{https://doi.org/10.1016/j.renene.2017.12.049}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Sbar2012a}
+N.~L. Sbar, L.~Podbelski, H.~Mo, and B.~Pease, ``{Electrochromic dynamic
+  windows for office buildings - energy modeling paper.pdf},'' pp. 125--139,
+  2012.
+
+\bibitem{Piccolo2018a}
+A.~Piccolo, C.~Marino, A.~Nucara, and M.~Pietrafesa, ``{Energy performance of
+  an electrochromic switchable glazing: Experimental and computational
+  assessments},'' \emph{Energy and Buildings}, vol. 165, pp. 390--398, 2018.
+
+\bibitem{Shehabi2013}
+\BIBentryALTinterwordspacing
+A.~Shehabi, N.~Deforest, A.~McNeil, E.~Masanet, J.~Greenblatt, E.~S. Lee,
+  G.~Masson, B.~A. Helms, and D.~J. Milliron, ``{U.S. energy savings potential
+  from dynamic daylighting control glazings},'' \emph{Energy and Buildings},
+  vol.~66, pp. 415--423, 2013. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.enbuild.2013.07.013}
+\BIBentrySTDinterwordspacing
+
+\bibitem{DeForest2017}
+\BIBentryALTinterwordspacing
+N.~DeForest, A.~Shehabi, S.~Selkowitz, and D.~J. Milliron, ``{A comparative
+  energy analysis of three electrochromic glazing technologies in commercial
+  and residential buildings},'' \emph{Applied Energy}, vol. 192, pp. 95--109,
+  2017. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.apenergy.2017.02.007}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Nagy2016}
+\BIBentryALTinterwordspacing
+Z.~Nagy, B.~Svetozarevic, P.~Jayathissa, M.~Begle, J.~Hofer, G.~Lydon,
+  A.~Willmann, and A.~Schlueter, ``{The Adaptive Solar Facade: From concept to
+  prototypes},'' \emph{Frontiers of Architectural Research}, vol.~5, no.~2, pp.
+  143--156, 2016. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.foar.2016.03.002}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Sanders2015}
+H.~Sanders and L.~Podbelski, ``{Dynamic fa{\c{c}}ades : Solving the High
+  Performance Building Challenge without Design Compromise},'' \emph{BEST4
+  Conference proceedings}, 2015.
+
+\bibitem{Energy2015}
+B.~Energy and C.~Program, ``{2015 IECC Commercial Scope and Envelope
+  Requirements Why Care About IECC ?}'' Tech. Rep., 2015.
+
+\bibitem{BEE2017a}
+BEE, \emph{{Energy Conservation Building Code - 2007}}, India, 2017.
+
+\bibitem{CBC2004}
+\BIBentryALTinterwordspacing
+CBC, ``{Guidelines on Envelope Thermal Transfer Value for Buildings},''
+  Building Construction Authority, Singapore, Tech. Rep. February, 2004.
+  [Online]. Available:
+  \url{https://www.bca.gov.sg/PerformanceBased/others/ETTV.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{HongKong1995}
+\BIBentryALTinterwordspacing
+{Hong Kong}, ``{Code of Practice for Overall Thermal Transfer Value in
+  Buildings},'' Hong Kong, 1995. [Online]. Available:
+  \url{http://www.bd.gov.hk/english/documents/code/e_ottv.htm}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Kohler2017}
+C.~Kohler, Y.~Shukla, and R.~Rawal, ``{Calculating the Effect of External
+  Shading on the Solar Heat Gain Coefficient of Windows},'' \emph{IBPSA 2017 -
+  International Building Performance Simulation Association}, p.~8, 2017.
+
+\bibitem{Maestre2015}
+\BIBentryALTinterwordspacing
+I.~R. Maestre, J.~L.~F. Bl{\'{a}}zquez, F.~J.~G. Gallero, and P.~R. Cubillas,
+  ``{Influence of selected solar positions for shading device calculations in
+  building energy performance simulations},'' \emph{Energy and Buildings}, vol.
+  101, pp. 144--152, 2015. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.enbuild.2015.05.004}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Kirimtat2016}
+\BIBentryALTinterwordspacing
+A.~Kirimtat, B.~K. Koyunbaba, I.~Chatzikonstantinou, and S.~Sariyildiz,
+  ``{Review of simulation modeling for shading devices in buildings},''
+  \emph{Renewable and Sustainable Energy Reviews}, vol.~53, pp. 23--49, 2016.
+  [Online]. Available: \url{http://dx.doi.org/10.1016/j.rser.2015.08.020}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Foroughi2018}
+\BIBentryALTinterwordspacing
+R.~Foroughi, E.~Mostavi, and S.~Asadi, ``{Determining the Optimum Geometrical
+  Design Parameters of Windows in Commercial Buildings: Comparison between
+  Humid Subtropical and Humid Continental Climate Zones in the United
+  States},'' \emph{Journal of Architectural Engineering}, vol.~24, no.~4, p.
+  04018026, dec 2018. [Online]. Available:
+  \url{http://ascelibrary.org/doi/10.1061/%28ASCE%29AE.1943-5568.0000329}
+\BIBentrySTDinterwordspacing
+
+\bibitem{USDOE}
+\BIBentryALTinterwordspacing
+USDOE, ``{Buildings}.'' [Online]. Available:
+  \url{https://www.energy.gov/eere/buildings/about-building-energy-modeling}
+\BIBentrySTDinterwordspacing
+
+\bibitem{energyplus2017A}
+\BIBentryALTinterwordspacing
+``{Building Technology Program: EnergyPlus Energy Simulation Software}.''
+  [Online]. Available: \url{http://apps1.eere.energy.gov/buildings/energyplus/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{USDOEa}
+USDOE, \emph{{EnergyPlus Getting Started}}.
+
+\bibitem{DonaldRWulfinghoff2010}
+{Donald R Wulfinghoff}, R.~Rawal, V.~Garg, and J.~Mathur, ``{Energy
+  Conservation Building Code Tip Sheet Energy Simulation},'' 2010.
+
+\bibitem{USDOE2018a}
+USDOE, \emph{{EnergyPlus Engineering Reference}}, 2018.
+
+\bibitem{TianzhenHong2009}
+\BIBentryALTinterwordspacing
+{Tianzhen Hong}, B.~Fred, and H.~Philip, ``{EnergyPlus Run Time Analysis},''
+  Lawrence Berkeley National Laboratory, Tech. Rep., 2009. [Online]. Available:
+  \url{http://escholarship.org/uc/item/36h4m5z0}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Hygh2012}
+\BIBentryALTinterwordspacing
+J.~S. Hygh, J.~F. DeCarolis, D.~B. Hill, and S.~{Ranji Ranjithan},
+  ``{Multivariate regression as an energy assessment tool in early building
+  design},'' \emph{Building and Environment}, vol.~57, pp. 165--175, 2012.
+  [Online]. Available: \url{http://dx.doi.org/10.1016/j.buildenv.2012.04.021}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Cortes1995}
+\BIBentryALTinterwordspacing
+C.~Cortes and V.~Vapnik, ``{Support-vector networks},'' \emph{Machine
+  Learning}, vol.~20, no.~3, pp. 273--297, sep 1995. [Online]. Available:
+  \url{http://link.springer.com/10.1007/BF00994018}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Cristianini2002}
+N.~Cristianini and B.~Sch{\"{o}}lkopf, ``{Support Vector Machines and Kernel
+  Methods: The New Generation of Learning Machines},'' \emph{Artificial
+  Intelligence Magazine}, vol.~23, no.~3, pp. 31--42, 2002.
+
+\bibitem{Altman1992}
+\BIBentryALTinterwordspacing
+N.~S. Altman, ``{An Introduction to Kernel and Nearest-Neighbor Nonparametric
+  Regression},'' \emph{The American Statistician}, vol.~46, no.~3, pp.
+  175--185, aug 1992. [Online]. Available:
+  \url{http://www.tandfonline.com/doi/abs/10.1080/00031305.1992.10475879}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Seyedzadeh2018}
+\BIBentryALTinterwordspacing
+S.~Seyedzadeh, F.~P. Rahimian, I.~Glesk, and M.~Roper, ``{Machine learning for
+  estimation of building energy consumption and performance: a review},''
+  \emph{Visualization in Engineering}, vol.~6, no.~1, p.~5, dec 2018. [Online].
+  Available:
+  \url{https://viejournal.springeropen.com/articles/10.1186/s40327-018-0064-7}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Geyer2018}
+\BIBentryALTinterwordspacing
+P.~Geyer and S.~Singaravel, ``{Component-based machine learning for performance
+  prediction in building design},'' \emph{Applied Energy}, vol. 228, no. April,
+  pp. 1439--1453, oct 2018. [Online]. Available:
+  \url{https://doi.org/10.1016/j.apenergy.2018.07.011
+  https://linkinghub.elsevier.com/retrieve/pii/S0306261918310389}
+\BIBentrySTDinterwordspacing
+
+\bibitem{koppen2016}
+\BIBentryALTinterwordspacing
+``{K{\"{o}}ppen Climate Classification},'' 2016. [Online]. Available:
+  \url{K{\"{o}}ppen climate classification - Wikipedia}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Kottek2006}
+\BIBentryALTinterwordspacing
+M.~Kottek, J.~Grieser, C.~Beck, B.~Rudolf, and F.~Rubel, ``{World Map of the
+  K{\"{o}}ppen-Geiger climate classification updated},'' \emph{Meteorologische
+  Zeitschrift}, vol.~15, no.~3, pp. 259--263, jul 2006. [Online]. Available:
+  \url{http://www.schweizerbart.de/papers/metz/detail/15/55034/World_Map_of_the_Koppen_Geiger_climate_classificat?af=crossref}
+\BIBentrySTDinterwordspacing
+
+\bibitem{aws}
+\BIBentryALTinterwordspacing
+``{AWS}.'' [Online]. Available: \url{https://aws.amazon.com/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Macqueen1967}
+J.~Macqueen, ``{Some methods for classification and analysis of multivariate
+  observations},'' in \emph{Proceedings of the Fifth Berkeley Symposium on
+  Mathematical Statistics and Probability}, vol.~1, no. 233, 1967, pp.
+  281--297.
+
+\bibitem{Dempster1977}
+\BIBentryALTinterwordspacing
+A.~Dempster, N.~Laird, and D.~B. Rubin, ``{Maximum likelihood from incomplete
+  data via the EM algorithm},'' \emph{Journal of the Royal Statistical Society
+  Series B Methodological}, vol.~39, no.~1, pp. 1--38, 1977. [Online].
+  Available: \url{http://www.jstor.org/stable/10.2307/2984875}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Ester1996}
+\BIBentryALTinterwordspacing
+M.~Ester, H.~P. Kriegel, J.~Sander, and X.~Xu, ``{A Density-Based Algorithm for
+  Discovering Clusters in Large Spatial Databases with Noise},''
+  \emph{Proceedings of the 2nd International Conference on Knowledge Discovery
+  and Data Mining}, pp. 226--231, 1996. [Online]. Available:
+  \url{https://www.aaai.org/Papers/KDD/1996/KDD96-037.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{ref1}
+\BIBentryALTinterwordspacing
+``{Explainable Artificial Intelligence based Verification {\&} Validation for
+  Increasingly Autonomous Aviation Systems}.'' [Online]. Available:
+  \url{https://sbir.gsfc.nasa.gov/SBIR/abstracts/18/sbir/phase1/SBIR-18-1-A3.02-8802.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Duling2017}
+D.~R. Duling, ``{Use Machine Learning to Discover Your Rules},'' pp. 1--10,
+  2017.
+
+\bibitem{Yin2014}
+\BIBentryALTinterwordspacing
+J.~Yin and J.~Wang, ``{A dirichlet multinomial mixture model-based approach for
+  short text clustering},'' in \emph{Proceedings of the 20th ACM SIGKDD
+  international conference on Knowledge discovery and data mining - KDD '14},
+  2014, pp. 233--242. [Online]. Available:
+  \url{http://dl.acm.org/citation.cfm?doid=2623330.2623715}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Carter2007}
+R.~G. Carter and J.~Levine, ``{An investigation into tournament poker strategy
+  using evolutionary algorithms},'' \emph{Proceedings of the 2007 IEEE
+  Symposium on Computational Intelligence and Games, CIG 2007}, pp. 117--124,
+  2007.
+
+\bibitem{Gao2007}
+J.~B. Gao, ``{Hyper-rectangle-based discriminative data generalization and
+  applications in data mining},'' Ph.D. dissertation, 2007.
+
+\bibitem{Ordonez1999}
+\BIBentryALTinterwordspacing
+C.~Ordonez, E.~R. Omiecinski, S.~B. Navathe, and N.~F. Ezquerra, ``{A
+  Clustering Algorithm to Discover Low and High Density Hyper-Rectangles in
+  Subspaces of Multidimensional Data.}'' 1999, pp. 1--14. [Online]. Available:
+  \url{http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.85.8216&rep=rep1&type=pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Eckstein2002}
+\BIBentryALTinterwordspacing
+J.~Eckstein, P.~L. Hammer, Y.~Liu, M.~Nediak, and B.~Simeone, ``{The maximum
+  box problem and its application to data analysis},'' \emph{Computational
+  Optimization and Applications}, vol.~23, no.~3, pp. 285--298, 2002. [Online].
+  Available:
+  \url{https://www.scopus.com/inward/record.uri?eid=2-s2.0-0036891189&doi=10.1023%2FA%3A1020546910706&partnerID=40&md5=281acb897075b0cb15d6b043849849f4}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Dumitrescu2016}
+A.~Dumitrescu and M.~Jiang, ``{On the Number of Maximum Empty Boxes Amidst n
+  Points},'' in \emph{32nd International Symposium on Computational Geometry},
+  vol.~59, no.~3, 2016, pp. 742--756.
+
+\bibitem{Lemley2017}
+J.~Lemley, F.~Jagodzinski, and R.~Andonie, ``{Big Holes in Big Data: A Monte
+  Carlo Algorithm for Detecting Large Hyper-Rectangles in High Dimensional
+  Data},'' in \emph{Proceedings - International Computer Software and
+  Applications Conference}, vol.~1, 2017, pp. 563--571.
+
+\bibitem{ASHRAE9012016}
+\emph{{ANSI/ASHRAE/IES Standard 90.1-2016 Energy Standard for Buildings Except
+  Low-Rise Residential Buildings}}, 2016.
+
+\bibitem{holesindata}
+\BIBentryALTinterwordspacing
+``holesindata.'' [Online]. Available:
+  \url{https://github.com/joelemley/holesindata}
+\BIBentrySTDinterwordspacing
+
+\bibitem{EnergyPlus2015}
+\BIBentryALTinterwordspacing
+EnergyPlus, ``{Input Output Reference}, Tech. Rep.~c, 2015. [Online].
+  Available:
+  \url{http://bigladdersoftware.com/epx/docs/8-3/input-output-reference/index.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Shcherbakov2013}
+\BIBentryALTinterwordspacing
+M.~Shcherbakov, V.~Kamaev, and N.~Shcherbakova, \emph{{Automated electric
+  energy consumption forecasting system based on decision tree
+  approach}}.\hskip 1em plus 0.5em minus 0.4em\relax IFAC, 2013, vol.~46,
+  no.~9. [Online]. Available:
+  \url{http://dx.doi.org/10.3182/20130619-3-RU-3018.00486}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Mikucioniene2014}
+\BIBentryALTinterwordspacing
+R.~Miku{\v{c}}ionienė, V.~Martinaitis, and E.~Keras, ``{Evaluation of energy
+  efficiency measures sustainability by decision tree method},'' \emph{Energy
+  and Buildings}, vol.~76, pp. 64--71, jun 2014. [Online]. Available:
+  \url{http://linkinghub.elsevier.com/retrieve/pii/S0378778814001625}
+\BIBentrySTDinterwordspacing
+
+\bibitem{bigml}
+\BIBentryALTinterwordspacing
+``bigml.'' [Online]. Available: \url{https://bigml.com/whatsnew}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Gerrish}
+T.~Gerrish, ``{Exploring the e ectiveness of BIM for energy performance
+  management of non-domestic buildings Exploring the Effectiveness of BIM for
+  Energy Performance Buildings},'' Ph.D. dissertation.
+
+\bibitem{Hunter2007}
+\BIBentryALTinterwordspacing
+J.~D. Hunter, ``{Matplotlib: A 2D Graphics Environment},'' \emph{Computing in
+  Science \& Engineering}, vol.~9, no.~3, pp. 90--95, 2007. [Online].
+  Available: \url{http://ieeexplore.ieee.org/document/4160265/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Elbeltagi2017}
+\BIBentryALTinterwordspacing
+E.~Elbeltagi, H.~Wefki, S.~Abdrabou, M.~Dawood, and A.~Ramzy, ``{Visualized
+  strategy for predicting buildings energy consumption during early design
+  stage using parametric analysis},'' \emph{Journal of Building Engineering},
+  vol.~13, no. July, pp. 127--136, 2017. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.jobe.2017.07.012}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Abdelalim2017}
+\BIBentryALTinterwordspacing
+A.~Abdelalim, W.~O'Brien, and Z.~Shi, ``{Development of Sankey diagrams to
+  visualize real HVAC performance},'' \emph{Energy and Buildings}, vol. 149,
+  pp. 282--297, 2017. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.enbuild.2017.05.040}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Abdelalim2015}
+\BIBentryALTinterwordspacing
+------, ``{Visualization of energy and water consumption and GHG emissions: A
+  case study of a Canadian University Campus},'' \emph{Energy and Buildings},
+  vol. 109, pp. 334--352, 2015. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.enbuild.2015.09.058}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Hamza2013}
+B.~Hamza and E.~Gehani, ``{Data visualisation for building performance
+  analysis},'' no. September, 2013.
+
+\bibitem{Yarbrough2015}
+\BIBentryALTinterwordspacing
+I.~Yarbrough, Q.~Sun, D.~C. Reeves, K.~Hackman, R.~Bennett, and D.~S. Henshel,
+  ``{Visualizing building energy demand for building peak energy analysis},''
+  \emph{Energy and Buildings}, vol.~91, pp. 10--15, 2015. [Online]. Available:
+  \url{http://dx.doi.org/10.1016/j.enbuild.2014.11.052}
+\BIBentrySTDinterwordspacing
+
+\bibitem{DiazBlanco2017}
+\BIBentryALTinterwordspacing
+I.~{D{\'{i}}az Blanco}, A.~A. {Cuadrado Vega}, D.~{P{\'{e}}rez L{\'{o}}pez},
+  M.~{Dom{\'{i}}nguez Gonz{\'{a}}lez}, S.~{Alonso Castro}, and M.~{\'{A}}.
+  {Prada Medrano}, ``{Energy analytics in public buildings using interactive
+  histograms},'' \emph{Energy and Buildings}, vol. 134, pp. 94--104, 2017.
+  [Online]. Available: \url{http://dx.doi.org/10.1016/j.enbuild.2016.10.026}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Srivastav2009}
+S.~Srivastav, S.~Lannon, D.~K. Alexander, and P.~Jones, ``{A review and
+  comparison of data visualization techniques used in building design and in
+  building simulation},'' \emph{Eleventh International IBPSA Conference}, pp.
+  1942--1949, 2009.
+
+\bibitem{Bostock2011}
+\BIBentryALTinterwordspacing
+M.~Bostock, V.~Ogievetsky, and J.~Heer, ``{D3 Data-Driven Documents},''
+  \emph{IEEE Transactions on Visualization and Computer Graphics}, vol.~17,
+  no.~12, pp. 2301--2309, dec 2011. [Online]. Available:
+  \url{http://ieeexplore.ieee.org/document/6064996/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Ubuntu}
+\BIBentryALTinterwordspacing
+``{Ubuntu}.'' [Online]. Available: \url{https://www.ubuntu.com/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{JAVAspringframework}
+\BIBentryALTinterwordspacing
+``{JAVA Spring Framework}.'' [Online]. Available:
+  \url{https://spring.io/guides/gs/gradle/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Python}
+\BIBentryALTinterwordspacing
+``{Python}.'' [Online]. Available: \url{https://www.python.org/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{aws2010}
+\BIBentryALTinterwordspacing
+``{Amazon Web Services}.'' [Online]. Available: \url{https://aws.amazon.com/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{energyplusweather}
+\BIBentryALTinterwordspacing
+``{EnergyPlus Energy Simulation Software: Weather Data}.'' [Online]. Available:
+  \url{https://energyplus.net/weather-region/asia_wmo_region_2/IND}
+\BIBentrySTDinterwordspacing
+
+\bibitem{EnergyPlus2015a}
+\BIBentryALTinterwordspacing
+EnergyPlus, ``{Input Output Reference}, Tech. Rep.~c, 2015. [Online].
+  Available:
+  \url{http://bigladdersoftware.com/epx/docs/8-3/input-output-reference/index.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Ellis2005}
+P.~G. Ellis and P.~A. Torcellini, ``{Simulating Tall Buildings using
+  Energyplus},'' in \emph{Ninth International IBPSA Conference},
+  Montr{\'{e}}al, Canada, 2005, pp. 279--286.
+
+\bibitem{accuweather}
+\BIBentryALTinterwordspacing
+``{AccuWeather}.'' [Online]. Available: \url{https://www.accuweather.com}
+\BIBentrySTDinterwordspacing
+
+\bibitem{weatherUnderground}
+\BIBentryALTinterwordspacing
+``{Weather Underground}.'' [Online]. Available:
+  \url{https://www.wunderground.com/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{wikipedia}
+\BIBentryALTinterwordspacing
+``{Wikipedia, the free encyclopedia}.'' [Online]. Available:
+  \url{http://en.wikipedia.org/wiki/Main_Page}
+\BIBentrySTDinterwordspacing
+
+\bibitem{BeautifulSoup}
+\BIBentryALTinterwordspacing
+``{Beautiful Soup}.'' [Online]. Available:
+  \url{https://pypi.python.org/pypi/beautifulsoup4}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Torcellini2008}
+P.~Torcellini, M.~Deru, B.~Griffith, and K.~Benne, ``{DOE Commercial Building
+  Benchmark Models},'' in \emph{ACEEE Summer Study on Energy Efficiency in
+  Buildings}, Pacific Grove, California, 2008.
+
+\bibitem{Fumo2010}
+\BIBentryALTinterwordspacing
+N.~Fumo, P.~Mago, and R.~Luck, ``{Methodology to estimate building energy
+  consumption using EnergyPlus Benchmark Models},'' \emph{Energy and
+  Buildings}, vol.~42, no.~12, pp. 2331--2337, dec 2010. [Online]. Available:
+  \url{http://linkinghub.elsevier.com/retrieve/pii/S0378778810002574}
+\BIBentrySTDinterwordspacing
+
+\bibitem{USReference}
+\BIBentryALTinterwordspacing
+``{Commercial Reference Buildings}.'' [Online]. Available:
+  \url{https://www.energy.gov/eere/buildings/commercial-reference-buildings}
+\BIBentrySTDinterwordspacing
+
+\bibitem{BEE2017}
+BEE, ``{Energy Conservation Building Code-2017},'' Tech. Rep., 2017.
+
+\bibitem{flask}
+\BIBentryALTinterwordspacing
+``{Flask}.'' [Online]. Available: \url{www.flask.pocoo.org}
+\BIBentrySTDinterwordspacing
+
+\bibitem{energyplusweather181}
+\BIBentryALTinterwordspacing
+``{EnergyPlus Energy Simulation Software: Weather Data}.'' [Online]. Available:
+  \url{https://energyplus.net/weather}
+\BIBentrySTDinterwordspacing
+
+\end{thebibliography}

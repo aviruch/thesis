@@ -1,0 +1,60 @@
+\addvspace {1em}
+\addvspace {1em}
+\contentsline {table}{\numberline {2.1}{\ignorespaces Important early design tools for energy simulation}}{8}{table.caption.9}%
+\addvspace {1em}
+\contentsline {table}{\numberline {3.1}{\ignorespaces Important early design tools for energy simulation}}{20}{table.caption.14}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Input parameters considered for the study}}{21}{table.caption.16}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Properties of various glasses considered for the study}}{21}{table.caption.17}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Selected input values for training}}{22}{table.caption.18}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Mean Absolute Percentage Error (MAPE) and R2 for Jaipur}}{23}{table.caption.19}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Input parameters for the case study}}{24}{table.caption.22}%
+\contentsline {table}{\numberline {3.7}{\ignorespaces Glass parameters for the case study}}{24}{table.caption.23}%
+\contentsline {table}{\numberline {3.8}{\ignorespaces Selected input values for training}}{25}{table.caption.24}%
+\contentsline {table}{\numberline {3.9}{\ignorespaces Mean Absolute Percentage Error (MAPE) and R2 for Hyderabad}}{25}{table.caption.25}%
+\contentsline {table}{\numberline {3.10}{\ignorespaces Comparison for Mean Absolute Percentage Error (MAPE) and R2}}{26}{table.caption.28}%
+\contentsline {table}{\numberline {3.11}{\ignorespaces Percentage of predictions falling within a given error for both the cities}}{26}{table.caption.29}%
+\contentsline {table}{\numberline {3.12}{\ignorespaces Available configurations of AWS EC2 machines (adapted from \cite {aws})}}{28}{table.caption.31}%
+\addvspace {1em}
+\contentsline {table}{\numberline {4.1}{\ignorespaces Comparison of clustering techniques.}}{39}{table.caption.41}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Building model fixed parameters.}}{40}{table.caption.42}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Input variable parameters for the case study.}}{40}{table.caption.43}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Glazing parameters for the case study.}}{41}{table.caption.44}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Strategies identified for San Francisco}}{44}{table.caption.47}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Strategies identified for New Delhi and Singapore.}}{45}{table.caption.48}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Strategies identified for Abu Dhabi and London.}}{46}{table.caption.49}%
+\addvspace {1em}
+\contentsline {table}{\numberline {5.1}{\ignorespaces Fixed and variable parameters}}{47}{table.caption.51}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces User inputs}}{49}{table.caption.52}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Coordinates for vertex}}{61}{table.caption.80}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Input fixed parameters for the case study}}{64}{table.caption.94}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Input variable parameters for the case study}}{64}{table.caption.95}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces Glass parameters for the case study}}{64}{table.caption.96}%
+\contentsline {table}{\numberline {5.7}{\ignorespaces Strategies generated from the tool}}{65}{table.caption.100}%
+\contentsline {table}{\numberline {5.8}{\ignorespaces Input fixed parameters for the case study}}{66}{table.caption.105}%
+\contentsline {table}{\numberline {5.9}{\ignorespaces Input parameters for the case study in Hyderabad}}{66}{table.caption.106}%
+\contentsline {table}{\numberline {5.10}{\ignorespaces Glass parameters for the case study in Hyderabad}}{66}{table.caption.107}%
+\contentsline {table}{\numberline {5.11}{\ignorespaces Strategies generated from the tool}}{67}{table.caption.111}%
+\addvspace {1em}
+\contentsline {table}{\numberline {6.1}{\ignorespaces Calculation of MBE and RSME}}{94}{table.caption.123}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces List of reference buildings (adapted from \cite {USReference})}}{95}{table.caption.124}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces List of locations from various international climate zones and their surrogate cities}}{95}{table.caption.125}%
+\addvspace {1em}
+\contentsline {table}{\numberline {7.1}{\ignorespaces Coefficients of SEF for Latitudes <15 ºN (part of the table from the code \cite {BEE2017})}}{98}{table.caption.127}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces SHGC Multipliers for Permanent Projections in ASHRAE 90.1-2016 \cite {ASHRAE9012016}}}{99}{table.caption.128}%
+\contentsline {table}{\numberline {7.3}{\ignorespaces Effective shading coefficients (Part of the table from Singapore’s code \cite {ASHRAE9012016})}}{99}{table.caption.129}%
+\contentsline {table}{\numberline {7.4}{\ignorespaces ESM for overhang projections (part of the table from the Hong Kong code \cite {HongKong1995})}}{100}{table.caption.130}%
+\contentsline {table}{\numberline {7.5}{\ignorespaces Maximum SHGC for vertical fenestration assembly in various energy codes}}{100}{table.caption.131}%
+\contentsline {table}{\numberline {7.6}{\ignorespaces Comparison of equivalent SHGC calculation in different energy codes}}{101}{table.caption.132}%
+\contentsline {table}{\numberline {7.7}{\ignorespaces Energy saving potential with different shading configurations and directions}}{103}{table.caption.134}%
+\contentsline {table}{\numberline {7.8}{\ignorespaces Building model fixed parameters}}{105}{table.caption.137}%
+\contentsline {table}{\numberline {7.9}{\ignorespaces Building model input parameters}}{107}{table.caption.139}%
+\contentsline {table}{\numberline {7.10}{\ignorespaces Comparison of M-factor and energy consumption for south-facing window with overhang for Hyderabad}}{109}{table.caption.141}%
+\contentsline {table}{\numberline {7.11}{\ignorespaces Comparison of M-factor and energy consumption for east facing window with overhang for Hyderabad}}{109}{table.caption.142}%
+\contentsline {table}{\numberline {7.12}{\ignorespaces Comparison of M-factor and energy consumption for west-facing window with overhang for Hyderabad}}{110}{table.caption.143}%
+\contentsline {table}{\numberline {7.13}{\ignorespaces Comparison of M-factor for north-facing window for New Delhi (Latitude >15°N)}}{110}{table.caption.144}%
+\contentsline {table}{\numberline {7.14}{\ignorespaces Comparison of M-factor for north-facing window for Chennai (Latitude <15°N)}}{111}{table.caption.145}%
+\contentsline {table}{\numberline {7.15}{\ignorespaces Analysis for Hong Kong Code for north facing window}}{112}{table.caption.146}%
+\contentsline {table}{\numberline {7.16}{\ignorespaces Analysis for Singapore code for east-facing window}}{113}{table.caption.147}%
+\contentsline {table}{\numberline {7.17}{\ignorespaces Equivalent SHGC of fenestration with 0.4 SHGC with dynamic shade}}{113}{table.caption.148}%
+\addvspace {1em}
+\addvspace {1em}

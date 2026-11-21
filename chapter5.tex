@@ -1,0 +1,1597 @@
+
+
+\section{Introduction}
+
+Informed decisions are essential at an early stage of building design. A method has been developed that can help the design team use energy simulation to explore different design options. Using this methodology, the design team can visualise the spectrum of building design solutions for energy efficiency at the early design stage. A pilot web-based tool has been developed using this methodology. The tool performs annual energy simulations of a five zone simplified model using EnergyPlus. Parameters such as orientation, aspect ratio, overhang size, window to wall ratio (WWR), and glass type are considered in the tool.
+
+\section{Methodology}
+
+
+Methodology for early stage design analysis is mainly divided into seven steps as shown in Figure ~\ref{fig:f5_1}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_1.png}
+\caption{ Seven step methodology}
+\label{fig:5-1}
+\label{fig:f5_1}
+\end{figure}
+
+
+
+\subsection{Step 1: Getting user inputs}
+
+%5.2.1        Step 1: Getting user inputs
+In this step, the user provides the input data related to the building. Input data are divided into two categories; fixed parameters and variable parameters as shown in Table~\ref{tab:5-1}.
+
+\begin{center}
+\begin{table}[h]
+\caption{Fixed and variable parameters}
+\label{tab:5-1}
+%\footnotesize\rm
+\centering
+\begin{tabular}{p{5cm}|p{5cm}} 
+\hline
+Fixed
+  Parameters                                                                                                                                   & Variable
+  Parameters                                                                                       \\ 
+\hline
+Location
+  Building type
+  HVAC type
+  Total builtup
+  area
+  Number of floors
+  Window type
+  Cool roof
+  Daylight control
+  Movable blinds control & Orientation
+  WWR
+  Aspect ratio
+  Glass type
+  Overhang size
+  External wall insulation
+  Roof insulation  \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+%  Table~\ref{tab:5-1} Fixed and variable parameters
+%
+%Fixed Parameters
+%
+%Variable Parameters
+%
+%Location
+%
+%Building type
+%
+%HVAC type
+%
+%Total builtup area
+%
+%Number of floors
+%
+%Window type
+%
+%Cool roof
+%
+%Daylight control
+%
+%Movable blinds control
+%
+%Orientation
+%
+%WWR
+%
+%Aspect ratio
+%
+%Glass type
+%
+%Overhang size
+%
+%External wall insulation
+%
+%Roof insulation
+
+
+The user also provides the minimum, maximum, and number of divisions between the maximum and minimum values for each variable parameter as shown in Table \ref{table:userinputs}.
+
+\begin{table}[h]
+\caption{User inputs}
+\label{tab:5-2}
+\label{table:userinputs}
+\centering
+\begin{tabular}{p{0.42\textwidth} p{0.42\textwidth}}
+\hline
+\textbf{Fixed Parameters} & \textbf{Variable Parameters} \\
+\hline
+\begin{minipage}[t]{0.4\textwidth}
+\begin{itemize}[leftmargin=*,nosep]
+\item Location
+\item Building type
+\item HVAC type
+\item Total builtup area
+\item Number of floors
+\item Window type
+\item Cool roof
+\item Daylight control
+\item Movable blinds control
+\end{itemize}
+\end{minipage}
+&
+\begin{minipage}[t]{0.4\textwidth}
+\begin{itemize}[leftmargin=*,nosep]
+\item Orientation
+\item WWR
+\item Aspect ratio
+\item Glass type
+\item Overhang size
+\item External wall insulation
+\item Roof insulation
+\end{itemize}
+\end{minipage}
+\\
+\hline
+\end{tabular}
+\end{table}
+
+
+
+
+
+The overhang size is defined through the property – Profile Angle. The depth of the overhang is calculated based on the angle and window height as shown in  ~\ref{fig:f5_2}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_2.png}
+\caption{ Elevation and section view of window and overhang}
+\label{fig:5-2}
+\label{fig:f5_2}
+\end{figure}
+
+
+%Figure~\ref{fig:5-2} Elevation and section view of window and overhang
+
+
+The window overhang depth can be calculated using Equation~\ref{eq:5-1}.
+
+
+\begin{equation}
+\mathit{Overhang\ Depth} = \mathit{Window\ Height} \times \tan(\mathit{Profile\ Angle})
+\label{eq:5-1}
+\end{equation}
+
+
+
+
+The advantage of using profile angle as the parameter for characterising the overhang depth is that it keeps the overhang depth proportional to the window height. It is also independent of the size of the window.
+
+For the external wall and roof insulation, the variable selected is ‘thickness of insulation’ for a predefined insulation material.
+
+\subsection{Step 2: Generating input files for simulations}
+
+
+In this step, input files for energy simulation are generated for all possible combinations based on user inputs. It starts with entering user inputs into simulation software templates to generate input data files. These input files are text files with a predefined structure, one of them is EnergyPlus IDF. The number of input files depends on the total possible combinations. For example, if there are five parameters and each parameter has five possible values, then a total of 3,125 input files will be generated.
+
+\subsection{Step 3: Performing energy simulation}
+
+
+In this step, each combination generated in step 2 is simulated. Any simulation tool, which takes text input and outputs text files can be used for simulations. To speed up simulations, parallel simulations can be performed. Workflow of one such simulation tool, EnergyPlus \cite{EnergyPlus2015} is shown in Figure ~\ref{fig:f5_3}. To handle a large number of simulations, parallel computing can be used, as discussed in Chapter 3.
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_3.png}
+\caption{ EnergyPlus workflow (adapted from \cite{EnergyPlus2015})}
+\label{fig:5-3}
+\label{fig:f5_3}
+\end{figure}
+
+%Figure~\ref{fig:5-3} EnergyPlus workflow (adapted from \cite{EnergyPlus2015})
+
+\subsection{Step 4: Finding spread of solution space}
+
+
+It is helpful for the user to look at the spread of simulation results to get an idea about the range of building energy consumption. It is achieved by providing a solution histogram. Along with the histogram, sensitivity analysis also helps the user understand the impact of design parameters on building energy performance.
+
+\subsubsection{Solution histogram}
+
+
+Plotting the distribution of energy consumption of the building can provide an idea of how energy consumption is divided over an entire range of values. A sample histogram is shown in Figure~\ref{fig:f5_4}, plotted for Energy Performance Index (EPI). This plot shows that most of the solutions lie in the lower energy range.
+
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_4.png}
+\caption{ Distribution of EPI (kWh/m2-Year)}
+\label{fig:5-4}
+\label{fig:f5_4}
+\end{figure}
+
+
+%Figure~\ref{fig:5-4} Distribution of EPI (kWh/m2-Year)
+
+\subsubsection{Impact of parameters}
+
+
+Sensitivity analysis helps the user understand the impact of design parameters on building energy performance. It shows the change in energy consumption resulting from a change in the value of one design parameter at a time, while keeping the other design parameters constant. This is equivalent to one-parameter-at-a-time sensitivity analysis at a selected point in the design space.
+
+A simple algorithm (Algorithm 5-1) is used to calculate the impact of parameter and sample results are shown in Figure ~\ref{fig:f5_5}.
+
+
+%Algorithm~\ref{algo:solutions} finds strategies from the energy simulation input data.
+
+\begin{algorithm}
+\KwIn{A CSV file containing all energy simulation results}
+\KwOut{Imapact ratio }
+\BlankLine
+\emph{Read the data from the input file containing all simulation results}\
+\BlankLine
+\emph{Initialize parameterlist with list of variables from the input data}\\
+\emph{paramter impact for wwr variable}\
+\BlankLine
+
+\emph{ append orienList with unique values of orientation  }\\
+\emph{ append glassList with unique values of glass  }\\
+\emph{ append arList with unique values of aspectratio  }\\
+\emph{ append overhangList with unique values of overhang  }\\
+
+\For{$i \gets $  $orienList$} {	
+	\For{$j \gets $  $glassList$} {
+		\For{$k \gets $  $arList$} {
+			\For{$l \gets $  $overhangList$} {	
+			\emph{Initialize $ratio list$   }\\
+				\For{read all rows} {
+					\emph{find min energy}\\
+					\emph{find max energy}\\
+					\emph{calculate ratio max/min}\\
+					\emph{append ratio to ratioList};
+				}
+	  		}	
+	 	}
+    }
+}
+
+\emph{find max ratio from ratioList};
+
+\Return{max ratio}\;
+\caption{Algorithm to find impact factor for a given variables }
+\label{algo:solutions}
+\end{algorithm} 
+
+
+
+Algorithm 5-1: Algorithm to find the impact factor for a given variable
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_5.png}
+\caption{ Parameter Impact for simulation variables}
+\label{fig:5-5}
+\label{fig:f5_5}
+\end{figure}
+
+
+%Figure~\ref{fig:5-5} Parameter Impact for simulation variables
+
+
+\subsubsection{Decision tree}
+
+
+Decision Trees (DTs) are a non-parametric supervised learning method used for classification and regression. Various researchers have used Decision trees for energy analysis and prediction \cite{Yu2010,Shcherbakov2013,Mikucioniene2014}. In a decision tree, field importance is a set of percentages indicating how much each field in the dataset contributed to the prediction of a given instance \cite{bigml}.
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_6.png}
+\caption{ Sample Decision Tree}
+\label{fig:5-6}
+\label{fig:f5_6}
+\end{figure}
+%Figure~\ref{fig:5-6} Sample Decision Tree
+
+For the sample decision tree (shown in Figure ~\ref{fig:f5_6}), the field importance for each parameter is shown as follows:
+
+    1. WWR: 49.33%
+
+    2. SHGC: 36.47%
+
+    3. AR: 7.46%
+
+    4. OVERHANG: 6.15%
+
+    5. ORIN: 0.59%
+
+\subsection{Step 5: Finding strategies}
+
+
+Energy simulation tools provide a large amount of output data. Careful selection of the data is required to reach useful conclusions.
+
+Once the simulations are completed, the next step is to select low energy solutions from the design space. These selected solutions are then clustered to identify the design strategies. Details of these techniques have been discussed in chapter 4.
+
+\subsection{Step 6: Visualising results}
+
+
+Researchers presented different data analysis and visualisation techniques that can be used in the early stage of the design decision-making. Tristan Gerrish 2017 \cite{Gerrish} used Python library Matplotlib  \cite{Hunter2007} to visualise the data. Emad Elbelagi et al. \cite{Elbeltagi2017}, Aly Abdelalim et al. \cite{Abdelalim2017,Abdelalim2015} and Hamza El Gehani \cite{Hamza2013} have emphasised visualisation for building energy consumption. Yarbrough I. et al. \cite{Yarbrough2015} used heat maps to show energy demand in a campus. Ignacio Diaz Blano et al. \cite{DiazBlanco2017} used histogram for energy analytics in public buildings. Shweta Srivastava et al. \cite{Srivastav2009} provided a review of different visualisation techniques used in building simulations.
+
+\subsubsection{Parallel Axes graph}
+
+
+Parallel coordinates plot is one way to visualise high dimensional data. A six-dimensional graph is shown in Figure ~\ref{fig:f5_7}. This figure shows a parallel coordinate graph for five design parameters and the resulting energy consumption. For this, six equally spaced vertical lines are plotted. There are a number of software tools and libraries available to generate such graphs, such as D3 \cite{Bostock2011} and python Matplotlib \cite{Hunter2007}. This type of graph can provide insights regarding the combination of design parameters that produce superior performance in terms of energy use. The user can also study the impact of various parameters on the performance of the building. Users can select ranges for different design parameters and see the impact on energy consumption. Users can also arrange parameters in order of their sensitivity. For example, the most sensitive parameter can be placed at the right-hand side, and the least sensitive can be placed on the left-hand side, to aid interpretation of the graph.
+
+Colour coding of the lines by energy consumption also aids interpretation. In Figure ~\ref{fig:f5_7}, the dark blue lines indicate the solutions with the lowest energy consumption. Tracing these lines leftward enables beneficial combinations of design parameters to be identified and provides one way of visualising strategies. Interactive selection of lines of one colour/energy range, while hiding the others, can make the graph easier to interpret.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_7.png}
+\caption{Parallel Axes graph}
+\label{fig:5-7}
+\label{fig:f5_7}
+\end{figure} 
+ 
+
+
+%Figure~\ref{fig:5-7} Parallel Axes graph
+
+\subsubsection{Heatmaps}
+
+
+A heatmap is a graphical representation of data where the individual values contained in a matrix are represented as colours. 'Bitmap' visualisation of the data is shown in Figure ~\ref{fig:f5_8}. This visualisation is useful for finding and understanding clusters in the energy consumption of the building. Therefore, using this visualisation, the user can study the parameters that have a major impact on the energy consumed by the building.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_8.jpg}
+\caption{Bitmap visualisation of the data}
+\label{fig:5-8}
+\label{fig:f5_8}
+\end{figure} 
+
+
+%Figure~\ref{fig:5-8} Bitmap visualisation of the data
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_9.jpg}
+\caption{Bitmap visualisation of the data with Zoom option}
+\label{fig:5-9}
+\label{fig:f5_9}
+\end{figure} 
+
+
+%
+%Figure~\ref{fig:5-9} Bitmap visualisation of the data with Zoom option
+
+
+The following observations can be made from the Bitmap Visualization from Figure~\ref{fig:f5_8} and Figure~\ref{fig:f5_9}:
+\begin{enumerate}
+
+
+
+\item The Green Region in the graph shows the areas that are close to the minimum energy as given by the simulations (within 5\%). As can be seen, this can be achieved by diverse combinations.
+
+\item The Black Point shows the minimum energy value obtained by parametric simulations.
+
+\item The Red Region shows the area of maximum energy consumption, which appears to be highly clustered in regions of high WWR and high SHGC.
+
+\item The colour gradient in the graph goes from Green to Blue to Red, where green represents minimum energy consumption, blue depicts medium energy consumption, and red depicts high energy consumption.
+\end{enumerate}
+
+\subsubsection{3D model of building with a change in annual energy}
+
+
+A building’s 3D visualisation is also one of the ways to communicate information to the design team. Figure ~\ref{fig:f5_10} provides a representation of a building’s 3D view with sliders. There are two types of sliders, horizontal and vertical. Horizontal slider shows the variable parameters with their values. Vertical slider shows the annual energy consumption of a building for the entire range of annual energy values. If a user slides pointers on the horizontal sliders, there will simultaneously be a change on the vertical slider to represent corresponding annual energy consumption and 3D visualisation of the building. Similarly, the user can also move the pointer on the vertical slider to see the corresponding parameters on the horizontal sliders.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_10.png}
+\caption{Building 3D visualisation with sliders}
+\label{fig:5-10}
+\label{fig:f5_10}
+\end{figure} 
+
+
+%Figure~\ref{fig:5-10} Building 3D visualisation with sliders
+
+\subsection{Step 7: Refining inputs}
+
+
+The user can review the results, make changes in the input design parameter ranges, and look at more possibilities. Narrowing down the ranges help the user to move in the desired solution space. Fine tuning of ranges comes at the cost of simulation time. 
+
+\section{Development of Early Design Optimization Tool (eDOT)}
+
+
+The methodology described in the research has been partly implemented in a web-based pilot tool.
+
+\subsection{Description of tool}
+
+In this tool (eDOT), EnergyPlus \cite{energyplus2017}  is used for the simulation. The user selects input values such as building location, building area, and HVAC system type. The building model and simulation parameters have been encoded in the template in EnergyPlus Input Data File (IDF) format. All simulations are performed parallel on the backend on AWS cloud using several instances. Each instance consists of CPU, memory, storage, and networking capacity that is required to run the application. As a result, the user is presented with design strategies and interactive visualisation of the output data. The computational workflow is shown in Figure ~\ref{fig:f5_11}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_11.png}
+\caption{Computational workflow of the methodology
+}
+\label{fig:5-11}
+\label{fig:f5_11}
+\end{figure}  
+ 
+
+
+%Figure~\ref{fig:5-11} Computational workflow of the methodology
+
+\subsection{System Architecture}
+
+
+This tool has been developed on Ubuntu platform \cite{Ubuntu} using the JAVA spring framework \cite{JAVAspringframework} and Python \cite{Python} scripting. The tool is hosted on a cloud computing platform - AWS \cite{aws2010}. The system interface of the tool is shown in Figure ~\ref{fig:f5_12}.  On AWS, master and slave instances were created to handle different tasks.
+
+\subsubsection{Master instance}
+
+
+Master is the primary instance, which is responsible for collecting user input and inserting it into the database. Master instance assigns simulation tasks to slave instances by inserting the slave id in combination table. Master instance also contains codes for different application program interfaces (API). Three main APIs are Strategies API, Histogram API and Parallel Axes Chart API. These APIs are discussed separately in the following sections. The Unified Modelling Language (UML) diagram of code is shown in Figure ~\ref{fig:f5_13} to explain the relationships between different JAVA classes in the program.
+
+\subsubsection{Slave instances}
+
+
+Slave instances are responsible for performing energy simulation. Once the slave id is assigned in a combination table, slave instances fetch the data from the database. Generation of simulation input data file (IDF) and simulation are handled by slave instances. Weather files for the simulation are stored on slave instances for use in simulation. These files were downloaded from the EnergyPlus weather data link \cite{energyplusweather}. After completing energy simulation, slave instance sends the energy consumption output to eDOT database. It also updates the simulation status in the combination table as completed.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_12.png}
+\caption{Data flow diagram for eDOT
+}
+\label{fig:5-12}
+\label{fig:f5_12}
+\end{figure}  
+ 
+
+
+
+%Figure~\ref{fig:5-12} Data flow diagram for eDOT
+
+\subsubsection{eDOT App}
+
+
+eDOT app is the front end of eDOT web tool that interacts with the user. eDOT app calls different APIs based on the task request. For example, the eDOT app is responsible for displaying the parallel axes chart to the user. Parallel Axes Chart API handles the formatted JSON data that is required to plot this chart.
+
+ 
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_13.png}
+\caption{UML diagram for eDOT }
+\label{fig:5-13}
+\label{fig:f5_13}
+\end{figure}
+
+
+
+%Figure~\ref{fig:5-13} UML diagram for eDOT
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_14.png}
+\caption{Entity relationship diagram }
+\label{fig:5-14}
+\label{fig:f5_14}
+\end{figure}
+
+%
+%Figure~\ref{fig:5-14} Entity relationship diagram
+
+
+\subsection{Database}
+
+
+System interface consists of a database – ‘edot’. The main tables in the edot database are combination, glass, slave, and request. The tables are discussed in the following sections. Entity relation diagram (information system’s entities and the relationships between those entities) of edot database is shown in Figure ~\ref{fig:f5_14}.
+
+\subsubsection{Slave}
+
+
+The table slave stores data related to slave instances. The main fields of the table are instanceId, ip\_address, name, start time and state.
+
+In AWS, each instance is uniquely recognised by an instance id, so the instanceid field is used for slave identification.
+
+Information related to Instance ID and IP address can be found on AWS console as shown in Figure ~\ref{fig:f5_15}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_15.png}
+\caption{AWS instance metadata }
+\label{fig:5-15}
+\label{fig:f5_15}
+\end{figure}
+
+
+
+
+%Figure~\ref{fig:5-15} AWS instance metadata
+
+
+AWS Instance IDs are a unique ID for each slave.
+
+Figure ~\ref{fig:f5_16} shows the information related to some of the slaves.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_16.png}
+\caption{Slave table in eDOT database }
+\label{fig:5-16}
+\label{fig:f5_16}
+\end{figure}
+
+%
+%Figure~\ref{fig:5-16} Slave table in eDOT database
+
+\subsubsection{Request}
+
+
+The table request stores data related to input parameters and the current status of the request from users.  Figure ~\ref{fig:f5_17} shows data stored in the request table.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\columnwidth]{figures/5_17.png}
+\caption{Request table in eDOT database }
+\label{fig:5-17}
+\label{fig:f5_17}
+\end{figure}
+
+
+%
+%Figure~\ref{fig:5-17} Request table in eDOT database
+
+\subsubsection{Combination}
+
+
+The table combination stores data related to variable parameters from the user interface for a particular request id, assigned slave id by master instance, and the output energy consumption.  Figure ~\ref{fig:f5_18} shows data stored in the slave table. Once the energy simulation is completed by a slave instance, the energy and status fields are updated
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\columnwidth]{figures/5_18.png}
+\caption{Combination table in eDOT database }
+\label{fig:5-18}
+\label{fig:f5_18}
+\end{figure}
+
+%
+%Figure~\ref{fig:5-18} Combination table in eDOT database
+
+\subsubsection{Glass}
+
+
+The table glass stores data related to glass parameters. Figure ~\ref{fig:f5_19} shows some of the glass data in the table.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\columnwidth]{figures/5_19.png}
+\caption{Glass table in eDOT database }
+\label{fig:5-19}
+\label{fig:f5_19}
+\end{figure}
+
+
+%
+%Figure~\ref{fig:5-19} Glass table in eDOT database
+
+\subsection{User Inputs}
+
+
+The user interface of the tool is shown in Figure ~\ref{fig:f5_20}. As discussed in the methodology, there are fixed parameters and variable parameters. The user needs to enter these parameters. Variable parameters modelled in the eDOT are aspect ratio, orientation, overhang size, WWR and glass type. 
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\columnwidth]{figures/5_20.png}
+\caption{User interface of the tool }
+\label{fig:5-20}
+\label{fig:f5_20}
+\end{figure}
+
+
+%
+%Figure~\ref{fig:5-20} User interface of the tool
+
+\subsection{Generating IDF files}
+
+
+EnergyPlus IDF is a text file, which contains a list of all input in a specific format. The input data file is the primary file that EnergyPlus uses for simulation. An IDF contains classes, objects, and fields as shown in Figure ~\ref{fig:f5_21}. A class comprises a group of objects. Classes can be defined anywhere in the IDF and the sequence of classes does not matter. Additional details can be found in the EnergyPlus input output reference guide \cite{EnergyPlus2015a}.
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_21.png}
+\caption{Class, Field and Objects in IDF }
+\label{fig:5-21}
+\label{fig:f5_21}
+\end{figure}
+%
+%Figure~\ref{fig:5-21} Class, Field and Objects in IDF
+
+For the generation of IDF, there are six segments defined in the program as shown in Figure ~\ref{fig:f5_22}. One of the segments is selected, based on user inputs for the number of floors and window type.
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_22.png}
+\caption{Segments for the template }
+\label{fig:5-22}
+\label{fig:f5_22}
+\end{figure}
+
+
+%
+%Figure~\ref{fig:5-22} Segments for the template
+
+
+Once the segment is selected, there are different modules to create an IDF in the program. These modules are related to building, schedule, construction, geometry, internal gains, daylight control, and automatic shading control. The different modules are shown in Figure ~\ref{fig:f5_23}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_23.png}
+\caption{Modules for the template }
+\label{fig:5-23}
+\label{fig:f5_23}
+\end{figure}
+
+
+
+%
+%Figure~\ref{fig:5-23} Modules for the template
+
+The different modules are described as follows:
+
+\subsubsection{Building}
+
+
+The building module consists of a field ‘North Axis’ which specifies the orientation of the building, relative to true north. Based on user input for the orientation parameter, the value is updated in the template file. Figure ~\ref{fig:f5_24} shows a highlighted north axis field.
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_24.png}
+\caption{Orientation as an input in IDF }
+\label{fig:5-24}
+\label{fig:f5_24}
+\end{figure}
+
+
+
+%
+%Figure~\ref{fig:5-24} Orientation as an input in IDF
+
+\subsubsection{Schedule}
+Schedules are selected based on building type. As of now, there are three building types – office, educational, and retail. The user can select one of these types. Figure ~\ref{fig:f5_25} shows how schedules for lighting and equipment load profiles are defined in the IDF. For flexibility, the compact type of schedule is used in the IDF.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_25.png}
+\caption{Definitions of schedules in IDF }
+\label{fig:5-25}
+\label{fig:f5_25}
+\end{figure}
+
+
+%
+%Figure~\ref{fig:5-25} Definitions of schedules in IDF
+
+\subsubsection{Construction}
+The construction module contains information related to material and construction of different components in the building. In eDOT, three variables related to glass properties; U-factor, Solar Heat Gain Coefficient, and Visible Transmittance are updated and all other construction details are kept constant. Figure ~\ref{fig:f5_26} shows glass properties of a window in the IDF that are updated as per data from the user.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_26.png}
+\caption{Glass properties in IDF }
+\label{fig:5-26}
+\label{fig:f5_26}
+\end{figure}
+
+
+
+%
+%Figure~\ref{fig:5-26} Glass properties in IDF
+% section 5.3.5.4
+\subsubsection{Geometry}
+Based on inputs from a user regarding the total built-up area (A), aspect ratio (AR), and number of floors (n), the building length (\textit{Building\_Length}) and width (\textit{Building\_Width}) are calculated.
+\begin{equation}
+Building\_Width = \sqrt{A / n / AR}
+\end{equation}
+
+
+\begin{equation}
+Building\_Length = A / n / Building\_Width
+\end{equation}
+
+
+
+The building coordinates are then generated for building, zone, and surface levels. A relative coordinate system is followed as it allows flexibility of rapid change to observe changes in building results due to orientation and position. The lower left corner is chosen to define starting vertex position, and vertex entry direction is taken as counter clockwise. In EnergyPlus, the surfaces are always specified as being viewed from the outside of the zone to which they belong.
+
+% working good til here
+%
+%
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_27.png}
+\caption{Five zone model with aspect ratio = 2 }
+\label{fig:5-27}
+\label{fig:f5_27}
+\end{figure}
+%
+%
+%
+%
+%Figure~\ref{fig:5-27} Five zone model with aspect ratio = 2
+%
+A typical floor plan for Aspect Ratio 2 is shown in Figure ~\ref{fig:f5_27}. The starting vertex positions of the different zones are calculated as shown in Table~\ref{tab:5-3}.
+%
+%Table~\ref{tab:5-3}  Coordinates for vertex
+
+\begin{center}
+\begin{table}[h]
+\caption{Coordinates for vertex}
+\label{tab:5-3}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}r!{\color{black}\vrule}l!{\color{black}\vrule}l!{\color{black}\vrule}} 
+\hline
+S.No. & Zone       & Starting vertex position
+   (x,y)                             \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{1} & Zone\_1    & \textit{(0,0)}                                                \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{2} & Zone\_2    & \textit{(Building\_Length – PerimeterDepth, PerimeterDepth)}  \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{3} & Zone\_3    & \textit{(PerimeterDepth, Building\_Width – PerimeterDepth)}   \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{4} & Zone\_4    & \textit{(0,0,0)}                                              \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{5} & Zone\_Core & \textit{(PerimeterDepth, PerimeterDepth)}                     \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+%
+%
+Figure ~\ref{fig:f5_28} shows the geometry input parameters in the IDF.
+%
+% 
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_28.png}
+\caption{Geometry parameters in IDF }
+\label{fig:5-28}
+\label{fig:f5_28}
+\end{figure}
+%
+%
+%Figure~\ref{fig:5-28} Geometry parameters in IDF
+
+
+For buildings of more than three floors, floor multiplier is used to reduce the computational effort. As per the study by Ellis et al. \cite{Ellis2005}, use of floor multiplier reduces data inputs with minimal loss in accuracy of output results.
+
+The eDOT tool supports the following window configurations:
+\begin{itemize}
+
+
+
+\item Strip window: Consists of a continuous horizontal band spanning all or most of the façade as shown in Figure ~\ref{fig:f5_29}
+
+\item Regular punched windows: Comprises sets of identical discrete windows, usually rectangular in shape as shown in Figure ~\ref{fig:f5_30}.
+\end{itemize}
+
+For the strip type of windows, window centerline is aligned to the wall horizontal centre line.
+
+The calculation for window dimension is as follows:
+
+\begin{equation}
+	Window\_Length =WALL\_Length- WallEdgedist× 2 
+\end{equation}
+
+
+
+
+
+
+\texttt{Window\_Sill} variable represents starting z-coordinate of the window.
+%
+%
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_29.png}
+\caption{Illustrative example of strip window with 24\% WWR }
+\label{fig:5-29}
+\label{fig:f5_29}
+\end{figure}
+%
+%
+%
+%Figure~\ref{fig:5-29} Illustrative example of strip window with 24\% WWR
+%
+For punched windows, the spacing between windows are calculated based on the WWR, as shown in Figure ~\ref{fig:f5_30}. The user input interface for punched windows in eDOT is shown in Figure ~\ref{fig:f5_31}.
+%
+%
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_30.png}
+\caption{Illustrative example of a regular window with 24\% WWR }
+\label{fig:5-30}
+\label{fig:f5_30}
+\end{figure}
+%
+%
+%
+%Figure~\ref{fig:5-30} Illustrative example of a regular window with 24% WWR
+%
+% 
+%
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_31.png}
+\caption{User interface for input of parameters relating to punched windows. }
+\label{fig:5-31}
+\label{fig:f5_31}
+\end{figure}
+%
+% 
+%
+%
+%Figure~\ref{fig:5-31} User interface for input of parameters relating to punched windows.
+%
+% 
+%
+%
+%
+Figure ~\ref{fig:f5_32} shows the fields and object for windows in IDF.
+%
+%
+%
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_32.png}
+\caption{Windows geometry parameters in IDF }
+\label{fig:5-32}
+\label{fig:f5_32}
+\end{figure}
+%
+%
+%
+%Figure~\ref{fig:5-32} Windows geometry parameters in IDF
+%5.3.5.5
+\subsubsection{Internal Gains}
+Based on the building type, internal gains are selected. The three classes for People, Lights, and ElectricEquipment are varied for internal gains.  Figure ~\ref{fig:f5_33} shows these three classes and the objects for the Lights class.
+
+
+
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_33.png}
+\caption{Internal gains in IDF }
+\label{fig:5-33}
+\label{fig:f5_33}
+\end{figure}
+
+%
+%Figure~\ref{fig:5-33} Internal gains in IDF
+
+\subsubsection{DaylightControl}
+
+
+DaylightControl module is to model daylight controls. Based on user input, daylight controls are installed in the project. In EnergyPlus, when daylight controls are on, daylighting illuminance levels are calculated and then used to determine how much the electric lighting can be reduced. The daylight illuminance level in a zone depends on many environmental factors and envelope parameters. Reduction of electric lighting depends on daylight illuminance level, illuminance set point, fraction of zone controlled, and type of lighting control \cite{EnergyPlus2015}.  Figure ~\ref{fig:f5_34} shows the fields and objects for the daylight controls modelling in EnergyPlus.
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_34.png}
+\caption{Daylight controls in IDF }
+\label{fig:5-34}
+\label{fig:f5_34}
+\end{figure}
+
+
+%
+%Figure~\ref{fig:5-34} Daylight controls in IDF
+\subsubsection{ShadeControl}
+
+
+Based on user input for shading control, this module is selected. Figure ~\ref{fig:f5_35} shows the objects of the shading controls. In eDOT, shading control type is OnIfHighSolarOnWindow. For this type of control, shading is activated if beam plus diffuse solar radiation incident on the window exceeds setpoint. The set point for blind control is kept fixed at 200 W.m-2.
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_35.png}
+\caption{Control of internal movable shades in IDF }
+\label{fig:5-35}
+\label{fig:f5_35}
+\end{figure}
+
+
+
+
+
+%
+%Figure~\ref{fig:5-35} Control of internal movable shades in IDF
+\subsubsection{HVAC}
+
+
+Based on the user-selected HVAC type, this module is selected. Figure ~\ref{fig:f5_36} shows HVAC parameters for Packaged Terminal Heat Pump (PTHP) type of system.
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_36.png}
+\caption{HVAC parameters in IDF }
+\label{fig:5-36}
+\label{fig:f5_36}
+\end{figure}
+
+
+%
+%Figure~\ref{fig:5-36} HVAC parameters in IDF
+
+Once all modules are selected and populated, an IDF is generated from the template.
+\subsection{Performing simulation and collation of results}
+
+
+eDOT performs energy simulations using parallel computing on the cloud. As shown in Figure ~\ref{fig:f5_12}, slave instances on the cloud are responsible for the simulations.
+
+Once a simulation is performed, output annual energy consumption is updated in the database combination table. Status is updated to completed in the combination table.
+
+When all the statuses are updated to completed in the combination table for the request id, the status field of the request table is also updated to completed. 
+\subsection{Spread of solution space}
+
+
+Out of the techniques discussed in section 5.2.5, the frequency distribution plot has been implemented in eDOT using Histogram API.
+\subsubsection{Histogram API}
+
+
+Based on simulation request id, a program fetches the data from SQL using a JPA repository in JAVA spring framework. EPI data are then divided into bins. A plot of the EPI bins and frequency is displayed to the user.  Flowchart of the API is shown in Figure ~\ref{fig:f5_37}.
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_37.png}
+\caption{Flowchart for the Histogram API }
+\label{fig:5-37}
+\label{fig:f5_37}
+\end{figure}
+
+
+
+%
+%Figure~\ref{fig:5-37} Flowchart for the Histogram API
+\subsection{Algorithm for finding strategies}
+
+
+Out of various techniques discussed in chapter 4, a simple algorithm (section 4.6) has been implemented in eDOT. This algorithm is implemented using Strategies API.
+\subsubsection{Strategies API}
+
+
+Based on simulation request id, a program fetches the data from SQL using a JPA repository in JAVA spring framework. Data is then filtered on annual energy consumption for the cutoff. The cutoff is defined as a percentage of the minimum EPI, above which all solutions are discarded. As of now cutoff input is hard-coded and fixed at 115\%. The filtered data corresponds to a low energy solutions space. The algorithm for finding design strategies are then used to identify the rules for early design. The workflow of strategies API is shown in Figure ~\ref{fig:f5_38}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_38.png}
+\caption{Flowchart for calculation of strategies }
+\label{fig:5-38}
+\label{fig:f5_38}
+\end{figure}
+
+
+%
+%Figure~\ref{fig:5-38} Flowchart for calculation of strategies
+\subsection{Visualisation}
+
+
+Out of three visualisation techniques discussed in section 5.2.6, parallel axes chart and building’s 3d with interactive sliders have been implemented in eDOT.
+\subsubsection{Parallel axes chart API}
+
+
+In eDOT, parallel axes chart is plotted using a library for parallel chart \cite{Bostock2011}. This library was integrated into the program. Source code for the parallel chart is available on GitHub. This code reads data for parallel axis from a JSON file. Some changes have been made in the program to read the data from the database instead of a static JSON file as shown in Figure ~\ref{fig:f5_39}. Based on simulation request id, a JAVA program fetches the data from SQL using a JPA repository in JAVA spring framework. Data is then sorted on annual energy consumption and divided into 11 groups. This data is plotted on the screen with JavaScript program. 
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_39.png}
+\caption{Flowchart for data preparation for parallel axis chart }
+\label{fig:5-39}
+\label{fig:f5_39}
+\end{figure}
+
+
+
+%
+%Figure~\ref{fig:5-39} Flowchart for data preparation for parallel axis chart
+
+\section{Case Studies}
+There are two case studies developed using eDOT for New Delhi and Hyderabad climates.
+
+\subsection{Case study for New Delhi}
+A hypothetical office building with a floor area of 400 m2 located in New Delhi has been considered. The climate of Delhi is an overlap between monsoon-influenced humid subtropical and semi-arid, with a large variation between summer and winter temperatures and precipitation \cite{Kottek2006}. Buildings situated in the New Delhi climate require cooling in the summer months (April to July) and heating in winter months (November to February). Figure ~\ref{fig:f5_40} shows the dry bulb temperature monthly variation in New Delhi. In this case of both heating and cooling demand, it is important to optimise various envelope parameters.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_40.png}
+\caption{Dry bulb temperature (°C) variation in New Delhi }
+\label{fig:5-40}
+\label{fig:f5_40}
+\end{figure}
+
+
+%
+%Figure~\ref{fig:5-40} Dry bulb temperature (°C) variation in New Delhi
+
+
+The user inputs for the case study are shown in Tables 5-3 and 5-4.
+
+
+
+Table~\ref{tab:5-4} Input fixed parameters for the case study
+
+
+
+\begin{center}
+\begin{table}[h]
+\caption{Input fixed parameters for the case study}
+\label{tab:5-4}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}l!{\color{black}\vrule}l!{\color{black}\vrule}} 
+\hline
+Parameter                 & value        \\ 
+\hline
+Location                  & New
+  Delhi  \\ 
+\hline
+Building Type             & Office       \\ 
+\hline
+Total Builtup
+  Area (m2) & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{400} \\ 
+\hline
+Number of Floors          & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{1} \\ 
+\hline
+Shading Control           & On           \\ 
+\hline
+HVAC Type                 & PTAC         \\ 
+\hline
+Window Type               & Strip        \\ 
+\hline
+Cool Roof                 & No           \\ 
+\hline
+Daylight Control          & On           \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+
+% Table~\ref{tab:5-5} Input variable parameters for the case study
+
+
+
+
+\begin{center}
+\begin{table}[h]
+\caption{Input variable parameters for the case study}
+\label{tab:5-5}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}l!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}} 
+\hline
+Parameter            & Minimum
+  Value & Maximum
+  Value & No.
+  of values, including min and max  \\ 
+\hline
+Aspect Ratio         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{5} \\ 
+\hline
+Orientation (Degree) & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{160} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{5} \\ 
+\hline
+Overhang (Degree)    & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{45} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{5} \\ 
+\hline
+WWR (\%)             & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{10} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{80} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{8} \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+%
+%Table~\ref{tab:5-6} Glass parameters for the case study
+
+
+
+
+\begin{center}
+\begin{table}[h]
+\caption{Glass parameters for the case study}
+\label{tab:5-6}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}r!{\color{black}\vrule}l!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}} 
+\hline
+Glass
+  ID & No. of Panes & U-value 
+  (W.m-2.K-1) & SHGC & VLT   \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{1} & Single       & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{6.17} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.81} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.88} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{2} & Single       & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{6.17} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.61} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.57} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{3} & Double       & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.85} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.72} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.77} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{4} & Double       & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.46} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{5} & Double       & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.75} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.27} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.2} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{6} & Double       & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.59} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.24} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.4} \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+
+
+
+The total number of combinations of parameter values for the case study is 6,000.   
+\subsubsection{Results and discussions for New Delhi}
+
+
+The simulation results show that there is a spread of energy consumption from 91 to 180 kWh/m2.year for the case study. A histogram of the data shown in Figure ~\ref{fig:f5_41} shows that most of the solutions lie in the lower energy range. This indicates a potential for design flexibility, as discussed in earlier sections.
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_41.png}
+\caption{Distribution of energy use intensity for the case study – I }
+\label{fig:5-41}
+\label{fig:f5_41}
+\end{figure}
+
+%
+%Figure~\ref{fig:5-41} Distribution of energy use intensity for the case study – I
+
+
+Figure ~\ref{fig:f5_42} shows the energy impact for the design parameters; it can be seen that WWR and glass type have a substantially greater impact than the other parameters.
+
+
+A parallel coordinate graph generated for all the solutions is shown in Figure ~\ref{fig:f5_43}. By using this plot, the user can identify the ranges of the parameter based on energy consumption.
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_42.png}
+\caption{Parameter Impact for the case study }
+\label{fig:5-42}
+\label{fig:f5_42}
+\end{figure}
+
+%
+%Figure 542 Parameter Impact for the case study
+
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_43.png}
+\caption{Parallel coordinate graph for all solutions }
+\label{fig:5-43}
+\label{fig:f5_43}
+\end{figure}
+
+
+%
+%Figure~\ref{fig:5-43} Parallel coordinate graph for all solutions
+
+The strategy identification algorithm developed in this work has been applied to the simulation results and the strategies identified by the tool are shown in Table~\ref{tab:5-5}. The cut-off limit for energy consumption was set to 115% of the minimum EPI.
+
+It can be seen that low WWR is one of the strategies for designing an efficient building for the case. If WWR is restricted to 10\%, all other studied parameters can be chosen in any range, and the building energy consumption still lies in the lowest 115\% range. Other strategies are low to medium WWR with high-performance glass, and low to medium WWR with a large overhang. Figures ~\ref{fig:f5_21}, ~\ref{fig:f5_22}, and ~\ref{fig:f5_23} show the parallel coordinate graphs for these strategies.
+
+
+%Table~\ref{tab:5-7} Strategies generated from the tool
+
+
+\begin{center}
+\begin{table}[h]
+\caption{Strategies generated from the tool}
+\label{tab:5-7}
+%\footnotesize\rm
+\centering
+\footnotesize
+\begin{tabular}{|p{\dimexpr0.9700\textwidth/3-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/3-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/3-2\tabcolsep\relax}|} 
+\hline
+Strategy & Restriction                                          & Design Freedom                                                                        \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{1} & WWR = 10\%                                           & Orientation:
+  Any
+  Aspect Ratio:
+  Any
+  Glass Type:
+  Any
+  Overhang
+  Depth: Any  \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{2} & WWR = 10\% to 50\%  SHGC = 0.24,
+  VLT 40\%          & Orientation:
+  Any
+  Aspect Ratio:
+  Any
+  Overhang
+  Depth: Any                      \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{3} & WWR = 10\% to
+  30\%  Overhang Depth = Window Height & Orientation:
+  Any
+  Aspect Ratio:
+  Any
+  Glass Type:
+  Any                          \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_44.png}
+\caption{Strategy: 1 }
+\label{fig:5-44}
+\label{fig:f5_44}
+\end{figure}
+
+
+%
+%
+%Figure~\ref{fig:5-44} Strategy: 1
+
+
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_45.png}
+\caption{Strategy: 2 }
+\label{fig:5-45}
+\label{fig:f5_45}
+\end{figure}
+
+
+
+%Figure~\ref{fig:5-45} Strategy: 2
+
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_46.png}
+\caption{Strategy: 3 }
+\label{fig:5-46}
+\label{fig:f5_46}
+\end{figure}
+
+
+
+%Figure~\ref{fig:5-46} Strategy: 3
+
+It may be noted that all three strategies (shown in Figure ~\ref{fig:f5_44}, Figure ~\ref{fig:f5_45}, and Figure ~\ref{fig:f5_46}) lead to approximately the same predicted energy consumption (~100 kWh/m2.year). In the Low to Medium High WWR and High-Performance Glass strategy, increasing the WWR increases the solar gain but also increases the daylight levels, and thus reducing the electric lighting consumption.
+
+
+\subsection{Case study for Hyderabad}
+
+
+The second case study has been developed for a hypothetical office building with a floor area of 1000 m2 located in Hyderabad. The climate of Hyderabad has a tropical wet and dry climate bordering on a hot semi-arid climate. Figure ~\ref{fig:f5_47} shows the dry bulb temperature variation for each month.
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_47.png}
+\caption{Dry bulb temperature (°C) variation in Hyderabad }
+\label{fig:5-47}
+\label{fig:f5_47}
+\end{figure}
+
+
+
+
+%Figure~\ref{fig:5-47} Dry bulb temperature (°C) variation in Hyderabad
+
+The building model includes both shading and daylight controls. The user inputs are shown in Tables 5-6 and 5-7.
+
+
+%Table~\ref{tab:5-8} Input fixed parameters for the case study
+
+
+\begin{center}
+\begin{table}[h]
+\caption{Input fixed parameters for the case study}
+\label{tab:5-8}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}l!{\color{black}\vrule}l!{\color{black}\vrule}} 
+\hline
+Parameter                 & value      \\ 
+\hline
+Location                  & Hyderabad  \\ 
+\hline
+Building Type             & Office     \\ 
+\hline
+Total Builtup
+  Area (m2) & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=4.0]{1000} \\ 
+\hline
+Number of Floors          & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=4.0]{1} \\ 
+\hline
+Shading Control           & ON         \\ 
+\hline
+HVAC Type                 & PTAC       \\ 
+\hline
+Window Type               & Strip      \\ 
+\hline
+Cool Roof                 & No         \\ 
+\hline
+Daylight Control          & On         \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+Parameter
+
+value
+
+
+
+
+% Table~\ref{tab:5-9} Input parameters for the case study in Hyderabad
+ 
+\begin{center}
+\begin{table}[h]
+\caption{Input parameters for the case study in Hyderabad}
+\label{tab:5-9}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}l!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}} 
+\hline
+Parameter            & Minimum
+  Value & Maximum
+  Value & No.
+  of values, including min and max  \\ 
+\hline
+Aspect Ratio         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{10} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{10} \\ 
+\hline
+Orientation (Degree) & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{180} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{10} \\ 
+\hline
+Overhang (Degree)    & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{45} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{10} \\ 
+\hline
+WWR (\%)             & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{90} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{10} \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+
+
+
+%Table~\ref{tab:5-10} Glass parameters for the case study in Hyderabad
+
+
+\begin{center}
+\begin{table}[h]
+\caption{Glass parameters for the case study in Hyderabad}
+\label{tab:5-10}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}} 
+\hline
+Glass ID & U-value 
+   (W.m-2.K-1) & SHGC & VLT   \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.50} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.26} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.50} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.59} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.24} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.40} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.50} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.32} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.68} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.44} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.70} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.83} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.57} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.71} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.81} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.57} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.70} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{6.31} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.72} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.82} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.56} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.70} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.78} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{9} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{6.17} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.81} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.88} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{10} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.58} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.82} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.83} \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+
+The total number of combinations of parameter values for the case study is 105. All simulations have been performed in parallel using cloud computing.  
+\subsubsection{Results and discussions for Hyderabad}
+
+
+The simulation results show that there is a spread of energy consumption for the case study from 88 to 198 kWh/m2.year. A histogram of the data shown in Figure ~\ref{fig:f5_48} shows that most of the solutions lie in the lower energy range.  This indicates a potential for design flexibility, as discussed in the earlier section.
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_48.png}
+\caption{Distribution of energy use intensity for the case study –II }
+\label{fig:5-48}
+\label{fig:f5_48}
+\end{figure}
+ 
+
+
+%Figure~\ref{fig:5-48} Distribution of energy use intensity for the case study –II
+
+ 
+ 
+
+Figure ~\ref{fig:f5_49} shows the energy impact for the design parameters; it can be seen that WWR and glass type have a substantially greater impact than the other parameters.
+
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_49.png}
+\caption{Parameter impact for the case study }
+\label{fig:5-49}
+\label{fig:f5_49}
+\end{figure}
+
+
+
+%Figure~\ref{fig:5-49} Parameter impact for the case study
+
+
+A parallel coordinate graph generated for all the solutions is shown in Figure ~\ref{fig:f5_50}. The strategy identification algorithm developed in this work has been applied to the simulation results and the strategies identified by the tool are shown in Table~\ref{tab:5-11}. The cut-off limit for energy consumption was set to 115%.
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_50.png}
+\caption{Parallel axes graph for all solutions}
+\label{fig:5-50}
+\label{fig:f5_50}
+\end{figure}
+
+
+%
+%
+%Figure~\ref{fig:5-50} Parallel axes graph for all solutions
+
+
+It can be seen that Low WWR is one of the strategies for designing an efficient building for the case study. If WWR is restricted to 10\%, all other studied parameters can be chosen in any range, and the building energy consumption still lies in the lowest 115\% range. Other strategies are low to medium WWR with high-performance glass, and low to medium WWR with a large overhang. Figure ~\ref{fig:f5_51}, Figure ~\ref{fig:f5_52}, and Figure ~\ref{fig:f5_53} show the parallel coordinate graphs for these strategies.
+
+
+%Table~\ref{tab:5-11} Strategies generated from the tool
+
+\begin{center}
+\begin{table}[h]
+\caption{ Strategies generated from the tool}
+\label{tab:5-11}
+%\footnotesize\rm
+\centering
+\footnotesize
+\begin{tabular}{|p{\dimexpr0.9700\textwidth/3-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/3-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/3-2\tabcolsep\relax}|} 
+\hline
+Strategy & Restriction                                          & Design Freedom                                                                        \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{1} & WWR = 10\%                                           & Orientation:
+  Any
+  Aspect Ratio:
+  Any
+  Glass Type:
+  Any
+  Overhang
+  Depth: Any  \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{2} & WWR = 10\% to 50\%  SHGC = 0.24,
+  VLT 40\%          & Orientation:
+  Any
+  Aspect Ratio:
+  Any
+  Overhang
+  Depth: Any                      \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{3} & WWR = 10\% to
+  30\%  Overhang Depth = Window Height & Orientation:
+  Any
+  Aspect Ratio:
+  Any
+  Glass Type:
+  Any                          \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_51.png}
+\caption{Strategy: 1 }
+\label{fig:5-51}
+\label{fig:f5_51}
+\end{figure}
+
+
+
+
+%Figure~\ref{fig:5-51} Strategy: 1
+
+
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_52.png}
+\caption{Strategy: 2 }
+\label{fig:5-52}
+\label{fig:f5_52}
+\end{figure}
+
+
+%Figure~\ref{fig:5-52} Strategy: 2
+
+
+
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/5_53.png}
+\caption{Strategy: 3 }
+\label{fig:5-53}
+\label{fig:f5_53}
+\end{figure}
+
+%
+%Figure~\ref{fig:5-53} Strategy: 3
+
+
+It may be noted that all three strategies lead to approximately the same predicted energy consumption. In the Low to Medium High WWR and High-Performance Glass strategy, increasing the WWR increases the solar gain but also increases the daylight levels, reducing the electric lighting consumption.
+
+
+\section{Summary}
+
+5.5         Summary
+In this chapter, a methodology was discussed that can help architects and designers to select design parameters for energy efficient design in the early design stage. This methodology consists of taking user inputs for parametric simulations, generating combinations of design parameter values, analysing their simulation results and providing guidance to the design team on the combinations of design parameter values that result in low energy performance. This methodology was implemented in a tool intended for users who do not have expertise in energy simulation. The simulation results and the design strategies were visualised through the interactive parallel axes graph. To conclude, case studies for the cities of Delhi and Hyderabad showcasing the pilot version of the tool were presented. 
+

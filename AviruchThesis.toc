@@ -1,0 +1,144 @@
+\contentsline {chapter}{Acknowledgements}{iv}{chapter*.1}%
+\contentsline {chapter}{Abstract}{vi}{chapter*.2}%
+\contentsline {chapter}{List of Abbreviations}{xv}{chapter*.6}%
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Motivation and background}{1}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}Stages of building design}{2}{subsection.1.1.1}%
+\contentsline {section}{\numberline {1.2}Problem statement}{2}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Aim and research questions}{3}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Method}{3}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Organisation of the thesis}{4}{section.1.5}%
+\contentsline {chapter}{\numberline {2}Literature Review}{5}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Introduction}{5}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Importance of tools for the early design stage}{5}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Methods for energy simulation speedup}{9}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Humanly describable clustering}{10}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Weather data in the early design}{10}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Equivalent SHGC for dynamic and complex fenestration design}{11}{section.2.6}%
+\contentsline {section}{\numberline {2.7}Identified Gaps}{13}{section.2.7}%
+\contentsline {chapter}{\numberline {3}Speed up for parametric building energy simulations}{15}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Introduction}{15}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Background - Machine learning regression}{17}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Support Vector Regression}{17}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}k Nearest Neighbour}{18}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Performance metrics for learning algorithms}{18}{subsection.3.2.3}%
+\contentsline {section}{\numberline {3.3}Machine learning regression for speedup}{19}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Case Studies}{19}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Building model description}{20}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Jaipur}{21}{subsection.3.4.2}%
+\contentsline {subsubsection}{\numberline {3.4.2.1}Data selection for training}{22}{subsubsection.3.4.2.1}%
+\contentsline {subsubsection}{\numberline {3.4.2.2}Results}{22}{subsubsection.3.4.2.2}%
+\contentsline {subsection}{\numberline {3.4.3}Hyderabad}{23}{subsection.3.4.3}%
+\contentsline {subsubsection}{\numberline {3.4.3.1}Data selection for training}{24}{subsubsection.3.4.3.1}%
+\contentsline {subsubsection}{\numberline {3.4.3.2}Results}{24}{subsubsection.3.4.3.2}%
+\contentsline {subsection}{\numberline {3.4.4}Comparison of results for both cities}{26}{subsection.3.4.4}%
+\contentsline {section}{\numberline {3.5}Parallel Computing}{27}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Summary}{28}{section.3.6}%
+\contentsline {chapter}{\numberline {4}Humanly describable clustering for finding \& communicating design strategies}{32}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Introduction}{32}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Problem statement}{32}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Conventional clustering algorithms}{33}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}K-Means}{33}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}EM Clustering}{35}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}DBSCAN}{35}{subsection.4.3.3}%
+\contentsline {section}{\numberline {4.4}Explainable clustering}{37}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Comparison of clustering techniques}{37}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Algorithms for finding Axis Aligned Hyper Rectangles}{37}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Case studies}{40}{section.4.7}%
+\contentsline {subsection}{\numberline {4.7.1}Integration of Lemley et al. algorithm for finding strategies}{41}{subsection.4.7.1}%
+\contentsline {subsection}{\numberline {4.7.2}Results and discussions}{43}{subsection.4.7.2}%
+\contentsline {section}{\numberline {4.8}Summary}{45}{section.4.8}%
+\contentsline {chapter}{\numberline {5}Development of an early design tool}{47}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Introduction}{47}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Methodology}{47}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Step 1: Getting user inputs}{47}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Step 2: Generating input files for simulations}{49}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Step 3: Performing energy simulation}{49}{subsection.5.2.3}%
+\contentsline {subsection}{\numberline {5.2.4}Step 4: Finding spread of solution space}{49}{subsection.5.2.4}%
+\contentsline {subsubsection}{\numberline {5.2.4.1}Solution histogram}{50}{subsubsection.5.2.4.1}%
+\contentsline {subsubsection}{\numberline {5.2.4.2}Impact of parameters}{50}{subsubsection.5.2.4.2}%
+\contentsline {subsubsection}{\numberline {5.2.4.3}Decision tree}{52}{subsubsection.5.2.4.3}%
+\contentsline {subsection}{\numberline {5.2.5}Step 5: Finding strategies}{53}{subsection.5.2.5}%
+\contentsline {subsection}{\numberline {5.2.6}Step 6: Visualising results}{53}{subsection.5.2.6}%
+\contentsline {subsubsection}{\numberline {5.2.6.1}Parallel Axes graph}{53}{subsubsection.5.2.6.1}%
+\contentsline {subsubsection}{\numberline {5.2.6.2}Heatmaps}{54}{subsubsection.5.2.6.2}%
+\contentsline {subsubsection}{\numberline {5.2.6.3}3D model of building with a change in annual energy}{55}{subsubsection.5.2.6.3}%
+\contentsline {subsection}{\numberline {5.2.7}Step 7: Refining inputs}{55}{subsection.5.2.7}%
+\contentsline {section}{\numberline {5.3}Development of Early Design Optimization Tool (eDOT)}{55}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Description of tool}{56}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}System Architecture}{57}{subsection.5.3.2}%
+\contentsline {subsubsection}{\numberline {5.3.2.1}Master instance}{57}{subsubsection.5.3.2.1}%
+\contentsline {subsubsection}{\numberline {5.3.2.2}Slave instances}{57}{subsubsection.5.3.2.2}%
+\contentsline {subsubsection}{\numberline {5.3.2.3}eDOT App}{58}{subsubsection.5.3.2.3}%
+\contentsline {subsection}{\numberline {5.3.3}Database}{58}{subsection.5.3.3}%
+\contentsline {subsubsection}{\numberline {5.3.3.1}Slave}{58}{subsubsection.5.3.3.1}%
+\contentsline {subsubsection}{\numberline {5.3.3.2}Request}{59}{subsubsection.5.3.3.2}%
+\contentsline {subsubsection}{\numberline {5.3.3.3}Combination}{59}{subsubsection.5.3.3.3}%
+\contentsline {subsubsection}{\numberline {5.3.3.4}Glass}{59}{subsubsection.5.3.3.4}%
+\contentsline {subsection}{\numberline {5.3.4}User Inputs}{59}{subsection.5.3.4}%
+\contentsline {subsection}{\numberline {5.3.5}Generating IDF files}{59}{subsection.5.3.5}%
+\contentsline {subsubsection}{\numberline {5.3.5.1}Building}{60}{subsubsection.5.3.5.1}%
+\contentsline {subsubsection}{\numberline {5.3.5.2}Schedule}{60}{subsubsection.5.3.5.2}%
+\contentsline {subsubsection}{\numberline {5.3.5.3}Construction}{60}{subsubsection.5.3.5.3}%
+\contentsline {subsubsection}{\numberline {5.3.5.4}Geometry}{60}{subsubsection.5.3.5.4}%
+\contentsline {subsubsection}{\numberline {5.3.5.5}Internal Gains}{61}{subsubsection.5.3.5.5}%
+\contentsline {subsubsection}{\numberline {5.3.5.6}DaylightControl}{61}{subsubsection.5.3.5.6}%
+\contentsline {subsubsection}{\numberline {5.3.5.7}ShadeControl}{62}{subsubsection.5.3.5.7}%
+\contentsline {subsubsection}{\numberline {5.3.5.8}HVAC}{62}{subsubsection.5.3.5.8}%
+\contentsline {subsection}{\numberline {5.3.6}Performing simulation and collation of results}{62}{subsection.5.3.6}%
+\contentsline {subsection}{\numberline {5.3.7}Spread of solution space}{62}{subsection.5.3.7}%
+\contentsline {subsubsection}{\numberline {5.3.7.1}Histogram API}{62}{subsubsection.5.3.7.1}%
+\contentsline {subsection}{\numberline {5.3.8}Algorithm for finding strategies}{63}{subsection.5.3.8}%
+\contentsline {subsubsection}{\numberline {5.3.8.1}Strategies API}{63}{subsubsection.5.3.8.1}%
+\contentsline {subsection}{\numberline {5.3.9}Visualisation}{63}{subsection.5.3.9}%
+\contentsline {subsubsection}{\numberline {5.3.9.1}Parallel axes chart API}{63}{subsubsection.5.3.9.1}%
+\contentsline {section}{\numberline {5.4}Case Studies}{63}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Case study for New Delhi}{63}{subsection.5.4.1}%
+\contentsline {subsubsection}{\numberline {5.4.1.1}Results and discussions for New Delhi}{65}{subsubsection.5.4.1.1}%
+\contentsline {subsection}{\numberline {5.4.2}Case study for Hyderabad}{65}{subsection.5.4.2}%
+\contentsline {subsubsection}{\numberline {5.4.2.1}Results and discussions for Hyderabad}{67}{subsubsection.5.4.2.1}%
+\contentsline {section}{\numberline {5.5}Summary}{67}{section.5.5}%
+\contentsline {chapter}{\numberline {6}Finding surrogate weather files}{87}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Introduction}{87}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Methodology}{87}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Development of Surrogate City Finder}{88}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}System interface}{88}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Dependencies}{88}{subsection.6.3.2}%
+\contentsline {subsection}{\numberline {6.3.3}Searching for surrogate weather data}{89}{subsection.6.3.3}%
+\contentsline {section}{\numberline {6.4}Testing of the SCF tool}{90}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Description of the simulation models}{90}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.4.2}Results}{91}{subsection.6.4.2}%
+\contentsline {section}{\numberline {6.5}Summary}{92}{section.6.5}%
+\contentsline {chapter}{\numberline {7}An approach to calculate solar heat gain coefficient of dynamic and complex fenestration}{97}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Introduction}{97}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Calculation of equivalent shading factor in various codes}{97}{section.7.2}%
+\contentsline {subsection}{\numberline {7.2.1}Calculation of equivalent shading factor in ECBC}{97}{subsection.7.2.1}%
+\contentsline {subsection}{\numberline {7.2.2}Calculation of M-factor in ASHRAE 90.1-2016}{98}{subsection.7.2.2}%
+\contentsline {subsection}{\numberline {7.2.3}Calculation of effective shading coefficients in CEC Singapore}{98}{subsection.7.2.3}%
+\contentsline {subsection}{\numberline {7.2.4}Calculation of external shading multiplier in the Hong Kong Code}{99}{subsection.7.2.4}%
+\contentsline {section}{\numberline {7.3}Saving potential with fixed and dynamic shading}{100}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Problem statement}{101}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Approach}{101}{section.7.5}%
+\contentsline {section}{\numberline {7.6}Methodology}{102}{section.7.6}%
+\contentsline {section}{\numberline {7.7}Development of the tool}{104}{section.7.7}%
+\contentsline {subsection}{\numberline {7.7.1}Building model description}{105}{subsection.7.7.1}%
+\contentsline {subsection}{\numberline {7.7.2}System Interface}{106}{subsection.7.7.2}%
+\contentsline {section}{\numberline {7.8}Results and validation}{107}{section.7.8}%
+\contentsline {subsubsection}{\numberline {7.8.0.1}ASHRAE 90.1-2016}{107}{subsubsection.7.8.0.1}%
+\contentsline {subsubsection}{\numberline {7.8.0.2}ECBC-India}{108}{subsubsection.7.8.0.2}%
+\contentsline {subsubsection}{\numberline {7.8.0.3}The building energy efficiency regulation - Hong Kong}{108}{subsubsection.7.8.0.3}%
+\contentsline {subsubsection}{\numberline {7.8.0.4}Guidelines on ETTV for buildings - Singapore}{109}{subsubsection.7.8.0.4}%
+\contentsline {subsubsection}{\numberline {7.8.0.5}Effect of dynamic shading}{110}{subsubsection.7.8.0.5}%
+\contentsline {section}{\numberline {7.9}Summary}{111}{section.7.9}%
+\contentsline {chapter}{\numberline {8}Summary and conclusions}{114}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Summary}{114}{section.8.1}%
+\contentsline {subsection}{\numberline {8.1.1}Machine learning methods for speedup}{115}{subsection.8.1.1}%
+\contentsline {subsection}{\numberline {8.1.2}Humanly describable clustering}{115}{subsection.8.1.2}%
+\contentsline {subsection}{\numberline {8.1.3}Development of early design optimisation tool}{115}{subsection.8.1.3}%
+\contentsline {subsection}{\numberline {8.1.4}Surrogate City Finder (SCF)}{115}{subsection.8.1.4}%
+\contentsline {subsection}{\numberline {8.1.5}Calculation of SHGC of dynamic and complex fenestration}{116}{subsection.8.1.5}%
+\contentsline {section}{\numberline {8.2}Limitations and future scope of work}{116}{section.8.2}%
+{\@tempskipb 3.0ex plus 1pt\relax }
+\contentsline {chapter}{{References}}{117}{chapter*.149}%
+\contentsline {chapter}{\numberline {}{\it Appendix}\ {\it A}:\ eDOT interface}{133}{appendix.A}%
+\contentsline {chapter}{List of publications}{137}{appendix*.160}%

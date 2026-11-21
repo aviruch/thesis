@@ -1,0 +1,192 @@
+%%  $Description: Thesis - Early Design Methodology for Energy Efficient Building Design
+%%  $Author: Aviruch Bhatia $
+%%  $Date: July 2019  $
+%%  $Revision: 1.0 $
+
+\documentclass[11pt]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{iiit_thesis}
+\usepackage{times}
+\usepackage{epsfig}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{latexsym}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{siunitx}
+\usepackage{acronym}
+\usepackage[linesnumbered,ruled,vlined,noend,algochapter]{algorithm2e}
+\usepackage{enumerate}% http://ctan.org/pkg/enumerate
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+%% Floats and footnotes are set single spaced (replaces the obsolete
+%% \@xfloat patch that used to live in iiit_thesis.sty)
+\AtBeginEnvironment{figure}{\renewcommand{\baselinestretch}{1}\normalsize}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\normalsize}
+\AtBeginEnvironment{longtable}{\renewcommand{\baselinestretch}{1}\normalsize}
+\graphicspath{{figures/}{Figure/}{images/}{./}} % To include images in other directories
+
+%% Greek / symbol characters that appear literally in the source
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2018}{`}
+\DeclareUnicodeCharacter{2019}{'}
+\DeclareUnicodeCharacter{201C}{``}
+\DeclareUnicodeCharacter{201D}{''}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2212}{-}
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{'}}
+
+%% \br is used as a rule inside several tables (IOP-style source)
+\providecommand{\br}{\hline}
+\providecommand{\mr}{\hline}
+
+\long\def\symbolfootnote[#1]#2{\begingroup%
+\def\thefootnote{\fnsymbol{footnote}}\footnote[#1]{#2}\endgroup}
+\renewcommand{\baselinestretch}{1.2}
+\onecolumn
+%--------------------------------------------------------
+
+\begin{document}
+\pagenumbering{roman}
+
+%% TITLE PAGE
+\input{titlePage.tex}
+
+%% COPYRIGHT PAGE
+\newpage
+\thispagestyle{empty}
+\renewcommand{\thesisdedication}{{\large Copyright \copyright~~IIIT, Hyderabad, 2019\\}{\large All Rights Reserved\\}}
+\thesisdedicationpage
+
+%% CERTIFICATE PAGE
+\input{certificate.tex}
+
+%%% DEDICATION PAGE
+%%\newpage
+%%\thispagestyle{empty}
+%%\renewcommand{\thesisdedication}{\large To SOMEONE}
+%%\thesisdedicationpage
+
+\phdthesis
+\renewcommand{\baselinestretch}{1.5}
+
+% ACKNOWLEDGEMENTS PAGE
+\chapter*{Acknowledgements}
+\label{ch:ack}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+\input{acknowledgements.tex}
+
+%% ABSTRACT PAGE
+\chapter*{Abstract}
+\label{ch:abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\input{abstract.tex}
+
+\setcounter{tocdepth}{1} % show chapters and sections only in Contents
+\tableofcontents
+\listoffigures
+\listoftables
+%--------------------------------------------------------
+
+\chapter*{List of Abbreviations}
+\label{ch:abbre}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\input{chapter0Abbreviations.tex}
+
+%--------------------------------------------------------
+\cleardoublepage
+\pagenumbering{arabic}
+
+\chapter{Introduction}
+\label{ch:intro}
+\input{chapter1.tex}
+
+%--------------------------------------------------------
+
+\chapter{Literature Review}
+\label{ch:chap2}
+\input{chapter2.tex}
+
+%--------------------------------------------------------
+
+\chapter{Speed up for parametric building energy simulations}
+\label{ch:chap3}
+\input{chapter3.tex}
+
+%--------------------------------------------------------
+
+\chapter{Humanly describable clustering for finding \& communicating design strategies}
+\label{ch:chap4}
+\input{chapter4.tex}
+
+%--------------------------------------------------------
+
+\chapter{Development of an early design tool}
+\label{ch:chap5}
+\input{chapter5.tex}
+
+%--------------------------------------------------------
+
+\chapter{Finding surrogate weather files}
+\label{ch:chap6}
+\input{chapter6.tex}
+
+%--------------------------------------------------------
+
+\chapter[An approach to calculate solar heat gain coefficient of dynamic and complex
+fenestration]{An approach to calculate solar heat gain coefficient of dynamic and complex
+fenestration for inclusion in prescriptive compliance in energy codes}
+\label{ch:chap7}
+\input{chapter7.tex}
+
+%--------------------------------------------------------
+
+\chapter{Summary and conclusions}
+\label{ch:conc}
+\input{chapter8conclusion.tex}
+
+%--------------------------------------------------------
+
+%\bibliographystyle{latex8}
+\bibliographystyle{IEEEtran}
+\bibliography{bibchapter1,bibchapter4}
+
+%--------------------------------------------------------
+%%% Appendix
+\appendix
+\chapter{eDOT interface}
+\label{ch:appA}
+\input{chapter9appendix.tex}
+
+%--------------------------------------------------------
+
+% Recommended 'Related Publication'
+\chapter*{List of publications}
+\label{ch:relatedPubs}
+\addcontentsline{toc}{chapter}{List of publications}
+\input{relatedPapers.tex}
+
+%--------------------------------------------------------
+
+\end{document}

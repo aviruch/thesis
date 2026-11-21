@@ -1,0 +1,395 @@
+\section{Introduction}
+
+For building energy simulation weather data is essential, and weather file is needed in a specific format to simulate a building. Weather data for many cities are not available for use in energy simulation. ASHRAE 90.1-2016 \cite{ASHRAE9012016} states that “for locations where weather data are not available, the designer shall select available weather data that best represent the climate at the construction site.” However, ASHRAE 90.1 does not provide the method to select the best representative weather file.
+
+In this chapter, the methodology that has been developed to find similar weather data for the locations where weather data is not available is described here. Using the methodology, a tool called Surrogate City Finder (SCF) was created.
+\section{Methodology}
+
+
+The methodology consists of comparing temperature variation profiles of a city to all available weather files. The temperature profiles are extracted from a weather data source based on the name of the location, the details of the latitude, longitude, and altitude. The weather data can be obtained from web resources such as Wikipedia, AccuWeather \cite{accuweather} and Weather Underground \cite{weatherUnderground}.
+
+These values are then compared to all the weather data files available in the world. Various filters that help the user narrow down the data files by specific latitude range, altitude range, temperature difference and distance from the required location.
+
+Next step is to compare the temperature variation profile of the average maximum and average minimum temperatures for all the months in a year for both the cities. Root Mean Square (RMS) error is calculated for the input city with respect to all the available cities, and then the cities with the minimum RMS error are shortlisted.
+
+\section{Development of Surrogate City Finder}
+ 
+
+
+Surrogate City Finder is an easy to use web-based tool that can be used by building energy simulation professionals, researchers, HVAC designers, etc.
+
+The parameters that need to be entered are as follows:
+\begin{itemize}
+\item Location
+\item Latitude range
+\item Altitude range
+\item Temperature range
+\item Distance range
+\end{itemize}
+
+ 
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/6_1.png}
+\caption{ Flow chart of SCF}
+\label{fig:6-1}
+\end{figure}
+ 
+
+
+%Figure~\ref{fig:6-1} Flow chart of SCF
+
+Based on location, latitude, longitude, and altitude, the average temperature values are extracted from Wikipedia \cite{wikipedia}. This extraction is done by parsing the page source. These values are then compared to all the weather data files available in the world. Various filters help the user narrow down the data files by specific latitude range, altitude range, temperature difference and distance from the required location. The tool identifies various locations that match the weather of the location and perform a quick check on the degree with which it matches various weather data files available within a specified range and shortlists the best possible matches. Flowchart of the tool is shown in Figure~\ref{fig:6-1}. The user has the advantage to choose from the shortlisted weather files that closely matches the required location.
+
+An interactive google map interface displays the input location along with the surrogate cities that have the nearest weather data. The tool also displays a graph showing the temperature variation between the required location and its surrogate city. By comparing the graphs of the input location with the same graph of the shortlisted locations, the user can gain a quick understanding of the differences between the two locations.
+
+\subsection{System interface}
+
+SCF has been developed on Ubuntu platform \cite{Ubuntu} using Python \cite{Python} language. Python library ‘Beautiful Soup’ \cite{BeautifulSoup} is used to get weather files data from EnergyPlus weather data link. Web services are used to call the API for capturing values such as monthly minimum and maximum drybulb temperature. The web application is hosted on a Linux server connecting to a database server. System interface of the tool is shown in Figure~\ref{fig:6-2} and Figure~\ref{fig:6-3}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/6_2.png}
+\caption{ Interface of SCF}
+\label{fig:6-2}
+\end{figure}
+
+
+
+%Figure~\ref{fig:6-2} Interface of SCF
+\subsection{Dependencies}
+
+
+The correct functioning of SCF tool is partly dependent on the availability and correctness of the data retrieved from Wikipedia \cite{wikipedia} and also the accuracy of the available EnergyPlus weather files.
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/6_3.png}
+\caption{ Output Interface of SCF}
+\label{fig:6-3}
+\end{figure}
+
+
+%Figure~\ref{fig:6-3} Output Interface of SCF
+\subsection{Searching for surrogate weather data}
+
+
+For Chandigarh location in India, the weather file for energy simulation is not available. Chandigarh location is shown in Figure~\ref{fig:6-4} and monthly weather data is shown in Figure~\ref{fig:6-5}. When a user enters Chandigarh location in the SCF tool, it searches for locations having similar weather data. Figure~\ref{fig:6-6} shows similar locations searched by the SCF tool. The calculation for MBE and RMSE is shown in Table~\ref{tab:6-1}. Saharanpur is best matched surrogate city for Chandigarh. Figure~\ref{fig:6-7} shows the surrogate city weather data in EPW file and  Figure~\ref{fig:6-8} shows the comparison between two files.
+
+ 
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/6_4.png}
+\caption{ Map showing Chandigarh location}
+\label{fig:6-4}
+\end{figure}
+
+
+
+%Figure~\ref{fig:6-4} Map showing Chandigarh location
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/6_5.png}
+\caption{ Chandigarh weather data on Wikipedia (adapted from \cite{wikipedia})}
+\label{fig:6-5}
+\end{figure} 
+ 
+ 
+
+%
+%Figure~\ref{fig:6-5} Chandigarh weather data on Wikipedia (adapted from \cite{wikipedia})
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/6_6.png}
+\caption{  Similar weather locations searched by SCF}
+\label{fig:6-6}
+\end{figure}
+
+
+%Figure~\ref{fig:6-6} Similar weather locations searched by SCF
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/6_7.png}
+\caption{ Saharanpur weather data in EPW file}
+\label{fig:6-7}
+\end{figure}
+
+
+%Figure~\ref{fig:6-7} Saharanpur weather data in EPW file
+
+ 
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/6_8.png}
+\caption{ Comparison of Chandigarh and Saharanpur}
+\label{fig:6-8}
+\end{figure}
+
+
+
+%Figure~\ref{fig:6-8} Comparison of Chandigarh and Saharanpur
+
+
+\begin{center}
+\begin{table}[h]
+\caption{Calculation of MBE and RSME}
+\label{tab:6-1}
+%\footnotesize\rm
+\centering
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{\dimexpr0.9700\textwidth/9-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/9-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/9-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/9-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/9-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/9-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/9-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/9-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/9-2\tabcolsep\relax}|} 
+\hline
+    & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/9+2\tabcolsep\relax}|}{Temperature
+  From Wikipedia (°C)} & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/9+2\tabcolsep\relax}|}{Temperature
+  From EPW file (Saharanpur) (°C)} & For High & For Low & For High & For Low  \\ 
+\hline
+~   & Average High
+  (a) & Average Low
+  (b)                                      & Average High
+  (c) & Average Low
+  (d)                                                  & a-c      & b-d     & (a-c)2   & (b-d)2   \\ 
+\hline
+Jan & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{20.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{6.1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{20.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{3.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.18} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{2.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.3]{0.032} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.4]{6.3504} \\ 
+\hline
+Feb & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{23.1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{8.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{25.1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{4.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{4.1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.3]{3.96} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.4]{16.4} \\ 
+\hline
+Mar & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{28.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{13.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{27.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{10.1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{3.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.3]{0.547} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.4]{10.6} \\ 
+\hline
+Apr & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{34.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{18.9} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{35.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{14.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.9} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{4.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.3]{0.792} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.4]{19.4} \\ 
+\hline
+May & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{38.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{23.1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{35.1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{18.1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{3.2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.3]{10.304} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.4]{24.6} \\ 
+\hline
+Jun & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{38.6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{25.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{36.1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{22.2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{2.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{3.2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.3]{6.25} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.4]{10.4} \\ 
+\hline
+Jul & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{34} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{23.9} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{34.6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{24.6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{-0.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.3]{0.372} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.4]{0.4} \\ 
+\hline
+Aug & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{32.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{23.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{32} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{25} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{-1.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.3]{0.518} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.4]{2.7} \\ 
+\hline
+Sep & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{33.1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{21.8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{31.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{22.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{1.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{-0.6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.3]{2.788} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.4]{0.4} \\ 
+\hline
+Oct & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{31.8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{17} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{31} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{13.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{3.6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.3]{0.592} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.4]{13.2} \\ 
+\hline
+Nov & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{27.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{10.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{27.6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{5.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{4.8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.3]{0.078} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.4]{23} \\ 
+\hline
+Dec & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{22.1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{6.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{22.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{3.6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{3.1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.3]{0.129} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.4]{9.5} \\ 
+\hline
+~   & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{364.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{198.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{359} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.1]{167.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{5.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{31} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.3]{26.366} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.4]{137} \\ 
+\hline
+    &                    &                                                        &                    & MBE                                                                & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{1.45}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{15.61}\% &          &          \\ 
+\hline
+    &                    &                                                        &                    & RMSE                                                               &          &         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.3]{1.48} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.4]{3.37} \\
+\hline
+\end{tabular}}
+
+\end{table}
+\end{center}
+%
+%Table~\ref{tab:6-1} Calculation of MBE and RSME
+%
+%Temperature From Wikipedia (°C)
+%
+%Temperature From EPW file (Saharanpur) (°C)
+%
+%For High
+%
+%For Low
+%
+%For High
+%
+%For Low
+%
+% 
+%
+%Average High
+%
+%(a)
+%
+%Average Low
+%
+%(b)
+%
+%Average High
+%
+%(c)
+%
+%Average Low
+
+
+\section{Testing of the SCF tool}
+
+
+A few simulations were performed for various building prototypes with weather data of cities from each international climate zone and their surrogate city weather data, and the results are presented in this section.
+
+\subsection{Description of the simulation models}
+The U.S. Department of Energy (DOE), as a part of the Building Technologies Program (BTP) in conjunction with three of its national laboratories (Pacific Northwest National Laboratory, Lawrence Berkeley National Laboratory, and National Renewable Energy Laboratory), developed commercial reference buildings models. There are 16 building types representing approximately 70\% of the commercial buildings in the U.S. according to the report published by the National Renewable Energy Laboratory titled U.S. Department of Energy Commercial Reference Building Models of the National Building Stock \cite{Torcellini2008,Fumo2010}. These reference models represent new construction that is compliant with ASHRAE 90.1-2004. They provide a consistent baseline of comparison and improve the value of computer energy simulations using software such as EnergyPlus. List of reference building types with their description is shown in Table~\ref{tab:6-2}.
+
+The reference models used in this research were converted to version 8.3 of EnergyPlus with the available tool on the EnergyPlus website. These models can be used as the standard for the analysis of the results \cite{USReference}.
+
+\begin{center}
+\begin{table}[h]
+\caption{List of reference buildings (adapted from \cite{USReference})}
+\label{tab:6-2}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}r!{\color{black}\vrule}l!{\color{black}\vrule}l!{\color{black}\vrule}r!{\color{black}\vrule}} 
+\hline
+Building
+   Number & Building Type              & Area
+   (ft2) & No.
+   of floors  \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{1} & Full-service restaurant    & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=4.0]{5500} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{1} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{2} & Hospital                   & 241,351       & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{5} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{3} & Large hotel                & 122,120       & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{6} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{4} & Large office               & 498,588       & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{12} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{5} & Medium office              & 53,628        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{3} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{6} & Midrise
+  apartment        & 33,740        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{4} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{7} & Outpatient
+  health care   & 40,946        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{3} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{8} & Primary school             & 73,960        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{1} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{9} & Quick service
+  restaurant & 2,500         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{1} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{10} & Secondary
+  School         & 210,887       & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{2} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{11} & Small hotel                & 43,200        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{4} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{12} & Small office               & 5,500         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{1} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{13} & Stand-alone
+  retail       & 24,962        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{1} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{14} & Strip mall                 & 22,500        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{1} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{15} & Super market               & 45,000        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{1} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{16} & Warehouse                  & 52,045        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{1} \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+%Table~\ref{tab:6-2} List of reference buildings (adapted from [179])
+%
+%Building Number
+
+
+\begin{center}
+\begin{table}[h]
+\caption{List of locations from various international climate zones and their surrogate cities}
+\label{tab:6-3}
+%\footnotesize\rm
+\centering
+\footnotesize
+\begin{tabular}{|p{\dimexpr0.9700\textwidth/4-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/4-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/4-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/4-2\tabcolsep\relax}|} 
+\hline
+S.No. & Locations            & International
+   Climate Zone 
+   (as provided
+   in ASHRAE 90.1, 2010). & Surrogate
+   City 1st best match  \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{1} & Hyderabad,
+  India   & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{1} & Sholapur,
+  India                 \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{2} & Cairo, Egypt         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{2} & Ismailia,
+  Egypt                 \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{3} & Sydney,
+  Australia  & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{3} & William town,
+  Australia         \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{4} & Barcelona,
+  Spain   & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{4} & Olbia, Italy                      \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{5} & Dublin,
+  Ireland    & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{5} & Aughton, Great
+  Britain          \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{6} & Stockholm,
+  Sweden  & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{6} & Oslo Fornebu,
+  Norway            \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{7} & Helsinki,
+  Finland  & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{7} & Saint-Petersburg,
+  Russia        \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{8} & Yellow Knife, Canada & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{8} & McGrath, AK,
+  USA                \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+ 
+
+%Table~\ref{tab:6-3} List of locations from various international climate zones and their surrogate cities
+%
+%S.No.
+%
+%Locations
+%
+%International Climate Zone
+%
+%(as provided in ASHRAE 90.1, 2010).
+%
+%Surrogate City 1st best match
+%
+%1
+
+
+ 
+
+ 
+
+To analyse the performance of the SCF tool over different models and climates, the reference buildings were used for the simulations with various locations and their surrogate cities to see the degree to which the results match. The characteristics of the reference models that were used for simulation are shown in Table~\ref{tab:6-2}.
+\subsection{Results}
+
+
+The annual energy consumption of 16 building types in eight locations from different international climate zones and their surrogate cities are run, and the results were analyzed for the degree of deviation as shown in Figure~\ref{fig:6-9}. It was observed that most of the weather files match closely with their surrogate cities, falling within the range of ±2\% for total energy consumption. More deviation was observed in the case of a cold climate for which the data availability is very low. A little variation was also seen in the case of the warehouse building type, which could be because it is majorly a storage space.
+
+SCF was developed to identify the best matching weather file for a location anywhere in the world based on the latitude, altitude, and temperature inputs by the user.
+
+The tool has been tested by analysing the annual energy consumption of 16 reference-building models simulated for 8 locations from different international climate zones and their surrogate cities to understand the degree of deviation.
+
+It was found that the deviation in annual energy consumption was mostly within the range of ±2\%. This tool is a valuable resource and is helping energy modellers, system designers and practitioners use this improved information for a better design to benefit both the building owners and occupants.
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/6_9.png}
+\caption{ Percentage deviation for various locations and their surrogate cities}
+\label{fig:6-9}
+\end{figure}
+
+
+
+%Figure~\ref{fig:6-9} Percentage deviation for various locations and their surrogate cities
+
+ 
+\section{Summary}
+
+
+In this chapter, a method has been discussed to find surrogate weather data files. This is helpful for cities where weather data files are not available to be used for energy simulations. This method is tested on 16 building types in 8 locations from different international climate zones. It is observed that most of the weather files match closely with their surrogate cities, falling within the range of ±2\% for total energy consumption.
+
+

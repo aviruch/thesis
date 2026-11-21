@@ -1,0 +1,97 @@
+\section{Motivation and background} 
+%\label{sec:Motivation}
+Rapid urbanisation around the globe is driving energy demand and because of this associated greenhouse gas emissions is increasing. Energy consumed in the building sector consists of residential and commercial end users and accounts for 20.1\% of the total delivered energy consumed worldwide \cite{U.S.EnergyInformationAdministration2016}. Energy consumption for a building includes energy used for heating, cooling, lighting, water heating, and consumer products. A projection of the world delivered energy consumption by energy source in the commercial sector is shown in Figure ~\ref{fig:f1_1}. In 2016, about 40\% of the total U.S. energy was consumed by the residential and commercial sectors, which in turn resulted in immense Green House Gas (GHG) emissions \cite{eia201706}. Commercial sector energy-related CO2 emissions are increasing at a rate of 0.2\% per year \cite{AEO2018}.
+
+\begin{figure}[h]
+\centering
+%\includegraphics[scale=1,bb=0 0 30 30]{figures/figure1_1.png}
+\includegraphics[width=0.5\columnwidth]{figures/figure1_1.png}
+%\includegraphics[width=0.5\columnwidth]{}
+\caption{World commercial sector delivered energy consumption \cite{U.SEnergyInformationAdministration2016}}
+\label{fig:f1_1}
+\label{fig:1-1}
+\end{figure}
+
+
+
+
+As per the Global Construction 2030 report, the volume of construction output would grow by 85\% to \$15.5 trillion worldwide by 2030, with China, US, and India leading the way and accounting for 57\% of all global growth \cite{global2030}. The construction industry is growing rapidly, and there is a need to incorporate energy efficiency in building design and operations. In India, fast growth is due to increased demands for housing, expansion of organised retail, and increased demand for commercial office spaces by multinational companies and IT hubs. In the residential sector, projection scenarios indicate that electricity consumption is predicted to rise by more than eight times under the business-as-usual scenario \cite{Rawal2014}. 
+It is the need of the day to design energy efficient buildings, which can self-sustain themselves. Much of the building energy use is wasted because of “poor design, inadequate technology and inappropriate behaviours” \cite{WorldBusinessCouncilforSustainableDevelopment2009}. 
+
+
+\subsection{Stages of building design}
+Nearly all building projects go through the following design process \cite{Soliman2017,Stenqvist2003,Aksamija2015}.
+
+ 
+\begin{enumerate}
+\item Predesign (PD): In Predesign, the key design parameters of the project are worked out. This includes site selection, program confirmation, preliminary project cost estimates, scope and schedule analyses.
+\item Schematic Design (SD): The architect, consultants, and design team prepare conceptual plans for the project, showing spatial relationships, scale, and building form of the project at this stage.  
+\item Design Development (DD): This stage takes the sketch prepared during the schematic design stage and develops them a step further. Structural and other building systems are planned, key building materials are decided upon, building components are sized, and code compliance is confirmed.
+\item Construction Documents (CD): Once the owner and the architect have agreed with the plans, construction documents can start getting prepared. Construction documents contain specifications of finished materials, structural and mechanical systems.
+\item Construction Administration (CA): Once the construction documents are completed, the design team gets involved in the proper execution of the project.
+\end{enumerate} 
+	
+	
+\section{Problem statement} 
+%\label{sec:Motivation}	
+
+In the early stage of building design, it is easy and inexpensive to make significant design changes to reach the right solution. With each stage of design, more details are added, so it becomes more challenging and costly to make changes during the progression to further stages \cite{Paulson1976}. The early design stage provides more opportunities and flexibility as there are fewer constraints on other design decisions. For a design team, there are a number of parameters, primarily related to building form, which needs to be considered during the early design stage.Figure ~\ref{fig:f1_2}, known as MacLeamy curve  \cite{Young2005}, shows how the effort and cost of design changes can be minimised at an earlier point in the design process when the effect can be maximum. 
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\columnwidth]{figures/1_2.png}
+\caption{Stages of building design (adapted from \cite{Young2005})}
+\label{fig:1-2}
+\label{fig:f1_2}
+\end{figure} 
+%Figure 1 2 Stages of building design (adapted from  [11])
+
+Hence, the problem statement of the thesis is to develop a method, which can support decision making in an early stage of building design for incorporating energy efficiency. 
+
+
+\section{Aim and research questions} 
+%\label{sec:Motivation}
+
+The aim is to facilitate the integration of building energy efficiency in the early stages of architectural design. 
+In a conventional system, the architect uses techniques such as the sun path diagram, comfort chart, bioclimatic chart, wind frequency plot, to decide on parameters such as the orientation, zoning and massing of buildings, and fenestration configuration \cite{Koenigsberger1974}.  These methods are approximation methods and might not provide the most efficient design. Energy simulation \cite{Hong2000,DOE,Hong2014,Gustafsson2000,Kim1998} is a technique by which a designer can make the model and perform a simulation to know the performance of the building. 
+In this research, we aim to address the following questions: 
+
+
+\begin{enumerate}
+
+\item 	How to make building energy simulation tools more usable in the early design stage? 
+	
+\item 	How to simulate a model with a large number of parametric variables? 
+\item 	How to speed up simulations?
+\item 	How to analyse output from parametric simulations and communicate them to the user? 
+	\item How to find a suitable weather file for a location that does not have a weather file for energy simulations in the required format? 
+\item 	How to integrate complex/dynamic shading in the prescriptive method of code compliance?
+\end{enumerate}
+
+\section{Method} 
+%\label{sec:Motivation}
+
+Research questions are addressed by the development of a methodology to include energy efficiency in building design at an early stage. A tool called eDOT was created based on the developed methodology to help the design team visualise the spectrum of building design solutions for energy efficiency. eDOT performs annual energy simulations of a five zone simplified model using EnergyPlus. Parameters such as orientation, aspect ratio, overhang size, window to wall ratio (WWR), and glass type are considered in eDOT.
+The Axis Aligned Hyper Rectangle (AAHR) algorithm is shown to be effective in identifying humanly describable strategies based on parametric simulations. To demonstrate this AAHR algorithm, an energy simulation model was developed and simulated for five cities with different climates.
+To reduce the time taken for parametric energy simulations where large numbers of combinations need to be simulated, cloud computing and machine learning algorithms were utilised to speed up the simulations.
+Weather data is an important component of energy simulation available for major cities but not every location. A tool called Surrogate City Finder (SCF) was developed that shortlists the best-matched weather data files from a range of locations based on parameters such as latitude, altitude, and temperature range.
+To account for various shading configurations which include fixed and automatic dynamic shades, a method is developed to find equivalent SHGC that can help in the prescriptive path of code compliance. This method is also useful in the early design stage to evaluate the performance of dynamic glazing when the project is contemplating a performance path for code compliance. 
+
+\section{Organisation of the thesis} 
+%\label{sec:Motivation}
+ 
+The thesis is organised into eight chapters.
+
+
+\begin{itemize}
+ 
+\item Chapter 1 gives an overview of the research. Issues and questions relevant to the research are identified.
+\item Chapter 2 provides a literature survey to identify current methods and gaps.
+\item Chapter 3 describes the methods for speeding up parametric energy simulations. 
+\item Chapter 4 shows how the output data from parametric energy simulation can be clustered so underlying commonalities of each cluster in the low energy solutions can be easily communicated to a designer. 
+\item Chapter 5 describes a methodology that can aid in designing energy efficient buildings in the early stage of building design. A tool – eDOT has been developed for implementing this methodology. Case studies for Hyderabad and Jaipur climate have been presented with the use of eDOT. 
+\item Chapter 6 describes a method for finding suitable weather data files for the locations that do not have weather files for energy simulations in the required format.
+\item Chapter 7 describes the methodology for calculation of equivalent SHGC for complex/dynamic shading configuration of a window assembly for use in the prescriptive method of code compliance. 
+\item Chapter 8 consists of a summary and conclusions of this research work.
+
+\end{itemize}

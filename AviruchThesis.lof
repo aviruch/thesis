@@ -1,0 +1,109 @@
+\addvspace {1em}
+\contentsline {figure}{\numberline {1.1}{\ignorespaces World commercial sector delivered energy consumption \cite {U.SEnergyInformationAdministration2016}}}{1}{figure.caption.7}%
+\contentsline {figure}{\numberline {1.2}{\ignorespaces Stages of building design (adapted from \cite {Young2005})}}{3}{figure.caption.8}%
+\addvspace {1em}
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Overhang and side fin projection (adapted from \cite {Hemsath2013})}}{13}{figure.caption.10}%
+\addvspace {1em}
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Building Energy Simulation Schematic (adapted from \cite {DonaldRWulfinghoff2010})}}{16}{figure.caption.11}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces EnergyPlus internal elements (adapted from \cite {USDOE2018a})}}{16}{figure.caption.12}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Methodology for speedup using machine learning}}{19}{figure.caption.13}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Simulation model of study building}}{20}{figure.caption.15}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Residual plot for SVR, Jaipur}}{23}{figure.caption.20}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Residual plot for kNN, Jaipur}}{23}{figure.caption.21}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Residual plot for SVR, Hyderabad}}{25}{figure.caption.26}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Residual plot for kNN, Hyderabad}}{26}{figure.caption.27}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces AWS slave nodes}}{27}{figure.caption.30}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces CPU utilisation of t2.micro instance}}{29}{figure.caption.32}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces CPU utilisation of m3.large instance}}{30}{figure.caption.33}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Methodology with post synchronisation (adapted from \cite {ajawa2014})}}{30}{figure.caption.34}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces Simulation runtime vs speed gain (adapted from \cite {ajawa2014})}}{31}{figure.caption.35}%
+\addvspace {1em}
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Data points in $R$ and Describle Clusters}}{33}{figure.caption.36}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Clustering with K-Means method.}}{34}{figure.caption.37}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Clustering with EM method.}}{36}{figure.caption.38}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Clustering with DBSCAN method.}}{36}{figure.caption.39}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Describable clusters in $R$ data points.}}{38}{figure.caption.40}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Steps to use Lemley et al.\ \cite {Lemley2017} algorithm for finding strategies}}{42}{figure.caption.45}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Execution of code on Linux terminal}}{43}{figure.caption.46}%
+\addvspace {1em}
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Seven step methodology}}{48}{figure.caption.50}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Elevation and section view of window and overhang}}{49}{figure.caption.53}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces EnergyPlus workflow (adapted from \cite {EnergyPlus2015})}}{50}{figure.caption.54}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Distribution of EPI (kWh/m2-Year)}}{52}{figure.caption.55}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Parameter Impact for simulation variables}}{52}{figure.caption.57}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Sample Decision Tree}}{53}{figure.caption.58}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Parallel Axes graph}}{54}{figure.caption.59}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces Bitmap visualisation of the data}}{54}{figure.caption.60}%
+\contentsline {figure}{\numberline {5.9}{\ignorespaces Bitmap visualisation of the data with Zoom option}}{55}{figure.caption.61}%
+\contentsline {figure}{\numberline {5.10}{\ignorespaces Building 3D visualisation with sliders}}{56}{figure.caption.62}%
+\contentsline {figure}{\numberline {5.11}{\ignorespaces Computational workflow of the methodology }}{56}{figure.caption.63}%
+\contentsline {figure}{\numberline {5.12}{\ignorespaces Data flow diagram for eDOT }}{57}{figure.caption.64}%
+\contentsline {figure}{\numberline {5.13}{\ignorespaces UML diagram for eDOT }}{58}{figure.caption.65}%
+\contentsline {figure}{\numberline {5.14}{\ignorespaces Entity relationship diagram }}{69}{figure.caption.66}%
+\contentsline {figure}{\numberline {5.15}{\ignorespaces AWS instance metadata }}{70}{figure.caption.67}%
+\contentsline {figure}{\numberline {5.16}{\ignorespaces Slave table in eDOT database }}{70}{figure.caption.68}%
+\contentsline {figure}{\numberline {5.17}{\ignorespaces Request table in eDOT database }}{70}{figure.caption.69}%
+\contentsline {figure}{\numberline {5.18}{\ignorespaces Combination table in eDOT database }}{70}{figure.caption.70}%
+\contentsline {figure}{\numberline {5.19}{\ignorespaces Glass table in eDOT database }}{70}{figure.caption.71}%
+\contentsline {figure}{\numberline {5.20}{\ignorespaces User interface of the tool }}{71}{figure.caption.72}%
+\contentsline {figure}{\numberline {5.21}{\ignorespaces Class, Field and Objects in IDF }}{71}{figure.caption.73}%
+\contentsline {figure}{\numberline {5.22}{\ignorespaces Segments for the template }}{72}{figure.caption.74}%
+\contentsline {figure}{\numberline {5.23}{\ignorespaces Modules for the template }}{73}{figure.caption.75}%
+\contentsline {figure}{\numberline {5.24}{\ignorespaces Orientation as an input in IDF }}{73}{figure.caption.76}%
+\contentsline {figure}{\numberline {5.25}{\ignorespaces Definitions of schedules in IDF }}{74}{figure.caption.77}%
+\contentsline {figure}{\numberline {5.26}{\ignorespaces Glass properties in IDF }}{74}{figure.caption.78}%
+\contentsline {figure}{\numberline {5.27}{\ignorespaces Five zone model with aspect ratio = 2 }}{74}{figure.caption.79}%
+\contentsline {figure}{\numberline {5.28}{\ignorespaces Geometry parameters in IDF }}{75}{figure.caption.81}%
+\contentsline {figure}{\numberline {5.29}{\ignorespaces Illustrative example of strip window with 24\% WWR }}{75}{figure.caption.82}%
+\contentsline {figure}{\numberline {5.30}{\ignorespaces Illustrative example of a regular window with 24\% WWR }}{75}{figure.caption.83}%
+\contentsline {figure}{\numberline {5.31}{\ignorespaces User interface for input of parameters relating to punched windows. }}{75}{figure.caption.84}%
+\contentsline {figure}{\numberline {5.32}{\ignorespaces Windows geometry parameters in IDF }}{75}{figure.caption.85}%
+\contentsline {figure}{\numberline {5.33}{\ignorespaces Internal gains in IDF }}{76}{figure.caption.86}%
+\contentsline {figure}{\numberline {5.34}{\ignorespaces Daylight controls in IDF }}{76}{figure.caption.87}%
+\contentsline {figure}{\numberline {5.35}{\ignorespaces Control of internal movable shades in IDF }}{76}{figure.caption.88}%
+\contentsline {figure}{\numberline {5.36}{\ignorespaces HVAC parameters in IDF }}{77}{figure.caption.89}%
+\contentsline {figure}{\numberline {5.37}{\ignorespaces Flowchart for the Histogram API }}{78}{figure.caption.90}%
+\contentsline {figure}{\numberline {5.38}{\ignorespaces Flowchart for calculation of strategies }}{79}{figure.caption.91}%
+\contentsline {figure}{\numberline {5.39}{\ignorespaces Flowchart for data preparation for parallel axis chart }}{80}{figure.caption.92}%
+\contentsline {figure}{\numberline {5.40}{\ignorespaces Dry bulb temperature (°C) variation in New Delhi }}{81}{figure.caption.93}%
+\contentsline {figure}{\numberline {5.41}{\ignorespaces Distribution of energy use intensity for the case study – I }}{81}{figure.caption.97}%
+\contentsline {figure}{\numberline {5.42}{\ignorespaces Parameter Impact for the case study }}{82}{figure.caption.98}%
+\contentsline {figure}{\numberline {5.43}{\ignorespaces Parallel coordinate graph for all solutions }}{82}{figure.caption.99}%
+\contentsline {figure}{\numberline {5.44}{\ignorespaces Strategy: 1 }}{82}{figure.caption.101}%
+\contentsline {figure}{\numberline {5.45}{\ignorespaces Strategy: 2 }}{83}{figure.caption.102}%
+\contentsline {figure}{\numberline {5.46}{\ignorespaces Strategy: 3 }}{83}{figure.caption.103}%
+\contentsline {figure}{\numberline {5.47}{\ignorespaces Dry bulb temperature (°C) variation in Hyderabad }}{83}{figure.caption.104}%
+\contentsline {figure}{\numberline {5.48}{\ignorespaces Distribution of energy use intensity for the case study –II }}{84}{figure.caption.108}%
+\contentsline {figure}{\numberline {5.49}{\ignorespaces Parameter impact for the case study }}{84}{figure.caption.109}%
+\contentsline {figure}{\numberline {5.50}{\ignorespaces Parallel axes graph for all solutions}}{85}{figure.caption.110}%
+\contentsline {figure}{\numberline {5.51}{\ignorespaces Strategy: 1 }}{85}{figure.caption.112}%
+\contentsline {figure}{\numberline {5.52}{\ignorespaces Strategy: 2 }}{85}{figure.caption.113}%
+\contentsline {figure}{\numberline {5.53}{\ignorespaces Strategy: 3 }}{86}{figure.caption.114}%
+\addvspace {1em}
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Flow chart of SCF}}{89}{figure.caption.115}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces Interface of SCF}}{90}{figure.caption.116}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces Output Interface of SCF}}{91}{figure.caption.117}%
+\contentsline {figure}{\numberline {6.4}{\ignorespaces Map showing Chandigarh location}}{92}{figure.caption.118}%
+\contentsline {figure}{\numberline {6.5}{\ignorespaces Chandigarh weather data on Wikipedia (adapted from \cite {wikipedia})}}{93}{figure.caption.119}%
+\contentsline {figure}{\numberline {6.6}{\ignorespaces Similar weather locations searched by SCF}}{93}{figure.caption.120}%
+\contentsline {figure}{\numberline {6.7}{\ignorespaces Saharanpur weather data in EPW file}}{93}{figure.caption.121}%
+\contentsline {figure}{\numberline {6.8}{\ignorespaces Comparison of Chandigarh and Saharanpur}}{94}{figure.caption.122}%
+\contentsline {figure}{\numberline {6.9}{\ignorespaces Percentage deviation for various locations and their surrogate cities}}{96}{figure.caption.126}%
+\addvspace {1em}
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Simulation model of study building}}{102}{figure.caption.133}%
+\contentsline {figure}{\numberline {7.2}{\ignorespaces Representative diagram of Building A and B}}{104}{figure.caption.135}%
+\contentsline {figure}{\numberline {7.3}{\ignorespaces Graph to demonstrate a method for the calculation of equivalent SHGC}}{105}{figure.caption.136}%
+\contentsline {figure}{\numberline {7.4}{\ignorespaces Architecture of the tool}}{106}{figure.caption.138}%
+\contentsline {figure}{\numberline {7.5}{\ignorespaces Cities considered for comparison}}{108}{figure.caption.140}%
+\addvspace {1em}
+\addvspace {1em}
+\contentsline {figure}{\numberline {A.1}{\ignorespaces Login Screen}}{133}{figure.caption.150}%
+\contentsline {figure}{\numberline {A.2}{\ignorespaces List of projects}}{133}{figure.caption.151}%
+\contentsline {figure}{\numberline {A.3}{\ignorespaces Input screen}}{134}{figure.caption.152}%
+\contentsline {figure}{\numberline {A.4}{\ignorespaces Various type of shading controls}}{134}{figure.caption.153}%
+\contentsline {figure}{\numberline {A.5}{\ignorespaces Various building types}}{134}{figure.caption.154}%
+\contentsline {figure}{\numberline {A.6}{\ignorespaces Available glass options}}{135}{figure.caption.155}%
+\contentsline {figure}{\numberline {A.7}{\ignorespaces Executing a project}}{135}{figure.caption.156}%
+\contentsline {figure}{\numberline {A.8}{\ignorespaces Output with interactive sliders}}{136}{figure.caption.157}%
+\contentsline {figure}{\numberline {A.9}{\ignorespaces Parallel axes graph}}{136}{figure.caption.158}%
+\contentsline {figure}{\numberline {A.10}{\ignorespaces Output strategies from eDOT}}{136}{figure.caption.159}%

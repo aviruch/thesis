@@ -1,0 +1,3329 @@
+ 
+
+ \section{Introduction}
+
+
+
+Prescriptive requirements of energy codes, such as ASHRAE 90.1 and ECBC-India limit the maximum SHGC value of fenestration. The effective SHGC with fixed shading is defined as the equivalent SHGC. The energy codes define tabular methods for calculation of the equivalent SHGC that is generally given as a function of overhangs/fins depth, glass orientation, and latitude of the building. This tabular method generally does not cover all orientations, shading depths, and locations. Additionally, the equivalent SHGC for dynamic shade is either not defined in most of the codes or regarded as the minimum SHGC of the fenestration system. Therefore, a simulation-based approach is presented to calculate the equivalent SHGC for fixed and dynamic shades. A tool has been developed that uses EnergyPlus, the weather file of the building location, window and shading dimensions, and set point for dynamic shades, to perform parametric energy simulations to calculate the equivalent SHGC.
+\section{Calculation of equivalent shading factor in various codes}
+
+
+\subsection{Calculation of equivalent shading factor in ECBC}
+
+In India, the Energy Conservation Building Code (ECBC) is the standard for building energy efficiency. The government of India launched a revised version of the ECBC in 2017 \cite{BEE2017a}. The ECBC is valid for commercial buildings having a connected load of 100 kW or higher, or a contract demand of 120 kVA or higher. The ECBC comprises two compliance approaches: prescriptive and whole building performance. In the prescriptive approach, a building complies with the code if it satisfies the prescribed values for building envelope components, comfort system and controls, and lighting and controls. In the envelope section, the maximum limits on the SHGC and U-value of fenestration are provided. These values depend on the orientation of the fenestration, latitude, and climate zone in which the building is located. According to the ECBC, India comprises five climatic zones. The vertical fenestration must have an SHGC of less than or equal to the prescribed SHGC value in the ECBC. If the SHGC value of the vertical fenestration is greater than the prescriptive requirement, and external shading elements exist, then the ECBC allows for an equivalent SHGC for the fenestration and provides a method for calculating the equivalent SHGC. In this method, for the fenestration with a fixed external shading, such as overhangs, side fins, box frame, balcony, and fixed canopies that provide a permanent covering to the fenestration, the equivalent SHGC is calculated by dividing the SHGC of the unshaded fenestration product with a shading equivalent factor (SEF).
+
+\begin{center}
+\begin{table}[h]
+\caption{Coefficients of SEF for Latitudes <15 ºN (part of the table from the code \cite{BEE2017})}
+\label{tab:7-1}
+%\footnotesize\rm
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{!{\color{black}\vrule}l!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}} 
+\hline
+\textit{~}   & \multicolumn{4}{l!{\color{black}\vrule}}{\textit{Overhang + Fin}} & \multicolumn{4}{l!{\color{black}\vrule}}{\textit{Overhang}} & \multicolumn{4}{l!{\color{black}\vrule}}{\textit{Fin}}  \\ 
+\hline
+Coefficients & C3    & C2    & C1    & C0                                        & C3    & C2    & C1    & C0                                  & C3    & C2    & C1   & C0                               \\ 
+\hline
+North        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.09} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.29} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{1.41} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.05} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.05} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.10} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.54} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.02} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.10} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.40} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.77} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.01} \\ 
+\hline
+East         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.55} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.89} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{1.28} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.97} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.62} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.88} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.51} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.02} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.15} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.41} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.56} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.98} \\ 
+\hline
+South        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-4.09} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{6.98} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-1.92} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.41} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-2.49} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{4.89} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-2.45} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.43} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{1.57} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-3.35} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.62} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.59} \\ 
+\hline
+West         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-1.99} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{3.82} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.19} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.18} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.16} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.10} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.89} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.97} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.06} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.22} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.48} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.99} \\ 
+\hline
+North-East   & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-1.73} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{3.45} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.02} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.23} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.10} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.55} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{1.15} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.92} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.26} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.30} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.48} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.02} \\ 
+\hline
+South-East   & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-2.06} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{4.32} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.96} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.41} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.60} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.90} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.37} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.94} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.83} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-1.42} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.22} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.92} \\ 
+\hline
+South-West   & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-2.06} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{4.48} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-1.13} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.40} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.39} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.50} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.60} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.87} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{1.56} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-3.17} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.41} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.73} \\ 
+\hline
+North-West   & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.53} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.72} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{1.79} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.93} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.10} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.38} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.96} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.96} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.24} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.57} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.90} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.97} \\
+\hline
+\end{tabular}}
+
+\end{table}
+\end{center}
+
+
+%Table~\ref{tab:7-1} Coefficients of SEF for Latitudes <15 ºN (part of the table from the code \cite{BEE2017})
+
+
+
+
+In the ECBC, the SEF is calculated using Equation~\ref{eq:7-1}.
+
+
+\begin{equation}
+\mathit{SEF} = (C_3 \times \mathit{PF}^3) + (C_2 \times \mathit{PF}^2) + (C_1 \times \mathit{PF}) + C_0
+\label{eq:7-1}
+\end{equation}
+
+
+C3, C2, C1, and C0 are the coefficients of the SEF that can be referred from the tables. Part of the table from the ECBC is shown in Table~\ref{tab:7-1}.
+
+PF is the projection factor.
+\subsection{Calculation of M-factor in ASHRAE 90.1-2016}
+
+
+ASHRAE 90.1-2016 \cite{ASHRAE9012016} code provides the table as shown in Table~\ref{tab:7-2} for calculation of SHGC multiplier which is also called as M-factor in all non–north directions.
+
+ \begin{center}
+\begin{table}[h]
+\caption{SHGC Multipliers for Permanent Projections in ASHRAE 90.1-2016 \cite{ASHRAE9012016}}
+\label{tab:7-2}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}l!{\color{black}\vrule}r!{\color{black}\vrule}} 
+\hline
+Projection
+  Factor & SHGC
+  Multiplier (South, East, and West Orientations)  \\ 
+\hline
+0 to 0.10           & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.00} \\ 
+\hline
+0.10 to
+  0.20      & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.91} \\ 
+\hline
+0.20 to
+  0.30      & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.82} \\ 
+\hline
+0.30 to
+  0.40      & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.74} \\ 
+\hline
+0.40 to
+  0.50      & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.67} \\ 
+\hline
+0.50 to
+  0.60      & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.61} \\ 
+\hline
+0.60 to
+  0.70      & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.56} \\ 
+\hline
+0.70 to
+  0.80      & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.51} \\ 
+\hline
+0.80 to
+  0.90      & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.47} \\ 
+\hline
+0.90 to
+  1.00      & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.44} \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+%Table~\ref{tab:7-2} SHGC Multipliers for Permanent Projections in ASHRAE 90.1-2016 [96] 
+%
+%Projection Factor
+%
+%SHGC Multiplier (South, East, and West Orientations)
+%
+%0 to 0.10
+%
+%1.00
+%
+%>0.10 to 0.20
+%
+%0.91
+%
+%>0.20 to 0.30
+%
+%0.82
+%
+%>0.30 to 0.40
+%
+%0.74
+%
+%>0.40 to 0.50
+%
+%0.67
+%
+%>0.50 to 0.60
+%
+%0.61
+%
+%>0.60 to 0.70
+%
+%0.56
+%
+%>0.70 to 0.80
+%
+%0.51
+%
+%>0.80 to 0.90
+%
+%0.47
+%
+%>0.90 to 1.00
+%
+%0.44
+\subsection{Calculation of effective shading coefficients in CEC Singapore}
+
+
+In Singapore, the building control regulations stipulated that all air-conditioned buildings must adhere to the guidelines on the envelope thermal transfer value (ETTV), and must be designed with an ETTV not exceeding 50 W.m-2. This code provides the table for the calculation of the effective shading coefficients; part of the table shown for the north and south-orientated windows are shown in Table~\ref{tab:7-3}, where R1 denotes the PF of the horizontal overhang.
+
+
+\begin{center}
+\begin{table}[h]
+\caption{Effective shading coefficients (Part of the table from Singapore’s code \cite{ASHRAE9012016})}
+\label{tab:7-3}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}} 
+\hline
+Projection
+   Factor & \multicolumn{6}{l!{\color{black}\vrule}}{Angles
+   of inclination of~ horizontal
+   projection}  \\ 
+\hline
+R1                   & 0°     & 10°    & 20°    & 30°    & 40°    & 50°                                                 \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.9380} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.9330} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.9300} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.9291} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.9303} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.9336} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.8773} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.8673} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.8613} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.8595} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.8619} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.8685} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.8167} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.8017} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.7927} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.7899} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.7935} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.8033} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.7560} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.7392} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.7288} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.7245} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.7263} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.7382} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.7210} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.7080} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.7001} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.6950} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.6927} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.6938} \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+%Table~\ref{tab:7-3} Effective shading coefficients (part of the table from Singapore's code \cite{CBC2004})
+%
+%Projection
+%
+%Factor
+%
+%Angles of inclination of  horizontal projection
+
+
+
+\subsection{Calculation of external shading multiplier in the Hong Kong Code}
+
+
+In Hong Kong, the authority aims to establish a building energy code to regulate the total energy consumption of buildings. As shown in Table~\ref{tab:7-4}, the code provides the tables for finding external shading multiplier (ESM) for various combinations of overhang projection and fenestration orientation.
+
+
+\begin{center}
+\begin{table}[h]
+\caption{ESM for overhang projections (part of the table from the Hong Kong code \cite{HongKong1995})}
+\label{tab:7-4}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}} 
+\hline
+\multirow{2}{*}{OPF} & \multicolumn{4}{l!{\color{black}\vrule}}{ESM}  \\ 
+\cline{2-5}
+                     & N     & NE/NW & S/E/W & SE/SW                  \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.00} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{1.000} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{1.000} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{1.000} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{1.000} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.05} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.975} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.969} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.962} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.962} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.10} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.951} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.939} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.926} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.926} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.15} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.928} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.909} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.890} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.890} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.20} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.905} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.880} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.856} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.856} \\
+\hline
+\end{tabular}
+\end{table}
+\end{center}
+
+%Table~\ref{tab:7-4} ESM for overhang projections (part of the table from the Hong Kong code \cite{HongKong1995})
+%
+%OPF
+%
+%ESM
+%
+%N
+%
+%NE/NW
+%
+%S/E/W
+%
+%SE/SW
+%
+%0.00
+%
+%1.000
+%
+%1.000
+%
+%1.000
+%
+%1.000
+%
+%0.05
+%
+%0.975
+%
+%0.969
+%
+%0.962
+%
+%0.962
+%
+%0.10
+%
+%0.951
+%
+%0.939
+%
+%0.926
+%
+%0.926
+%
+%0.15
+%
+%0.928
+%
+%0.909
+%
+%0.890
+%
+%0.890
+%
+%0.20
+%
+%0.905
+%
+%0.880
+%
+%0.856
+%
+%0.856
+
+
+Table~\ref{tab:7-5} shows the dependency of the maximum value of the SHGC for the vertical fenestration assembly in various energy codes. Table~\ref{tab:7-6} records the comparison of the equivalent SHGC calculation in different energy codes.
+
+
+\begin{center}
+\begin{table}[h]
+\caption{Maximum SHGC for vertical fenestration assembly in various energy codes}
+\label{tab:7-5}
+%\footnotesize\rm
+\centering
+\centering
+\arrayrulecolor{black}
+\footnotesize
+\begin{tabular}{|p{\dimexpr0.9700\textwidth/6-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/6-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/6-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/6-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/6-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/6-2\tabcolsep\relax}|} 
+\hline
+\textbf{Parameter} & \textbf{ECBC 2017 India} \cite{BEE2017} & \textbf{IECC} \cite{Energy2015} & \textbf{ASHRAE 90.1-2016} \cite{ASHRAE9012016} & \textbf{Hong Kong's code} \cite{HongKong1995} & \textbf{Singapore's code} \cite{CBC2004} \\ 
+\hline
+Orientation          & North and non-north                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               & Independent                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   & Independent           & \multirow{3}{=}{~
+  No
+  requirements*
+  ~}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             & \multirow{3}{=}{~
+  No
+  requirements*
+  ~}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     \\ 
+\cline{1-4}
+Latitude             & ≥15°N and
+  15°N                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  & Independent                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   & Independent           &                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         &                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \\ 
+\cline{1-4}
+Climate zones
+  type & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{9} &                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         &                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+%Table~\ref{tab:7-5} Maximum SHGC for vertical fenestration assembly in various energy codes
+%
+%Parameter
+%
+%ECBC 2017 India [116]
+%
+%IECC [115]
+%
+%ASHRAE 90.1-2016 [10]
+%
+%Hong Kong’s code [118]
+%
+%Singapore’s code [117]
+%
+%Orientation
+%
+%North and non-north
+%
+%Independent
+%
+%Independent
+%
+% 
+%
+%No requirements*
+%
+% 
+%
+% 
+%
+%No requirements*
+%
+% 
+%
+%Latitude
+%
+%≥15°N and <15°N
+%
+%Independent
+%
+%Independent
+%
+%Climate zones type
+%
+% 5
+%
+% 8
+%
+% 9
+
+*No limit if OTTV less than the minimum value
+
+
+\begin{center}
+\begin{table}[h]
+\caption{Comparison of equivalent SHGC calculation in different energy codes}
+\label{tab:7-6}
+%\footnotesize\rm
+\centering
+\footnotesize
+\begin{tabular}{|p{\dimexpr0.9700\textwidth/6-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/6-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/6-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/6-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/6-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/6-2\tabcolsep\relax}|} 
+\hline
+\textbf{S.No.} & \textbf{ECBC 2017 India} \cite{BEE2017} & \textbf{IECC} \cite{Energy2015} & \textbf{ASHRAE 90.1-2016} \cite{ASHRAE9012016} & \textbf{Hong Kong} \cite{HongKong1995} & \textbf{Singapore} \cite{CBC2004} \\
+\hline
+Method to
+  calculate Equivalent SHGC with a fixed
+  shade    & Defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           & Defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       & Defined                         & Defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          & Defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  \\ 
+\hline
+Fixed shade
+  orientation covered for M factor calculation    & N, S, E, W, NE, SE, SW, NW                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        & North and Non-north                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           & S, E, and W                     & N, S, E, and W, NE, SE, SW, NW                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   & N, S, E, and W, NE, SE, SW, NW                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \\ 
+\hline
+Number of
+  tables for M-Factor calculations for Fixed shades & One                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               & One                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           & One                             & Two tables each with 20 rows
+  and nine columns                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  & 12 tables                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                \\ 
+\hline
+Allow use of
+  dynamic shade for equivalent SHGC calculation  & No                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                & Yes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           & Yes                             & No                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               & No                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       \\ 
+\hline
+Method to
+  calculate Equivalent SHGC with dynamic shade      & Not defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       & The ratio of the higher and lower SHGC values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 & Minimum SHGC with movable shade & Not defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      & Not defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+%Table~\ref{tab:7-6} Comparison of equivalent SHGC calculation in different energy codes
+%
+%S.No.
+%
+%ECBC 2017 India [116]
+%
+%IECC [115]
+%
+%ASHRAE 90.1-2016 [10]
+%
+%Hong Kong [118]
+%
+%Singapore [117]
+%
+%Method to calculate Equivalent SHGC with a fixed shade
+%
+%Defined
+%
+%Defined
+%
+%Defined
+%
+%Defined
+%
+%Defined
+%
+%Fixed shade orientation covered for M factor calculation
+%
+%N, S, E, W, NE, SE, SW, NW
+%
+%North and Non-north
+%
+%S, E, and W
+%
+%N, S, E, and W, NE, SE, SW, NW
+%
+%N, S, E, and W, NE, SE, SW, NW
+%
+%Number of tables for M-Factor calculations for Fixed shades
+%
+%One
+%
+%One
+%
+%One
+%
+%Two tables each with 20 rows and nine columns
+%
+%12 tables
+%
+%Allow use of dynamic shade for equivalent SHGC calculation
+%
+%No
+%
+%Yes
+%
+%Yes
+%
+%No
+%
+%No
+%
+%Method to calculate Equivalent SHGC with dynamic shade
+%
+%Not defined
+%
+%The ratio of the higher and lower SHGC values
+%
+%Minimum SHGC with movable shade
+%
+%Not defined
+%
+%Not defined
+\section{Saving potential with fixed and dynamic shading}
+
+Several annual energy simulations have been performed to estimate the energy saving potential from a dynamic window blind. These blinds are operated based on an incident solar radiation on the window. If the incident solar radiation is higher than the threshold, then the blinds close automatically; conversely, the blinds open. Table~\ref{tab:7-7} shows the energy saving potential of various window shading configurations (including various incident solar-radiation thresholds for the control of external blinds) over a building with no window shades.
+
+These simulations were performed for New Delhi for a single-zone model with a window on one façade, as shown in Figure~\ref{fig:7-1}. The total floor area considered was 64 m2, and window dimensions were 6 m ´ 1 m. Glass with an SHGC of 0.4, and VLT of 0.5 was considered for the simulations. The simulations were performed using the EnergyPlus v8.8 tool. Other parameters for the simulations used in the model are listed in Table~\ref{tab:7-8}.
+
+Dynamic shading can potentially save energy. However, it is not included in the prescriptive requirement in most of the building energy codes.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/7_1.png}
+\caption{ Simulation model of study building}
+\label{fig:7-1}
+\end{figure}
+
+
+
+%Figure~\ref{fig:7-1}  Simulation model of study building
+
+
+\begin{center}
+\begin{table}[h]
+\caption{Energy saving potential with different shading configurations and directions}
+\label{tab:7-7}
+%\footnotesize\rm
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|} 
+\hline
+Overhang Depth (m) & Fins Depth (m) & External Blind Set Point for incident solar radiation (W.m$^{-2}$) & \multicolumn{4}{p{\dimexpr0.97\textwidth*4/7+6\tabcolsep\relax}|}{Window orientation}  \\ 
+\cline{4-7}
+                                       &                                    &                                                                                       & East   & North  & West   & South                                 \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{100} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{5.86}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.95}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{5.12}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{5.73}\% \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{300} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{4.10}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.00}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{3.73}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{4.13}\% \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{500} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.71}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.00}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.82}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.60}\% \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{700} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.00}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.00}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.41}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.23}\% \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{100} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{6.61}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.92}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{5.73}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{6.63}\% \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{300} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{4.77}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.37}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{3.85}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{4.87}\% \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{500} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{3.59}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.37}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.44}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{3.98}\% \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{700} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.53}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.37}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.94}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{3.15}\% \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{100} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{6.78}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.87}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{6.18}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{7.11}\% \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{300} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{5.10}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.67}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{4.20}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{5.54}\% \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{500} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{4.92}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.67}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{3.49}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{4.99}\% \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{700} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{4.82}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.67}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{3.38}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{4.97}\% \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{100} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{6.65}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.91}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{5.77}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{6.70}\% \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{300} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{4.85}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.51}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{3.89}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{5.01}\% \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{500} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{3.71}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.51}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.60}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{4.23}\% \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{700} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.74}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.51}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.12}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{3.46}\% \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{100} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{5.88}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.97}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{5.14}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{5.78}\% \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{300} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{4.14}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.00}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{3.73}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{4.19}\% \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{500} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.72}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.00}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.87}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.70}\% \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{700} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.07}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.00}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.50}\% & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.39}\% \\
+\hline
+\end{tabular}}
+\end{table}
+\end{center}
+
+%Table~\ref{tab:7-7}  Energy saving potential with different shading configurations and directions
+%
+%Overhang Depth (m)
+%
+%Fins Depth (m)
+%
+%External Blind Set Point for incident solar radiation
+%
+% (W.m-2)
+%
+%Window orientation
+%
+%East
+%
+%North
+%
+%West
+%
+%South
+%
+%0
+%
+%0
+%
+%100
+%
+%5.86%
+%
+%1.95%
+%
+%5.12%
+%
+%5.73%
+%
+%0
+%
+%0
+%
+%300
+%
+%4.10%
+%
+%0.00%
+%
+%3.73%
+%
+%4.13%
+%
+%0
+%
+%0
+%
+%500
+%
+%2.71%
+%
+%0.00%
+%
+%1.82%
+%
+%2.60%
+%
+%0
+%
+%0
+%
+%700
+%
+%1.00%
+%
+%0.00%
+%
+%0.41%
+%
+%1.23%
+%
+%0.5
+%
+%0
+%
+%100
+%
+%6.61%
+%
+%1.92%
+%
+%5.73%
+%
+%6.63%
+%
+%0.5
+%
+%0
+%
+%300
+%
+%4.77%
+%
+%0.37%
+%
+%3.85%
+%
+%4.87%
+%
+%0.5
+%
+%0
+%
+%500
+%
+%3.59%
+%
+%0.37%
+%
+%2.44%
+%
+%3.98%
+%
+%0.5
+%
+%0
+%
+%700
+%
+%2.53%
+%
+%0.37%
+%
+%1.94%
+%
+%3.15%
+%
+%1
+%
+%0
+%
+%100
+%
+%6.78%
+%
+%1.87%
+%
+%6.18%
+%
+%7.11%
+%
+%1
+%
+%0
+%
+%300
+%
+%5.10%
+%
+%0.67%
+%
+%4.20%
+%
+%5.54%
+%
+%1
+%
+%0
+%
+%500
+%
+%4.92%
+%
+%0.67%
+%
+%3.49%
+%
+%4.99%
+%
+%1
+%
+%0
+%
+%700
+%
+%4.82%
+%
+%0.67%
+%
+%3.38%
+%
+%4.97%
+%
+%0.5
+%
+%0.5
+%
+%100
+%
+%6.65%
+%
+%1.91%
+%
+%5.77%
+%
+%6.70%
+%
+%0.5
+%
+%0.5
+%
+%300
+%
+%4.85%
+%
+%0.51%
+%
+%3.89%
+%
+%5.01%
+%
+%0.5
+%
+%0.5
+%
+%500
+%
+%3.71%
+%
+%0.51%
+%
+%2.60%
+%
+%4.23%
+%
+%0.5
+%
+%0.5
+%
+%700
+%
+%2.74%
+%
+%0.51%
+%
+%2.12%
+%
+%3.46%
+%
+%0
+%
+%0.5
+%
+%100
+%
+%5.88%
+%
+%1.97%
+%
+%5.14%
+%
+%5.78%
+%
+%0
+%
+%0.5
+%
+%300
+%
+%4.14%
+%
+%0.00%
+%
+%3.73%
+%
+%4.19%
+%
+%0
+%
+%0.5
+%
+%500
+%
+%2.72%
+%
+%0.00%
+%
+%1.87%
+%
+%2.70%
+%
+%0
+%
+%0.5
+%
+%700
+%
+%1.07%
+%
+%0.00%
+%
+%0.50%
+%
+%1.39%
+\section{Problem statement}
+
+
+Two primary issues exist regarding the calculation of the equivalent SHGC of a window assembly in the energy codes.
+
+
+\begin{enumerate}
+
+\item Dynamic shade: Most of the energy codes do not include dynamic shades in the prescriptive requirements for the SHGC. In some codes such as ASHRAE 90.1-2016, dynamic shades are allowed to be considered in prescriptive requirements. However, only the minimum value is considered, and no method is available to calculate the equivalent SHGC with dynamic shades.
+
+\item Fixed shade: A simplified table or equation is provided in most of the codes to calculate the equivalent SHGC with fixed shades. This simplified method cannot encompass all orientations, shading types (horizontal shade, vertical fins, and a combination) and depths, and locations.
+\end{enumerate}
+
+
+A tool is required to address these two issues in the codes.
+\section{Approach}
+
+
+To overcome the limitation of the tabular method, an approach and a tool was developed using EnergyPlus \cite{energyplus2017A} simulations to calculate the equivalent SHGC. This approach can be used for any location whose weather data is available in the EPW format. Further, this approach can calculate the equivalent SHGC for various fixed/dynamic shading configurations that cannot be included entirely by tabular methods.
+
+The approach has been tested for fixed shading, and the results have been compared with ASHRAE 90.1-2016, India’s ECBC 2017, Singapore’s Guidelines on the ETTV, and Hong Kong’s general principles of control of the OTTV.
+\section{Methodology}
+
+
+Let us consider two identical buildings: A and B. Building A has a vertical fenestration with SHGCA and fixed/dynamic shade; building B has a vertical fenestration with SHGCB without shade, as shown in Figure~\ref{fig:7-2}. In this case, SHGCA is larger than SHGCB. If the annual energy consumption of building A is equal to that of building B, then we can assume that the equivalent SHGC for vertical fenestration A is SHGCB.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/7_2.png}
+\caption{ Representative diagram of Building A and B}
+\label{fig:7-2}
+\end{figure}
+
+
+%
+%Figure~\ref{fig:7-2} Representative diagram of Building A and B
+
+To demonstrate the operation of the method, the annual energy consumption for a building without shades is plotted with the variation in the SHGC from 0.1 to 1.0, as shown in Figure~\ref{fig:7-3}. Additionally, for the same building, annual energy consumption with fenestration having an SHGC of 0.6 and 1m overhang is calculated and marked on the figure with a horizontal line. The crossing point of the curved and horizontal line identified, and the value of the crossing point on the x-axis represents the equivalent SHGC.
+
+Steps to obtaining the equivalent SHGC are listed in Algorithm~\ref{algo:eqshgc}. The algorithm uses glass SHGC, shading parameters, weather data, and window dimensions as the inputs. After initialising each of these variables with the required value, energy (E) can be calculated using the annual energy function that uses the above-mentioned variables. The energy calculations were performed using EnergyPlus. The variable ‘s’ was initialised with the initial glass SHGC, and reduced by 0.05 in each iteration. While calculating the annual energy for the new ‘s’ values, it is important to note that the shading parameters are not considered as the input. The equivalent SHGC (output) is calculated using E that is within the range of the newly calculated annual energies (one with ‘s’ and the other with ‘s-0.05’ as the input parameters). These annual energy values are interpolated linearly to obtain Y as the line equation. Upon using such E as the input to the Y equivalent, the SHGC can be calculated.
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/7_3.png}
+\caption{ Graph to demonstrate a method for the calculation of equivalent SHGC}
+\label{fig:7-3}
+\end{figure}
+
+
+
+%Figure~\ref{fig:7-3} Graph to demonstrate a method for the calculation of equivalent SHGC
+
+\begin{algorithm}[H]
+\KwIn{Glass SHGC, Shading parameters, Weather data, Window dimensions}
+\KwOut{Equivalent SHGC}
+\BlankLine
+\emph{Read the data from user inputs}\;
+\emph{Initialize glassSHGC($S$), ShadeDim($P$), DynamicShadeSetpoint($Q$), OtherInputParameters($W$)}\;
+\emph{Calculate $E \gets$ AnnualEnergy($S$,$P$,$Q$,$W$)}\;
+\BlankLine
+\emph{Initialize $s \gets S$}\;
+\While{$s > 0$}{
+  \If{AnnualEnergy($s$,$W$) $> E >$ AnnualEnergy($s-0.05$,$W$)}{
+    $Y$ = LinearInterpolation(($s$, AnnualEnergy($s$,$W$)), ($s-0.05$, AnnualEnergy($s-0.05$,$W$)))\;
+    Equivalent SHGC = $Y(E)$\;
+  }
+  $s \gets s - 0.05$\;
+}
+\Return{equivalent SHGC}\;
+\caption{Algorithm to find equivalent SHGC}
+\label{algo:eqshgc}
+\end{algorithm}
+
+
+\section{Development of the tool}
+
+
+A tool has been developed that uses the methodology developed in Section 7.6. The tool develops an EnergyPlus simulation model based on the input parameters from the user.  The descriptions of the simulation model and system interface are provided in the following sections.
+\subsection{Building model description}
+
+
+The simulation model has been developed using EnergyPlus, as shown in Figure~\ref{fig:7-1}. Based on the window length and height from the user inputs, the building model dimensions are calculated. The materials and internal loads used as inputs in the model are tabulated in Table~\ref{tab:7-8}.
+
+
+\begin{center}
+\begin{table}[h]
+\caption{Building model fixed parameters}
+\label{tab:7-8}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}l!{\color{black}\vrule}l!{\color{black}\vrule}} 
+\hline
+Component                     & Value                          \\ 
+\hline
+Wall U-factor                 & 2.014
+  W.m-2.K-1              \\ 
+\hline
+Roof U-factor                 & 3.911
+  W.m-2.K-1              \\ 
+\hline
+Glass U-factor                & 5.778
+  W.m-2.K-1              \\ 
+\hline
+Lighting Power Density ( LPD) & 10
+  W.m-2                     \\ 
+\hline
+Equipment Power Density (EPD) & 10
+  W.m-2                     \\ 
+\hline
+Occupancy density             & 10 m2 / person                 \\ 
+\hline
+HVAC type                     & Packaged
+  Terminal Heat Pump  \\ 
+\hline
+Cooling COP                   & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{3.00} \\ 
+\hline
+Heating COP                   & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.75} \\ 
+\hline
+Cooling set point             & 24
+  °C                        \\ 
+\hline
+Heating set point             & 20
+  °C                        \\ 
+\hline
+Schedule                      & Office,
+  9 AM to 6 PM         \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+%Table~\ref{tab:7-8} Building model fixed parameters
+%
+%Component
+%
+%Value
+%
+%Wall U-factor
+%
+%2.014 W.m-2.K-1
+%
+%Roof U-factor
+%
+%3.911 W.m-2.K-1
+%
+%Glass U-factor
+%
+%5.778 W.m-2.K-1
+%
+%Lighting Power Density ( LPD)
+%
+%10 W.m-2
+%
+%Equipment Power Density (EPD)
+%
+%10 W.m-2
+%
+%Occupancy density
+%
+%10 m2 / person
+%
+%HVAC type
+%
+%Packaged Terminal Heat Pump
+%
+%Cooling COP
+%
+%3.00
+%
+%Heating COP
+%
+%2.75
+%
+%Cooling set point
+%
+%24 °C
+%
+%Heating set point
+%
+%20 °C
+%
+%Schedule
+%
+%Office, 9 AM to 6 PM
+\subsection{System Interface}
+
+
+A computer program has been developed on the Ubuntu platform using the Flask web framework \cite{flask} for Python. Bootstrap, JQuery, HTML, CSS, and JavaScript were used to create the user interface. AJAX was used to reload the HTML divisions dynamically. The SQLite and SQL alchemies were used to implement the database to provide users with a session-based login system. The SQL alchemy is the Python SQL toolkit and object-relational mapper.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/7_4.png}
+\caption{ Architecture of the tool}
+\label{fig:7-4}
+\end{figure}
+
+
+
+Figure~\ref{fig:7-4} Architecture of the tool
+
+A Linux server was used to host the web application. A flask web server was used for the development that accepted all requests from the client and forwarded specific requests to the servlet. For the communications between the client and server, the HTTP protocol was used. The architecture of the tool is shown in Figure~\ref{fig:7-4}. Along with the building location, the user must enter the SHGC, and the orientation and dimensions of the window to calculate the equivalent SHGC. In the other tabs, the user can enter the overhangs, fins, and dynamic shade properties. The input parameters of the tool are listed in Table~\ref{tab:7-9}. Other building parameters were used for the simulations and remained maintained constant.
+
+
+\begin{center}
+\begin{table}[h]
+\caption{Building model input parameters}
+\label{tab:7-9}
+%\footnotesize\rm
+\centering
+%\begin{tabular}{!{\color{black}\vrule}l!{\color{black}\vrule}l!{\color{black}\vrule}} 
+\begin{tabular}{p{3cm}|p{9cm}} 
+\hline
+Component           & Parameters                                                                                                                          \\ 
+\hline
+Orientation         & Window
+  orientation from true north                                                                                                \\ 
+\hline
+Building
+  Location & Weather
+  file                                                                                                                      \\ 
+\hline
+Window
+  Dimension  & Window
+  Height and Width                                                                                                           \\ 
+\hline
+SHGC                & SHGC
+  of window without shades                                                                                                     \\ 
+\hline
+Overhang            & Depth,
+  Height above window, tilt angle with respect to window, left extension, right extension                                    \\ 
+\hline
+Left
+  Fin          & Depth,
+  Extension from Window, Distance above top
+  of Window, Distance Below Bottom of Window, Tilt angle with respect to window  \\ 
+\hline
+Right
+  Fin         & Depth,
+  Extension from Window, Distance above top
+  of Window, Distance Below Bottom of Window, Tilt angle with respect to window  \\ 
+\hline
+Dynamic
+  Shade     & Set point for incident solar radiation on the window                                                                                \\
+\hline
+\end{tabular}
+\end{table}
+\end{center}
+
+%Table~\ref{tab:7-9} Building model input parameters
+%
+%Component
+%
+%Parameters
+%
+%Orientation
+%
+%Window orientation from true north
+%
+%Building Location
+%
+%Weather file
+%
+%Window Dimension
+%
+%Window Height and Width
+%
+%SHGC
+%
+%SHGC of window without shades
+%
+%Overhang
+%
+%Depth, Height above window, tilt angle with respect to window, left extension, right extension
+%
+%Left Fin
+%
+%Depth, Extension from Window, Distance above top of Window, Distance Below Bottom of Window, Tilt angle with respect to window
+%
+%Right Fin
+%
+%Depth, Extension from Window, Distance above top of Window, Distance Below Bottom of Window, Tilt angle with respect to window
+%
+%Dynamic Shade
+%
+%Set point for incident solar radiation on the window
+
+
+The correct functioning of the method will depend partly on the accuracy of the available EnergyPlus weather data. In this study, the weather data available on EnergyPlus  \cite{energyplusweather181} was used; the study was limited to office buildings. It is also assumed that windows are flush with external walls, and no shading is provided from neighbouring buildings. The time steps for the EnergyPlus simulations are considered as six per hour.
+\section{Results and validation}
+
+
+The M-factor for various locations have been calculated and compared with the values in the energy codes. India, Hyderabad (17.3850° N, 78.4867° E), Delhi (28.7041° N, 77.1025° E) and Chennai (13.0827° N, 80.2707° E) have been considered. Singapore (28.7041° N, 77.1025° E) and Hong Kong (28.7041° N, 77.1025° E) have been considered for testing at their respective codes. Studied Locations are shown in Figure~\ref{fig:7-5}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/7_5.png}
+\caption{ Cities considered for comparison}
+\label{fig:7-5}
+\end{figure}
+
+%Figure~\ref{fig:7-5} Cities considered for comparison
+\subsubsection{ASHRAE 90.1-2016}
+
+
+The M-factor values for different project factors have been generated for the Hyderabad location and compared with ASHRAE 90.1-2016 for the south, west, and east-facing windows separately, as listed in Table~\ref{tab:7-10}, Table~\ref{tab:7-11}, and Table~\ref{tab:7-12}, respectively.
+
+
+
+ \begin{center}
+\begin{table}[h]
+\caption{Comparison of M-factor and energy consumption for south-facing window with overhang for Hyderabad}
+\label{tab:7-10}
+%\footnotesize\rm
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|} 
+\cline{1-7}
+\multirow{3}{=}{Projection factor} & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/7+2\tabcolsep\relax}|}{\multirow{2}{=}{M-factor}} & \multirow{3}{=}{Deviation~in
+  M-factor (\%)
+  c= (a-b)/a} & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/7+2\tabcolsep\relax}|}{Annual Energy Consumption (kWh/year)}                   & \multirow{3}{=}{Deviation in Energy Consumption (\%)
+  f= (d-e)/d} \\ 
+\cline{5-6}
+                                   & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/7+2\tabcolsep\relax}|}{}                          &                                                            & \multirow{2}{=}{ASHRAE 90.1 M-factor 
+  (d)} & \multirow{2}{=}{Calculated with the script
+  (e)} &                                                                    \\ 
+\cline{2-3}
+                                   & ASHRAE 90.1-2016
+  (a) & Calculated with script 
+  (b)              &                                                            &                                              &                                                   &                                                                    \\ 
+\cline{1-7}
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.05} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.875} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{12.50} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{76534} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{76407} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.17} \\ 
+\cline{1-7}
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.15} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.91} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{12.09} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{76395} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{76246} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.20} \\ 
+\cline{1-7}
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.25} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.82} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.75} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{8.54} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{76088} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75984} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.14} \\ 
+\cline{1-7}
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.35} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.74} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.675} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{8.78} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75684} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75712} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.04} \\ 
+\cline{1-7}
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.45} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.67} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{10.45} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75500} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75577} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.10} \\ 
+\cline{1-7}
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.55} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.61} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.575} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{5.74} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75316} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75453} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.18} \\ 
+\cline{1-7}
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.65} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.56} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.55} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{1.79} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75056} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75392} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.45} \\ 
+\cline{1-7}
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.75} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.51} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.525} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-2.94} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74796} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75264} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.63} \\ 
+\cline{1-7}
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.85} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.47} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-6.38} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74589} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75134} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.73} \\ 
+\cline{1-7}
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.95} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.44} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-13.64} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74461} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75134} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.90} \\
+\cline{1-7}
+\end{tabular}}
+
+\end{table}
+\end{center}
+
+
+
+%
+%Table~\ref{tab:7-10} Comparison of M-factor and energy consumption for south-facing window with overhang for Hyderabad
+%
+%Projection factor
+%
+%M-factor
+%
+%Deviation in M-factor (%)
+%
+%c= (a-b)/a
+%
+%Annual Energy Consumption (kWh/year)
+%
+%Deviation in Energy Consumption (%)
+%
+%f= (d-e)/d
+%
+%ASHRAE 90.1 M-factor
+%
+%(d)
+%
+%Calculated with the script
+%
+%(e)
+%
+%ASHRAE 90.1-2016
+%
+%(a)
+%
+%Calculated with script
+%
+%(b)
+%
+%0.05
+%
+%1
+%
+%0.875
+%
+%12.50
+%
+%76534
+%
+%76407
+%
+%0.17
+%
+%0.15
+%
+%0.91
+%
+%0.8
+%
+%12.09
+%
+%76395
+%
+%76246
+%
+%0.20
+%
+%0.25
+%
+%0.82
+%
+%0.75
+%
+%8.54
+%
+%76088
+%
+%75984
+%
+%0.14
+%
+%0.35
+%
+%0.74
+%
+%0.675
+%
+%8.78
+%
+%75684
+%
+%75712
+%
+%-0.04
+%
+%0.45
+%
+%0.67
+%
+%0.6
+%
+%10.45
+%
+%75500
+%
+%75577
+%
+%-0.10
+%
+%0.55
+%
+%0.61
+%
+%0.575
+%
+%5.74
+%
+%75316
+%
+%75453
+%
+%-0.18
+%
+%0.65
+%
+%0.56
+%
+%0.55
+%
+%1.79
+%
+%75056
+%
+%75392
+%
+%-0.45
+%
+%0.75
+%
+%0.51
+%
+%0.525
+%
+%-2.94
+%
+%74796
+%
+%75264
+%
+%-0.63
+%
+%0.85
+%
+%0.47
+%
+%0.5
+%
+%-6.38
+%
+%74589
+%
+%75134
+%
+%-0.73
+%
+%0.95
+%
+%0.44
+%
+%0.5
+%
+%-13.64
+%
+%74461
+%
+%75134
+%
+%-0.90
+
+ 
+ 
+ \begin{center}
+\begin{table}[h]
+\caption{Comparison of M-factor and energy consumption for east facing window with overhang for Hyderabad}
+\label{tab:7-11}
+%\footnotesize\rm
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|} 
+\hline
+\multirow{2}{=}{Projection factor} & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/7+2\tabcolsep\relax}|}{M-factor}     & \multirow{2}{=}{Deviation~in
+  M-factor (\%)
+  c= (a-b)/a} & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/7+2\tabcolsep\relax}|}{Annual Energy Consumption (kWh/year)} & \multirow{2}{=}{Deviation
+  in Energy Consumption (\%)
+  f=
+  (d-e)/d}  \\ 
+\cline{2-3}\cline{5-6}
+                                   & ASHRAE 90.1-2016
+  (a) & Calculated with script 
+  (b) &                                                            & ASHRAE 90.1 M-factor 
+  (d) & Calculated with the script
+  (e)                 &                                                                         \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.05} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.925} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{7.50} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75978} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75786} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.25} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.15} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.91} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.85} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{6.59} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75740} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75561} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.24} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.25} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.82} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{2.44} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75411} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75327} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.11} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.35} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.74} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.775} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-4.73} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75044} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75071} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.04} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.45} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.67} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.75} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-11.94} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74815} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74915} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.13} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.55} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.61} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.725} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-18.85} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74622} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74744} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.16} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.65} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.56} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-25.00} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74379} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74686} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.41} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.75} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.51} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.675} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-32.35} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74175} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74583} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.55} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.85} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.47} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.65} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-38.30} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{73976} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74461} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.66} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.95} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.44} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.65} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-47.73} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{73840} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74461} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.84} \\
+\hline
+\end{tabular}}
+
+\end{table}
+\end{center}
+
+%Table~\ref{tab:7-11} Comparison of M-factor and energy consumption for east facing window with overhang for Hyderabad
+%
+%Projection factor
+%
+%M-factor
+%
+%Deviation in M-factor (%)
+%
+%c= (a-b)/a
+%
+%Annual Energy Consumption (kWh/year)
+%
+%Deviation in Energy Consumption (%)
+%
+%f= (d-e)/d
+%
+%ASHRAE 90.1-2016
+%
+%(a)
+%
+%Calculated with script
+%
+%(b)
+%
+%ASHRAE 90.1 M-factor
+%
+%(d)
+%
+%Calculated with the script
+%
+%(e)
+%
+%0.05
+%
+%1
+%
+%0.925
+%
+%7.50
+%
+%75978
+%
+%75786
+%
+%0.25
+%
+%0.15
+%
+%0.91
+%
+%0.85
+%
+%6.59
+%
+%75740
+%
+%75561
+%
+%0.24
+%
+%0.25
+%
+%0.82
+%
+%0.8
+%
+%2.44
+%
+%75411
+%
+%75327
+%
+%0.11
+%
+%0.35
+%
+%0.74
+%
+%0.775
+%
+%-4.73
+%
+%75044
+%
+%75071
+%
+%-0.04
+%
+%0.45
+%
+%0.67
+%
+%0.75
+%
+%-11.94
+%
+%74815
+%
+%74915
+%
+%-0.13
+%
+%0.55
+%
+%0.61
+%
+%0.725
+%
+%-18.85
+%
+%74622
+%
+%74744
+%
+%-0.16
+%
+%0.65
+%
+%0.56
+%
+%0.7
+%
+%-25.00
+%
+%74379
+%
+%74686
+%
+%-0.41
+%
+%0.75
+%
+%0.51
+%
+%0.675
+%
+%-32.35
+%
+%74175
+%
+%74583
+%
+%-0.55
+%
+%0.85
+%
+%0.47
+%
+%0.65
+%
+%-38.30
+%
+%73976
+%
+%74461
+%
+%-0.66
+%
+%0.95
+%
+%0.44
+%
+%0.65
+%
+%-47.73
+%
+%73840
+%
+%74461
+%
+%-0.84
+
+ 
+ 
+ \begin{center}
+\begin{table}[h]
+\caption{Comparison of M-factor and energy consumption for west-facing window with overhang for Hyderabad}
+\label{tab:7-12}
+%\footnotesize\rm
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|} 
+\hline
+\multirow{2}{=}{Projection factor} & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/7+2\tabcolsep\relax}|}{M-Factor}     & \multirow{2}{=}{Deviation~in
+  M-factor (\%)
+  c=
+  (a-b)/a} & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/7+2\tabcolsep\relax}|}{Annual Energy Consumption (kWh/year)} & \multirow{2}{=}{Deviation in Energy Consumption (\%)
+  f= (d-e)/d}  \\ 
+\cline{2-3}\cline{5-6}
+                                   & ASHRAE 90.1-2016
+  (a) & Calculated with script 
+  (b) &                                                              & ASHRAE 90.1 M-factor 
+  (d) & Calculated with the script
+  (e)                 &                                                                     \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.05} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.925} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{7.50} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{76658} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{76516} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.19} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.15} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.91} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.85} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{6.59} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{76492} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{76413} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.10} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.25} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.82} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{2.44} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{76268} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{76171} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.13} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.35} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.74} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.75} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-1.35} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75867} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75916} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.06} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.45} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.67} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-4.48} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75649} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75742} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.12} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.55} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.61} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.65} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-6.56} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75445} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75590} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.19} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.65} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.56} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.625} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-11.61} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75169} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75515} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.46} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.75} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.51} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-17.65} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74954} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75431} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.64} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.85} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.47} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.575} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-22.34} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74758} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75309} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.74} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.95} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.44} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.575} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-30.68} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74613} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{75309} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.93} \\
+\hline
+\end{tabular}}
+
+\end{table}
+\end{center}
+
+%Table~\ref{tab:7-12} Comparison of M-factor and energy consumption for west-facing window with overhang for Hyderabad
+%
+%Projection factor
+%
+%M-Factor
+%
+%Deviation in M-factor (%)
+%
+%c= (a-b)/a
+%
+%Annual Energy Consumption (kWh/year)
+%
+%Deviation in Energy Consumption (%)
+%
+%f= (d-e)/d
+%
+%ASHRAE 90.1-2016
+%
+%(a)
+%
+%Calculated with script
+%
+%(b)
+%
+%ASHRAE 90.1 M-factor
+%
+%(d)
+%
+%Calculated with the script
+%
+%(e)
+%
+%0.05
+%
+%1
+%
+%0.925
+%
+%7.50
+%
+%76658
+%
+%76516
+%
+%0.19
+%
+%0.15
+%
+%0.91
+%
+%0.85
+%
+%6.59
+%
+%76492
+%
+%76413
+%
+%0.10
+%
+%0.25
+%
+%0.82
+%
+%0.8
+%
+%2.44
+%
+%76268
+%
+%76171
+%
+%0.13
+%
+%0.35
+%
+%0.74
+%
+%0.75
+%
+%-1.35
+%
+%75867
+%
+%75916
+%
+%-0.06
+%
+%0.45
+%
+%0.67
+%
+%0.7
+%
+%-4.48
+%
+%75649
+%
+%75742
+%
+%-0.12
+%
+%0.55
+%
+%0.61
+%
+%0.65
+%
+%-6.56
+%
+%75445
+%
+%75590
+%
+%-0.19
+%
+%0.65
+%
+%0.56
+%
+%0.625
+%
+%-11.61
+%
+%75169
+%
+%75515
+%
+%-0.46
+%
+%0.75
+%
+%0.51
+%
+%0.6
+%
+%-17.65
+%
+%74954
+%
+%75431
+%
+%-0.64
+%
+%0.85
+%
+%0.47
+%
+%0.575
+%
+%-22.34
+%
+%74758
+%
+%75309
+%
+%-0.74
+%
+%0.95
+%
+%0.44
+%
+%0.575
+%
+%-30.68
+%
+%74613
+%
+%75309
+%
+%-0.93
+
+
+ASHRAE 90.1-2016 does not allow for the use of vertical fins to calculate the equivalent SHGC.
+
+Regarding the annual energy consumption, it closely matches with the case where the M-factor is calculated with the codes. In some cases, a difference of up to 45\% in the M-factors calculated from the code and tool was found. However, the difference in annual energy consumption is less than 1\%. A large deviation in the M-factor is related to simplification, as ASHRAE provides only one table for the calculation of M-factor for all non-north directions. Further, it does not consider the effect of latitudes.
+
+
+
+ \subsubsection{ECBC-India}
+
+
+Validations have been performed for two cities in India, New Delhi and Chennai that have latitudes greater than 15° and less than 15°, respectively.
+
+
+\begin{center}
+\begin{table}[h]
+\caption{Comparison of M-factor for north-facing window for New Delhi (Latitude >15°N)}
+\label{tab:7-13}
+%\footnotesize\rm
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|} 
+\hline
+\multirow{2}{=}{Projection factor} & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/7+2\tabcolsep\relax}|}{M-factor} & \multirow{2}{=}{Deviation~in
+  M-factor (\%)
+  c= (a-b)/a} & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/7+2\tabcolsep\relax}|}{Annual Energy Consumption (kWh/year)} & \multirow{2}{=}{Deviation in Energy
+  Consumption (\%)
+  f= (d-e)/d}  \\ 
+\cline{2-3}\cline{5-6}
+                                   & ECBC 2017
+  (a) & Calculated with script 
+  (b)    &                                                            & ECBC M-factor 
+  (d) & Calculated with the script
+  (e)                        &                                                                       \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.90} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.93} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{-3.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74948} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74969} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.03} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.87} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.91} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{-4.6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74922} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74955} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.04} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.85} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.90} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{-5.9} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74880} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74948} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.09} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.83} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.88} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{-6.0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74813} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74935} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.16} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.81} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.87} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{-7.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74774} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74922} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.20} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.79} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.86} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{-8.9} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74733} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74901} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.22} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.9} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.78} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.86} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{-10.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74714} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74901} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.25} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.77} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.85} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{-10.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74694} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{74880} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.25} \\
+\hline
+\end{tabular}}
+
+\end{table}
+\end{center}
+
+
+%
+%-0.09
+%
+%0.6
+%
+% 0.83
+%
+% 0.88
+%
+%-6.0
+%
+%74813
+%
+%74935Table~\ref{tab:7-13} Comparison of M-factor for north-facing window for New Delhi (Latitude >15°N)
+%
+%Projection factor
+%
+%M-factor
+%
+%Deviation in M-factor (%)
+%
+%c= (a-b)/a
+%
+%Annual Energy Consumption (kWh/year)
+%
+%Deviation in Energy Consumption (%)
+%
+%f= (d-e)/d
+%
+%ECBC 2017
+%
+%(a)
+%
+%Calculated with script
+%
+%(b)
+%
+%ECBC M-factor
+%
+%(d)
+%
+%Calculated with the script
+%
+%(e)
+%
+%0.3
+%
+% 0.90
+%
+% 0.93
+%
+%-3.3
+%
+%74948
+%
+%74969
+%
+%-0.03
+%
+%0.4
+%
+% 0.87
+%
+% 0.91
+%
+%-4.6
+%
+%74922
+%
+%74955
+%
+%-0.04
+%
+%0.5
+%
+% 0.85
+%
+% 0.90
+%
+%-5.9
+%
+%74880
+%
+%74948
+%
+%-0.16
+%
+%0.7
+%
+% 0.81
+%
+% 0.87
+%
+%-7.4
+%
+%74774
+%
+%74922
+%
+%-0.20
+%
+%0.8
+%
+% 0.79
+%
+% 0.86
+%
+%-8.9
+%
+%74733
+%
+%74901
+%
+%-0.22
+%
+%0.9
+%
+% 0.78
+%
+% 0.86
+%
+%-10.3
+%
+%74714
+%
+%74901
+%
+%-0.25
+%
+%1
+%
+% 0.77
+%
+% 0.85
+%
+%-10.4
+%
+%74694
+%
+%74880
+%
+%-0.25
+%
+% 
+
+Deviations in M-factor for New Delhi location are listed in Table~\ref{tab:7-13}. It is observed that the deviation in annual energy consumption for all PFs is less than 0.25%.
+
+
+\begin{center}
+\begin{table}[h]
+\caption{Comparison of M-factor for north-facing window for Chennai (Latitude <15°N)}
+\label{tab:7-14}
+%\footnotesize\rm
+\centering
+\centering
+\arrayrulecolor{black}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|} 
+\hline
+\multirow{2}{=}{Projection
+  factor} & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/7+2\tabcolsep\relax}|}{M-factor} & \multirow{2}{=}{Deviation~in
+  M-factor (\%)
+  c= (a-b)/a} & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/7+2\tabcolsep\relax}|}{Annual Energy Consumption (kWh/year)} & \multirow{2}{=}{Deviation in Energy Consumption (\%)
+  f= (d-e)/d}  \\ 
+\cline{2-3}\cline{5-6}
+                                     & ECBC 2017
+  (a) & Calculated with
+  script 
+  (b)  &                                                            & ECBC M-factor
+  (d) & Calculated with the script (e)                           &                                                                     \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.85} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.90} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{-5.9} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86811} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86938} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.15} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.82} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.88} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{-7.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86747} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86879} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.15} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.79} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.86} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{-8.9} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86669} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86831} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.19} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.77} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.85} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{-10.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86626} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86811} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.21} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.75} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.84} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{-12.0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86583} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86789} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.24} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.73} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.83} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{-13.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86537} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86768} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.27} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.9} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.72} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.82} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{-13.9} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86517} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86747} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.27} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.71} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.82} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.1]{-15.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86495} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86747} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.29} \\
+\hline
+\end{tabular}}
+
+\end{table}
+\end{center}
+%
+%Table~\ref{tab:7-14} Comparison of M-factor for north-facing window for Chennai (Latitude <15°N)
+%
+%Projection factor
+%
+%M-factor
+%
+%Deviation in M-factor (%)
+%
+%c= (a-b)/a
+%
+%Annual Energy Consumption (kWh/year)
+%
+%Deviation in Energy Consumption (%)
+%
+%f= (d-e)/d
+%
+%ECBC 2017
+%
+%(a)
+%
+%Calculated with script
+%
+%(b)
+%
+%ECBC M-factor
+%
+%(d)
+%
+%Calculated with the script (e)
+%
+%0.3
+%
+% 0.85
+%
+% 0.90
+%
+%-5.9
+%
+%86811
+%
+%86938
+%
+%-0.15
+%
+%0.4
+%
+% 0.82
+%
+% 0.88
+%
+%-7.3
+%
+%86747
+%
+%86879
+%
+%-0.15
+%
+%0.5
+%
+% 0.79
+%
+% 0.86
+%
+%-8.9
+%
+%86669
+%
+%86831
+%
+%-0.19
+%
+%0.6
+%
+% 0.77
+%
+% 0.85
+%
+%-10.4
+%
+%86626
+%
+%86811
+%
+%-0.21
+%
+%0.7
+%
+% 0.75
+%
+% 0.84
+%
+%-12.0
+%
+%86583
+%
+%86789
+%
+%-0.24
+%
+%0.8
+%
+% 0.73
+%
+% 0.83
+%
+%-13.7
+%
+%86537
+%
+%86768
+%
+%-0.27
+%
+%0.9
+%
+% 0.72
+%
+% 0.82
+%
+%-13.9
+%
+%86517
+%
+%86747
+%
+%-0.27
+%
+%1
+%
+% 0.71
+%
+% 0.82
+%
+%-15.5
+%
+%86495
+%
+%86747
+%
+%-0.29
+
+Deviations in M-factor for Chennai location are presented in Table~\ref{tab:7-14}. It is observed that the deviation in annual energy consumption for all PFs is less than 0.29\%. Deviation in M-factor in the ECBC is less than that of ASHRAE 90.1, as the ECBC defines the M-factor for eight different directions, and two ranges for the latitudes.
+\subsubsection{The building energy efficiency regulation - Hong Kong}
+
+
+Hong Kong code defines M-factor values in various directions. M-factor values for Hong Kong are compared with the values calculated from the script as listed in Table~\ref{tab:7-15}.
+
+\begin{center}
+\begin{table}[h]
+\caption{Analysis for Hong Kong Code for north facing window}
+\label{tab:7-15}
+%\footnotesize\rm
+\centering
+\centering
+\arrayrulecolor{black}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|} 
+\hline
+\multirow{2}{=}{Projection factor} & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/7+2\tabcolsep\relax}|}{M-factor}  & \multirow{2}{=}{Deviation in M-factor
+  c= (a –b)/a} & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/7+2\tabcolsep\relax}|}{Annual Energy Consumption (kWh/year)} & \multirow{2}{=}{Deviation in Energy Consumption (\%)
+  f= (d-e)/d}  \\ 
+\cline{2-3}\cline{5-6}
+                                   & Hong Kong Code
+  (a) & Calculated with script
+  (b) &                                                      & Hong Kong M-factor 
+  (d) & Calculated with the script
+  (e)                   &                                                                     \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.05} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.975} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.95} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{2.56} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{69207} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{69194} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.02} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.951} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.9} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{5.36} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{69194} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{69142} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.07} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.15} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.928} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.875} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{5.71} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{69167} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{69123} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.06} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.905} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.85} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{6.08} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{69146} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{69086} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.09} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.25} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.883} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.825} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{6.57} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{69128} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{69049} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.12} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.861} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.825} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{4.18} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{69101} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{69049} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.08} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.35} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.84} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.825} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{1.79} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{69071} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{69049} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.03} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.82} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{2.44} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{69041} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{69013} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.04} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.45} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{0.00} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{69013} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{69013} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.00} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.781} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.775} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{0.77} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68984} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68977} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.01} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.55} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.762} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.775} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-1.71} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68958} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68977} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.03} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.744} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.775} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-4.17} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68934} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68977} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.06} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.65} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.726} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.775} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-6.75} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68913} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68977} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.09} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.71} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.75} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-5.63} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68898} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68939} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.06} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.75} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.693} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.75} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-8.23} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68881} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68939} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.08} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.678} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.75} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-10.62} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68865} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68939} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.11} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.85} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.663} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.75} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-13.12} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68850} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68939} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.13} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.9} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.648} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.75} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-15.74} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68836} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68939} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.15} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.95} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.634} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.725} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-14.35} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68823} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68913} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.13} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.621} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.725} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-2.2]{-16.75} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68806} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{68913} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.16} \\
+\hline
+\end{tabular}}
+
+\end{table}
+\end{center}
+
+%
+%Table~\ref{tab:7-15} Analysis for Hong Kong Code for north facing window
+%
+%Projection factor
+%
+%M-factor
+%
+%Deviation in M-factor
+%c= (a –b)/a
+%
+%Annual Energy Consumption (kWh/year)
+%
+%Deviation in Energy Consumption (%)
+%
+%f= (d-e)/d
+%
+%Hong Kong Code
+%
+%(a)
+%
+%Calculated with script
+%
+%(b)
+%
+%Hong Kong M-factor
+%
+%(d)
+%
+%Calculated with the script
+%
+%(e)
+%
+%0.05
+%
+%0.975
+%
+%0.95
+%
+%2.56
+%
+%69207
+%
+%69194
+%
+%0.02
+%
+%0.1
+%
+%0.951
+%
+%0.9
+%
+%5.36
+%
+%69194
+%
+%69142
+%
+%0.07
+%
+%0.15
+%
+%0.928
+%
+%0.875
+%
+%5.71
+%
+%69167
+%
+%69123
+%
+%0.06
+%
+%0.2
+%
+%0.905
+%
+%0.85
+%
+%6.08
+%
+%69146
+%
+%69086
+%
+%0.09
+%
+%0.25
+%
+%0.883
+%
+%0.825
+%
+%6.57
+%
+%69128
+%
+%69049
+%
+%0.12
+%
+%0.3
+%
+%0.861
+%
+%0.825
+%
+%4.18
+%
+%69101
+%
+%69049
+%
+%0.08
+%
+%0.35
+%
+%0.84
+%
+%0.825
+%
+%1.79
+%
+%69071
+%
+%69049
+%
+%0.03
+%
+%0.4
+%
+%0.82
+%
+%0.8
+%
+%2.44
+%
+%69041
+%
+%69013
+%
+%0.04
+%
+%0.45
+%
+%0.8
+%
+%0.8
+%
+%0.00
+%
+%69013
+%
+%69013
+%
+%0.00
+%
+%0.5
+%
+%0.781
+%
+%0.775
+%
+%0.77
+%
+%68984
+%
+%68977
+%
+%0.01
+%
+%0.55
+%
+%0.762
+%
+%0.775
+%
+%-1.71
+%
+%68958
+%
+%68977
+%
+%-0.03
+%
+%0.6
+%
+%0.744
+%
+%0.775
+%
+%-4.17
+%
+%68934
+%
+%68977
+%
+%-0.06
+%
+%0.65
+%
+%0.726
+%
+%0.775
+%
+%-6.75
+%
+%68913
+%
+%68977
+%
+%-0.09
+%
+%0.7
+%
+%0.71
+%
+%0.75
+%
+%-5.63
+%
+%68898
+%
+%68939
+%
+%-0.06
+%
+%0.75
+%
+%0.693
+%
+%0.75
+%
+%-8.23
+%
+%68881
+%
+%68939
+%
+%-0.08
+%
+%0.8
+%
+%0.678
+%
+%0.75
+%
+%-10.62
+%
+%68865
+%
+%68939
+%
+%-0.11
+%
+%0.85
+%
+%0.663
+%
+%0.75
+%
+%-13.12
+%
+%68850
+%
+%68939
+%
+%-0.13
+%
+%0.9
+%
+%0.648
+%
+%0.75
+%
+%-15.74
+%
+%68836
+%
+%68939
+%
+%-0.15
+%
+%0.95
+%
+%0.634
+%
+%0.725
+%
+%-14.35
+%
+%68823
+%
+%68913
+%
+%-0.13
+%
+%1
+%
+%0.621
+%
+%0.725
+%
+%-16.75
+%
+%68806
+%
+%68913
+%
+%-0.16
+
+ \subsubsection{Guidelines on ETTV for buildings - Singapore}
+
+
+M-values have been generated from the script and compared as recorded in Table~\ref{tab:7-16}.
+
+As shown, the deviations in M-factor for Singapore’s code are minimal when compared with those of the ASHRAE, ECBC, and Hong Kong codes. These minimal deviations in the Singapore code for the calculation of the M-factor are because of the various shading configurations that have already been considered in their code.
+
+\begin{center}
+\begin{table}[h]
+\caption{Analysis for Singapore code for east-facing window}
+\label{tab:7-16}
+%\footnotesize\rm
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|} 
+\hline
+\multirow{2}{=}{Projection factor} & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/7+2\tabcolsep\relax}|}{M-factor}  & \multirow{2}{=}{Deviation in M-factor
+  c= (a –b)/a} & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/7+2\tabcolsep\relax}|}{Annual Energy Consumption (kWh/year)} & \multirow{2}{=}{Deviation in Energy
+  Consumption
+  
+  f = (d-e)/d}  \\ 
+\cline{2-3}\cline{5-6}
+                                   & Singapore Code
+  (a) & Calculated with script
+  (b) &                                                      & Singapore
+  ~M-factor (d) & Estimated with the script (e)                      &                                                                         \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.9363} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.9316} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.50} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{87142} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{87144} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.002} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.8752} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.8707} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.52} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{87128} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{87108} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.02} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.8228} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.7963} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{3.22} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86887} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86766} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.14} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.7703} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.7251} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{5.87} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86643} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86469} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.20} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.7248} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.6819} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{5.92} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86469} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86337} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.15} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.6911} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.6471} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{6.36} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86365} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86233} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.15} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.6574} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.6172} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{6.12} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86264} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86130} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.15} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.6237} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.5925} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{5.00} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86160} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86017} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.17} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{0.9} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.5998} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.5717} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{4.68} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{86040} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85920} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.14} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{1.0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.5827} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.5541} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{4.91} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85971} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85838} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.15} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{1.1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.5656} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.5387} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{4.75} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85891} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85765} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.15} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{1.2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.5485} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.5254} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{4.21} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85811} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85703} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.13} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{1.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.5314} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.5144} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{3.21} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85732} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85647} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.10} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{1.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.5156} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.5059} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{1.89} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85653} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85608} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.05} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{1.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.5051} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4985} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{1.31} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85604} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85574} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.04} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{1.6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4995} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4919} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{1.51} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85578} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85543} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.04} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{1.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4939} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4861} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{1.57} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85553} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85516} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.04} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{1.8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4882} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4808} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{1.51} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85526} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85491} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.04} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{1.9} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4826} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4762} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{1.32} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85499} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85470} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.03} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{2.0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.477} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4719} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{1.07} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85473} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85450} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.03} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{2.1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4713} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4681} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.68} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85446} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85431} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.02} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{2.2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4657} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4648} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{0.20} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85421} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85416} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{0.01} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{2.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4601} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4617} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-0.35} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85395} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85403} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{-0.01} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{2.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4544} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4593} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-1.08} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85369} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85391} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{-0.03} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{2.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4488} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4578} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-2.01} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85342} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85384} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{-0.05} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{2.6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4432} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4564} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-2.98} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85316} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85378} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{-0.07} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{2.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.44} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4552} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-3.46} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85301} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85372} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{-0.08} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{2.8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4369} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4541} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-3.95} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85287} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85367} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{-0.09} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{2.9} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4339} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4532} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-4.45} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85272} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85363} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{-0.11} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{3.0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4333} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.4523} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.2]{-4.39} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85269} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=5.0]{85358} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=-1.3]{-0.10} \\
+\hline
+\end{tabular}}
+
+\end{table}
+\end{center}
+
+%
+%Table~\ref{tab:7-16} Analysis for Singapore code for east-facing window
+%
+%Projection factor
+%
+%M-factor
+%
+%Deviation in M-factor
+%c= (a –b)/a
+%
+%Annual Energy Consumption (kWh/year)
+%
+%Deviation in Energy Consumption
+%
+%
+%f = (d-e)/d
+%
+%Singapore Code
+%
+%(a)
+%
+%Calculated with script
+%
+%(b)
+%
+%Singapore
+%
+% M-factor (d)
+%
+%Estimated with the script (e)
+%
+%0.1
+%
+%0.9363
+%
+%              0.9316
+%
+%0.50
+%
+%87142
+%
+%87144
+%
+%0.002
+%
+%0.2
+%
+%0.8752
+%
+%                  0.8707
+%
+%0.52
+%
+%87128
+%
+%87108
+%
+%0.02
+%
+%0.3
+%
+%0.8228
+%
+%              0.7963
+%
+%3.22
+%
+%86887
+%
+%86766
+%
+%0.14
+%
+%0.4
+%
+%0.7703
+%
+%                   0.7251
+%
+%5.87
+%
+%86643
+%
+%86469
+%
+%0.20
+%
+%0.5
+%
+%0.7248
+%
+%0.6819
+%
+%5.92
+%
+%86469
+%
+%86337
+%
+%0.15
+%
+%0.6
+%
+%0.6911
+%
+%                  0.6471
+%
+%6.36
+%
+%86365
+%
+%86233
+%
+%0.15
+%
+%0.7
+%
+%0.6574
+%
+%         0.6172
+%
+%6.12
+%
+%86264
+%
+%86130
+%
+%0.15
+%
+%0.8
+%
+%0.6237
+%
+%            0.5925
+%
+%5.00
+%
+%86160
+%
+%86017
+%
+%0.17
+%
+%0.9
+%
+%0.5998
+%
+%          0.5717
+%
+%4.68
+%
+%86040
+%
+%85920
+%
+%0.14
+%
+%1.0
+%
+%0.5827
+%
+%         0.5541
+%
+%4.91
+%
+%85971
+%
+%85838
+%
+%0.15
+%
+%1.1
+%
+%0.5656
+%
+%          0.5387
+%
+%4.75
+%
+%85891
+%
+%85765
+%
+%0.15
+%
+%1.2
+%
+%0.5485
+%
+%          0.5254
+%
+%4.21
+%
+%85811
+%
+%85703
+%
+%0.13
+%
+%1.3
+%
+%0.5314
+%
+%0.5144
+%
+%3.21
+%
+%85732
+%
+%85647
+%
+%0.10
+%
+%1.4
+%
+%0.5156
+%
+%                 0.5059
+%
+%1.89
+%
+%85653
+%
+%85608
+%
+%0.05
+%
+%1.5
+%
+%0.5051
+%
+%                  0.4985
+%
+%1.31
+%
+%85604
+%
+%85574
+%
+%0.04
+%
+%1.6
+%
+%0.4995
+%
+%          0.4919
+%
+%1.51
+%
+%85578
+%
+%85543
+%
+%0.04
+%
+%1.7
+%
+%0.4939
+%
+%           0.4861
+%
+%1.57
+%
+%85553
+%
+%85516
+%
+%0.04
+%
+%1.8
+%
+%0.4882
+%
+%               0.4808
+%
+%1.51
+%
+%85526
+%
+%85491
+%
+%0.04
+%
+%1.9
+%
+%0.4826
+%
+%0.4762
+%
+%1.32
+%
+%85499
+%
+%85470
+%
+%0.03
+%
+%2.0
+%
+%0.477
+%
+%              0.4719
+%
+%1.07
+%
+%85473
+%
+%85450
+%
+%0.03
+%
+%2.1
+%
+%0.4713
+%
+%              0.4681
+%
+%0.68
+%
+%85446
+%
+%85431
+%
+%0.02
+%
+%2.2
+%
+%0.4657
+%
+%                  0.4648
+%
+%0.20
+%
+%85421
+%
+%85416
+%
+%0.01
+%
+%2.3
+%
+%0.4601
+%
+%   0.4617
+%
+%-0.35
+%
+%85395
+%
+%85403
+%
+%-0.01
+%
+%2.4
+%
+%0.4544
+%
+%    0.4593
+%
+%-1.08
+%
+%85369
+%
+%85391
+%
+%-0.03
+%
+%2.5
+%
+%0.4488
+%
+%                0.4578
+%
+%-2.01
+%
+%85342
+%
+%85384
+%
+%-0.05
+%
+%2.6
+%
+%0.4432
+%
+%             0.4564
+%
+%-2.98
+%
+%85316
+%
+%85378
+%
+%-0.07
+%
+%2.7
+%
+%0.44
+%
+%               0.4552
+%
+%-3.46
+%
+%85301
+%
+%85372
+%
+%-0.08
+%
+%2.8
+%
+%0.4369
+%
+%  0.4541
+%
+%-3.95
+%
+%85287
+%
+%85367
+%
+%-0.09
+%
+%2.9
+%
+%0.4339
+%
+%0.4532
+%
+%-4.45
+%
+%85272
+%
+%85363
+%
+%-0.11
+%
+%3.0
+%
+%0.4333
+%
+%0.4523
+%
+%-4.39
+%
+%85269
+%
+%85358
+%
+%-0.10
+
+
+It is observed that the deviation in annual energy consumption for all projection factors is less than 0.17\% for the Singapore location.
+\subsubsection{Effect of dynamic shading}
+
+
+Equivalent SHGC for four cities have been calculated with dynamic shade and shown in Table~\ref{tab:7-17}. The setpoint for closing the blinds was maintained at 200 W.m-2 of the incident solar radiation on the window.
+
+
+
+\begin{center}
+\begin{table}[h]
+\caption{Equivalent SHGC of fenestration with 0.4 SHGC with dynamic shade}
+\label{tab:7-17}
+%\footnotesize\rm
+\centering
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{\dimexpr0.9700\textwidth/9-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/9-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/9-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/9-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/9-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/9-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/9-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/9-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/9-2\tabcolsep\relax}|} 
+\hline
+\multirow{2}{=}{Location} & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/9+2\tabcolsep\relax}|}{North}                                              & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/9+2\tabcolsep\relax}|}{South}                                                 & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/9+2\tabcolsep\relax}|}{East}                                               & \multicolumn{2}{p{\dimexpr0.97\textwidth*2/9+2\tabcolsep\relax}|}{West}                                                \\ 
+\cline{2-9}
+                          & Equivalent SHGC calculated with the tool & Savings over window without
+  dynamic shades (\%) & Equivalent 
+  SHGC calculated with the tool & Savings over window without
+  dynamic shades (\%) & Equivalent SHGC calculated with the tool & Savings over window without
+  dynamic shades (\%) & Equivalent SHGC calculated with the tool & Savings over window without
+  dynamic shades (\%)  \\ 
+\hline
+New Delhi                 & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.29} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.77} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{3.96} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.25} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{3.14} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{3.77} \\ 
+\hline
+Hyderabad                 & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.33} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.87} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.28} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{4.10} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.19} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{7.57} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{6.6} \\ 
+\hline
+Singapore                 & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.24} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.22} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.25} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.22} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{3.73} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.245} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{4.41} \\ 
+\hline
+Hong Kong                 & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.38} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.11} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.24} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{3.53} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.22} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{3.42} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.21} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{3.31} \\
+\hline
+\end{tabular}}
+\end{table}
+\end{center}
+%
+%Table~\ref{tab:7-17} Equivalent SHGC of fenestration with 0.4 SHGC with dynamic shade
+%
+%Location
+%
+%North
+%
+%South
+%
+%East
+%
+%West
+%
+%Equivalent SHGC calculated with the tool
+%
+%Savings over window without dynamic shades (%)
+%
+%Equivalent
+%
+%SHGC calculated with the tool
+%
+%Savings over window without dynamic shades (%)
+%
+%Equivalent SHGC calculated with the tool
+%
+%Savings over window without dynamic shades (%)
+%
+%Equivalent SHGC calculated with the tool
+%
+%Savings over window without dynamic shades (%)
+%
+%New Delhi
+%
+%0.29
+%
+%2.77
+%
+%0.2
+%
+%3.96
+%
+%0.25
+%
+%3.14
+%
+%0.2
+%
+%3.77
+%
+%Hyderabad
+%
+%0.33
+%
+%0.87
+%
+%0.28
+%
+%4.10
+%
+%0.19
+%
+%7.57
+%
+%0.2
+%
+%6.6
+%
+%Singapore
+%
+%0.24
+%
+%2.22
+%
+%0.25
+%
+%0.8
+%
+%0.22
+%
+%3.73
+%
+%0.245
+%
+%4.41
+%
+%Hong Kong
+%
+%0.38
+%
+%0.11
+%
+%0.24
+%
+%3.53
+%
+%0.22
+%
+%3.42
+%
+%0.21
+%
+%3.31
+
+
+The table shows that with dynamic shades, the effective SHGC of the window assembly is less, thereby affecting the effectiveness of the dynamic shades.
+
+The energy savings from the dynamic shading ranges from 0.11\% to 7.57\%. Although dynamic shading is useful for energy efficiency, the codes for Singapore, Hong Kong, and India do not allow for calculating the equivalent SHGC in prescriptive compliance.
+\section{Summary}
+
+This chapter presents an approach to calculate the equivalent SHGC of windows, for the prescriptive requirements in building energy codes. An algorithm was developed for the calculation of the equivalent SHGC for fixed/dynamic shades. In this approach, the equivalent SHGC was calculated based on energy simulations using a simplified single-zone model rather than following the tabular methods provided by various energy codes. A computer program was developed, and the results were compared with the values provided in ASHRAE 90.1, ECBC, and the Singapore and Hong Kong codes for the fixed external shades. The difference in annual energy consumption for the two simulation models with an equivalent SHGC from the code, and the calculated values using the algorithm was found to be less than 1\% for ASHRAE 90.1-2016. This difference was found to be ≤ 0.2\% in the case of Singapore and Hong Kong codes. The deviation observed was higher in ASHRAE 90.1 as it defined only one table for the calculation of the equivalent SHGC for all non-north directions and latitudes, whereas Singapore’s code defined 12 tables that included most of the fixed shade configurations, and it is only eligible in Singapore. The deviation could not be eliminated as the energy codes do not encompass all configurations of fixed and dynamic shades, orientation of window, and building locations for the calculation of the effective SHGC.
+
+In the case of dynamic shade switching, an effective SHGC depended on the set point of the incident solar radiation of the façade. The performance of the dynamic shades also depended on the blind material and orientation that further increased the complexity for calculating the equivalent SHGC. As it was difficult to define the equivalent SHGC for the dynamic shades, most of the codes did not include it. ASHRAE 90.1-2016 and IECC allowed for the consideration of dynamic shades to satisfy the prescriptive requirement; however, no method is available to calculate the equivalent SHGC. ASHRAE 90.1 allowed for the use of the minimum SHGC of the shades for dynamic shading but did not capture its correct behaviour. The approach developed in this study can be used as part of any energy code and is flexible for use in any location and different shading configurations in tropical climates. Additionally, the tool developed in this study can be integrated with the available design tools. At the time of design, various glass options can be compared. This tool can also be used to obtain energy savings from the fixed, dynamic, and a combination of both shading configurations.
+
+
+
+

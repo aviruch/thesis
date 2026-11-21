@@ -1,0 +1,94 @@
+This is BibTeX, Version 0.99d (TeX Live 2023/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: AviruchThesis.aux
+The style file: IEEEtran.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated field_info (elt_size=4) to 13052 items from 5000.
+Database file #1: bibchapter1.bib
+Database file #2: bibchapter4.bib
+-- IEEEtran.bst version 1.11 (2003/04/02) by Michael Shell.
+-- http://www.ctan.org/tex-archive/macros/latex/contrib/supported/IEEEtran/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+Warning--missing publisher in U.S.EnergyInformationAdministration2016
+Warning--missing institution in AEO2018
+Warning--missing publisher in U.SEnergyInformationAdministration2016
+Warning--empty author in global2030
+Warning--missing institution in global2030
+Warning--empty journal in WorldBusinessCouncilforSustainableDevelopment2009
+Warning--missing publisher in Koenigsberger1974
+Warning--empty author in comfen
+Warning--empty journal in comfen
+Warning--empty note in Milne
+Warning--empty author in covetool
+Warning--empty note in covetool
+Warning--missing school in Urban2007
+Warning--missing institution in DigitalAlchemy2018
+Warning--empty journal in tsanas2012
+Warning--empty journal in Narayanan2018a
+Warning--empty journal in Kulesza2013
+Warning--empty journal in Sbar2012a
+Warning--missing institution in Energy2015
+Warning--missing publisher in BEE2017a
+Warning--missing publisher in USDOEa
+Warning--empty year in USDOEa
+Warning--empty journal in DonaldRWulfinghoff2010
+Warning--missing publisher in USDOE2018a
+Warning--empty journal in Duling2017
+Warning--missing school in Gao2007
+Warning--empty booktitle in Ordonez1999
+Warning--empty author and editor in ASHRAE9012016
+Warning--missing publisher in ASHRAE9012016
+Warning--missing institution in EnergyPlus2015
+Warning--missing school in Gerrish
+Warning--empty year in Gerrish
+Warning--empty journal in Hamza2013
+Warning--missing institution in EnergyPlus2015a
+Warning--missing institution in BEE2017
+
+Done.
+You've used 183 entries,
+            3975 wiz_defined-function locations,
+            1892 strings with 42792 characters,
+and the built_in function-call counts, 124631 in all, are:
+= -- 10347
+> -- 2564
+< -- 1076
++ -- 1441
+- -- 403
+* -- 6106
+:= -- 19817
+add.period$ -- 360
+call.type$ -- 183
+change.case$ -- 174
+chr.to.int$ -- 2457
+cite$ -- 218
+duplicate$ -- 8913
+empty$ -- 9665
+format.name$ -- 506
+if$ -- 28105
+int.to.chr$ -- 0
+int.to.str$ -- 183
+missing$ -- 1534
+newline$ -- 833
+num.names$ -- 153
+pop$ -- 3568
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 2
+skip$ -- 9729
+stack$ -- 0
+substring$ -- 5922
+swap$ -- 7289
+text.length$ -- 257
+text.prefix$ -- 0
+top$ -- 5
+type$ -- 0
+warning$ -- 35
+while$ -- 586
+width$ -- 186
+write$ -- 2013
+(There were 35 warnings)

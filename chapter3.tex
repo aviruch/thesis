@@ -1,0 +1,1750 @@
+\section{Introduction}
+
+Building energy simulation is a physics-based method to estimate building’s energy use. A building energy simulation program takes input such as description of a building including geometry, construction materials, and lighting, HVAC, refrigeration, water heating, and renewable generation system configurations, component efficiencies, and control strategies. It also takes descriptions of the building’s use and operation including schedules for occupancy, lighting, plug-loads, and thermostat settings. A simulation engine combines these inputs with information about local weather and uses physics equations to calculate thermal loads, system response to those loads, and resulting energy use, along with related metrics like occupant comfort and energy costs \cite{USDOE}. EnergyPlus program is such an engine which performs sub-hourly whole building integrated heat balance calculations in order to simulate a building and provide more accurate results \cite{energyplus2017A}.
+
+In EnergyPlus, building areas are divided into many “zones”. A “zone” is a thermal concept defined by an air volume at a uniform temperature plus all the heat transfer and heat storage surfaces bounding or inside of zone air volume \cite{USDOEa}. The zone heat gains consist of specified internal heat gains (lights, people, and equipment of various types), air exchange between zones, air exchange with the outside environment, and convective heat transfer from the zone surfaces. The total heat gain is comprised of convective, radiant and latent gains in various proportions. Convective gains are instantaneous additions of heat to the zone air. Radiant gains are distributed on the surfaces of the zone, where they are first absorbed and then released back into the room according to the surface heat balances. EnergyPlus uses weather data elements to calculate external heat gains. A weather data file required in EnergyPlus contains information related to climates variable, such as Dry-bulb Temperature, Relative Humidity, Atmospheric Pressure, Wind Speed, Wind Direction, or Radiation Values. 
+
+EnergyPlus calculates the energy required to maintain each zone at a specified temperature for each hour of the day. A typical schematic of energy simulation is shown in Figure~\ref{fig:f3_1} (\cite{DonaldRWulfinghoff2010}).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/3_1.png}
+\caption{ Building Energy Simulation Schematic (adapted from \cite{DonaldRWulfinghoff2010})}
+\label{fig:3-1}
+\label{fig:f3_1}
+\end{figure}
+
+%
+%\texttt{Figure~\ref{fig:3-1}  Building Energy Simulation Schematic (adapted from \cite{DonaldRWulfinghoff2010})}
+
+
+EnergyPlus is an integrated simulation, where all three of the major parts, building, system, and plant, must be solved simultaneously \cite{USDOE2018a}. Internal elements of the EnergyPlus are shown in Figure~\ref{fig:f3_2}. There are many program modules that work together to calculate the energy required for heating and cooling a building using a variety of systems and energy sources.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/3_2.png}
+\caption{ EnergyPlus internal elements (adapted from \cite{USDOE2018a})}
+\label{fig:3-2}
+\label{fig:f3_2}
+\end{figure}
+
+%Figure~\ref{fig:3-2}  EnergyPlus internal elements (adapted from \cite{USDOE2018a})
+
+
+EnergyPlus run time is a complex issue. The amount of computer execution time required to complete an EnergyPlus simulation run depends on many factors, including major ones as follows \cite{TianzhenHong2009}:
+\begin{itemize}
+
+
+\item The simulation settings users specified in the EnergyPlus model
+
+\item The computer platform used to run the model, including computer hardware and operating system
+
+\item The energy features defined in the EnergyPlus model
+
+\item The version of EnergyPlus source code
+
+\item The compiler and its settings
+\end{itemize}
+
+There have been many efforts in the past to reduce the overall time for the simulation as discussed in section 2.3. A tool developed by Zhang et al. \cite{Zhang2009} runs several instances of EnergyPlus in parallel on several machines for parametric analysis where multiple design changes have to be analysed concurrently. Garg et al. \cite{Garg2010c,ajawa2014} have developed a tool called EPparallel that splits a single annual simulation into 12 simulations of one month each and runs them in parallel to get speed gain.
+
+In the early stage of building design, the design team has to consider and simulate several combinations of various input parameters to analyse the building energy consumption. Here input parameters are the parameters that affect the energy consumption of a building for a given weather condition. Examples of these input parameters are orientation of building, wall construction, window type, insulation thickness, lighting and equipment power density etc. Each input parameter can have many variations. For example, different types of glass can be installed on windows. If a window glass type is changed, there may be a change in the energy consumption of the building.
+
+In a scenario considering five parameters, each with ten variations, then 105 combinations need to be simulated. EnergyPlus takes around 150 seconds on a regular personal computer to complete one energy simulation for a simple five zone model. To perform 105 energy simulations, approximately 1666 CPU hours are needed.
+
+To address the problem of computation, two methods have been discussed in this chapter for the speedup:
+\begin{itemize}
+
+\item One method is to simulate some of the combinations and estimate the rest of them. For this, regression techniques can be used which is a method of fitting the detailed simulation values to a statistical function. Regression can be used to predict a building’s energy demand as a function of different variables.
+
+\item The second method is where each simulation can be executed on different systems in parallel. Use of parallel computing reduces simulation time for a group of simulations.
+\end{itemize}
+
+\section{Background - Machine learning regression}
+
+
+Regression analysis is a method of predictive modelling which examines the relationship between dependent and independent variables. This method is used for forecasting, time series modelling, and finding the causal effect relationship between the variables. Regression analysis is a tool for modelling and analysing data \cite{Hygh2012}. 
+
+\subsection{Support Vector Regression}
+
+
+The Support Vector Machines (SVM)\cite{Cortes1995} is a non-parametric regression method for the non-linear classification, regression, and outlier detection. It is a popular machine learning method. Support vectors are defined as the closest points to the optimal hyperplane which separates two classes of training data. The goal of the SVM regression is to find a kernel function minimising the deviation from the outputs of training data. In this study, the Gaussian kernel function is used to calculate the dot (inner) product of two vector variables (or arguments) in the feature space (i.e. the design input space).
+
+
+
+\begin{equation}
+k(x, x') = e^{\left(-\sigma \left\| x - x' \right\|^2\right)}
+\label{eq:3-1}
+\end{equation}
+
+where $\sigma$ is the inverse kernel width used by the Gaussian kernel.
+
+The method of support vector classification \cite{Cristianini2002} can be extended to solve regression problems which is known as Support Vector Regression.
+
+\subsection{k Nearest Neighbour}
+
+
+k Nearest Neighbours (kNN), \cite{Altman1992} is one of the simple and commonly used methods for classification, clustering, and regression. In this method, the similarity of two samples is calculated in terms of the metric distance between these samples in the feature space. If the samples are closer, they are similar.   Various distance calculation methods have been discussed in the literature, such as the Euclidean, absolute and Minkowski metrics.
+
+
+\begin{equation}
+\mathit{Minkowski\ distance}(x_i, y_i) = \left( \sum_{i=1}^{k} \left( \left| x_i - y_i \right| \right)^q \right)^{\frac{1}{q}}
+\label{eq:3-2}
+\end{equation}
+
+\subsection{Performance metrics for learning algorithms}
+
+
+Within the building community, there are four commonly used metrics for comparing prediction accuracy—root mean squared error (RMSE), mean absolute percentage of error (MAPE) and mean bias error (MBE). These metrics are defined as follows:
+
+
+\begin{equation}
+\mathit{MAPE} = \frac{1}{n} \sum_{i=1}^{n} \left| \frac{Y_i - y_i}{Y_i} \right|
+\label{eq:3-3}
+\end{equation}
+
+
+\begin{equation}
+\mathit{MBE} = \frac{1}{n} \sum_{i=1}^{n} \frac{Y_i - y_i}{Y_i}
+\label{eq:3-4}
+\end{equation}
+
+
+\begin{equation}
+\mathit{RMSE} = \sqrt{ \frac{1}{n} \sum_{i=1}^{n} \left( \frac{Y_i - y_i}{Y_i} \right)^2 }
+\label{eq:3-5}
+\end{equation}
+
+Where $Y_i$ represents the energy consumption that is generated as an output of the EnergyPlus software and $y_i$ denotes the energy consumption as predicted by the regression models. $n$ is the size of the feature vector set. The values of MAPE for various models can be used to effectively differentiate the relative differences between the models because it is not affected by the magnitude of the actual and predicted energy consumptions.
+
+\section{Machine learning regression for speedup}
+
+
+In the past, many researchers used machine learning techniques to predict building’s energy consumption \cite{Seyedzadeh2018}. As per Geyer, Philipp and Singaravel, Sundaravelpandian \cite{Geyer2018}, the major benefits of machine learning techniques include the simplification of prediction models and a dramatic reduction in computation times.
+
+Methodology used in this research work is shown in Figure~\ref{fig:f3_3}. In this methodology, inputs from user are collected to generate combinations for which energy consumptions are to be determined. Then based on domain knowledge, the top characteristic feature vectors are extracted. For top characteristic feature vectors, energy consumptions are generated using EnergyPlus. This data is in turn used to train regression models. Then, energy consumptions for the original set of the input combinations are predicted using regression models.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/3_3.png}
+\caption{  Methodology for speedup using machine learning}
+\label{fig:3-3}
+\label{fig:f3_3}
+\end{figure}
+%Figure~\ref{fig:3-3}  Methodology for speedup using machine learning
+
+\section{Case Studies}
+
+
+Two case studies have been developed for the cities of Jaipur and Hyderabad to demonstrate that machine learning algorithms can be used to reduce computation time by simulating few combinations of design parameters and estimating the annual energy consumption for the rest of them.
+
+\subsection{Building model description}
+
+
+A five zone building model has been developed as ~\ref{fig:f3_4}. The model has a rectangular footprint and has four perimeter zones and a core zone. The dimensions of the floor plan are determined by the floor area and the aspect ratio. Operational schedules, internal loads, and occupancy density are listed in Table~\ref{tab:3-1}. 
+
+
+\begin{center}
+\begin{table}[h]
+\caption{Important early design tools for energy simulation}
+\label{tab:3-1}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}l!{\color{black}\vrule}l!{\color{black}\vrule}} 
+\hline
+Component                     & Value                        \\ 
+\hline
+Wall U-factor                 & 0.963 W.m-2.K-1              \\ 
+\hline
+Roof U-factor                 & 0.974 W.m-2.K-1              \\ 
+\hline
+Lighting Power Density ( LPD) & 9 W.m-2                      \\ 
+\hline
+Equipment Power Density (EPD) & 10 W.m-2                     \\ 
+\hline
+Occupancy density             & 10 m2 / person               \\ 
+\hline
+HVAC type                     & Packaged Terminal Heat Pump  \\ 
+\hline
+Cooling COP                   & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{3.00} \\ 
+\hline
+Heating COP                   & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{4.00} \\ 
+\hline
+Cooling set point             & 24 °C                        \\ 
+\hline
+Heating set point             & 20 °C                        \\ 
+\hline
+Schedule                      & Office, 9 AM to 6 PM         \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+%
+%Table~\ref{tab:3-1}  Building model parameters
+%
+%
+%Component
+%
+%Value
+%
+%Wall U-factor
+%
+%0.963 W.m-2.K-1
+%
+%Roof U-factor
+%
+%0.974 W.m-2.K-1
+%
+%Lighting Power Density ( LPD)
+%
+%9 W.m-2
+%
+%Equipment Power Density (EPD)
+%
+%10 W.m-2
+%
+%Occupancy density
+%
+%10 m2 / person
+%
+%HVAC type
+%
+%Packaged Terminal Heat Pump
+%
+%Cooling COP
+%
+%3.00
+%
+%Heating COP
+%
+%4.00
+%
+%Cooling set point
+%
+%24 °C
+%
+%Heating set point
+%
+%20 °C
+%
+%Schedule
+%
+%Office, 9 AM to 6 PM
+
+ \begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/3_4.png}
+\caption{   Simulation model of study building}
+\label{fig:3-4}
+\label{fig:f3_4}
+\end{figure}
+
+
+%Figure~\ref{fig:3-4}  Simulation model of study building
+
+\subsection{Jaipur}
+
+
+A hypothetical office building with a floor area of 500 m2 located in Jaipur has been considered. The climate of Jaipur (26.9124°N, 75.7873°E) is a hot semi-arid climate (BSh) under the Köppen climate classification \cite{koppen2016}. Jaipur climate has a considerable variation between summer and winter temperatures and precipitation.  Buildings situated in the Jaipur climate require cooling in the summer months (April to July) and heating in winter months (November to February)\cite{Kottek2006}.  The input values considered to build the dataset are shown in Table~\ref{tab:3-2} and Table~\ref{tab:3-3}. It can be seen that the total number of input combinations that would require energy simulation are 5x11x9x10x20 = 99000.
+
+\begin{center}
+\begin{table}[h]
+\caption{Input parameters considered for the study}
+\label{tab:3-2}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}l!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}} 
+\hline
+Parameter            & Minimum
+  Value & Maximum
+  Value & No. of
+  values including min and max  \\ 
+\hline
+Aspect Ratio         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{5} \\ 
+\hline
+Orientation (Degree) & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{170} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{11} \\ 
+\hline
+Overhang (Degree)    & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{45} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{9} \\ 
+\hline
+WWR (\%)             & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{90} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{10} \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+
+
+ 
+\begin{center}
+\begin{table}[h]
+\caption{Properties of various glasses considered for the study}
+\label{tab:3-3}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color[rgb]{0,0,0.039}\vrule}l!{\color{black}\vrule}r!{\color[rgb]{0,0,0.039}\vrule}r!{\color[rgb]{0,0,0.039}\vrule}r!{\color[rgb]{0,0,0.039}\vrule}} 
+\hline
+Glass
+   ID & SHGC & U
+   (W.m-2.K-1) & VLT   \\ 
+\hline
+G1          & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.81} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{6.17} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.88} \\ 
+\hline
+G2          & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.73} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.99} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.74} \\ 
+\hline
+G3          & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.73} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{6.31} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.69} \\ 
+\hline
+G4          & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.72} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{4.27} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.81} \\ 
+\hline
+G5          & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.71} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{6.31} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.61} \\ 
+\hline
+G6          & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.74} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.78} \\ 
+\hline
+G7          & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.68} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.19} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.74} \\ 
+\hline
+G8          & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.68} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.67} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.72} \\ 
+\hline
+G9          & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.66} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.57} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.72} \\ 
+\hline
+G10         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.65} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.48} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.77} \\ 
+\hline
+G11         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.61} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.61} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.55} \\ 
+\hline
+G12         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.59} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.48} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.77} \\ 
+\hline
+G13         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.56} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.46} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.75} \\ 
+\hline
+G14         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.44} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.68} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.7} \\ 
+\hline
+G15         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.42} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.41} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.68} \\ 
+\hline
+G16         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.37} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.46} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.44} \\ 
+\hline
+G17         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.26} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.5} \\ 
+\hline
+G18         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.26} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.75} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.32} \\ 
+\hline
+G19         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.24} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.59} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.4} \\ 
+\hline
+G20         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.32} \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+%
+%Table~\ref{tab:3-3} Properties of various glasses considered for the study
+%
+%Glass ID
+%
+%SHGC
+%
+%U (W.m-2.K-1)
+%
+%VLT
+%
+%G1
+%
+%0.81
+%
+%6.17
+%
+%0.88
+%
+%G2
+%
+%0.73
+%
+%1.99
+%
+%0.74
+%
+%G3
+%
+%0.73
+%
+%6.31
+%
+%0.69
+%
+%G4
+%
+%0.72
+%
+%4.27
+%
+%0.81
+%
+%G5
+%
+%0.71
+%
+%6.31
+%
+%0.61
+%
+%G6
+%
+%0.7
+%
+%2.74
+%
+%0.78
+%
+%G7
+%
+%0.68
+%
+%2.19
+%
+%0.74
+%
+%G8
+%
+%0.68
+%
+%1.67
+%
+%0.72
+%
+%G9
+%
+%0.66
+%
+%2.57
+%
+%0.72
+%
+%G10
+%
+%0.65
+%
+%1.48
+%
+%0.77
+%
+%G11
+%
+%0.61
+%
+%2.61
+%
+%0.55
+%
+%G12
+%
+%0.59
+%
+%1.48
+%
+%0.77
+%
+%G13
+%
+%0.56
+%
+%1.46
+%
+%0.75
+%
+%G14
+%
+%0.44
+%
+%1.68
+%
+%0.7
+%
+%G15
+%
+%0.42
+%
+%2.41
+%
+%0.68
+%
+%G16
+%
+%0.37
+%
+%1.46
+%
+%0.44
+%
+%G17
+%
+%0.26
+%
+%1.5
+%
+%0.5
+%
+%G18
+%
+%0.26
+%
+%1.75
+%
+%0.32
+%
+%G19
+%
+%0.24
+%
+%1.59
+%
+%0.4
+%
+%G20
+%
+%0.2
+%
+%1.5
+%
+%0.32
+
+
+\subsubsection{Data selection for training}
+
+
+Based on the experience of building science, domain samples were selected. For the tropical climate, the most sensitive parameters are WWR, Overhang profile angle, and Glass type. Higher number of values was selected for these three parameters.  The cells input values considered are highlighted in Table~\ref{tab:3-4}. It can be observed that (4x5x8x3x5) 2400 (2.42\%) input combinations are selected for Jaipur.
+
+\begin{center}
+\begin{table}[h]
+\caption{Selected input values for training}
+\label{tab:3-4}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}l!{\color{black}\vrule}l!{\color{black}\vrule}l!{\color{black}\vrule}l!{\color{black}\vrule}l!{\color{black}\vrule}} 
+\hline
+Orientation                             & WWR                                      & Glass ID                                & Aspect Ratio                          & Overhang profile angle                  \\ 
+\hline
+\rowcolor[rgb]{0.918,0.945,0.867} 0     & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.05} & G1                                      & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{2} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{17} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.14} & G2                                      & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{7} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{34} & {\cellcolor[rgb]{0.918,0.945,0.867}}0.23 & G3                                      & {\cellcolor[rgb]{0.918,0.945,0.867}}3 & {\cellcolor[rgb]{0.918,0.945,0.867}}12  \\ 
+\hline
+{\cellcolor[rgb]{0.918,0.945,0.867}}51  & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.33} & {\cellcolor[rgb]{0.918,0.945,0.867}}G4  & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.0]{4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{18} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{68} & {\cellcolor[rgb]{0.918,0.945,0.867}}0.42 & G5                                      & {\cellcolor[rgb]{0.918,0.945,0.867}}5 & {\cellcolor[rgb]{0.918,0.945,0.867}}23  \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{85} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.52} & G6                                      & ~                                     & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{28} \\ 
+\hline
+{\cellcolor[rgb]{0.918,0.945,0.867}}102 & {\cellcolor[rgb]{0.918,0.945,0.867}}0.61 & {\cellcolor[rgb]{0.918,0.945,0.867}}G7  & ~                                     & {\cellcolor[rgb]{0.918,0.945,0.867}}34  \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{119} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.71} & G8                                      & ~                                     & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{39} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{136} & {\cellcolor[rgb]{0.918,0.945,0.867}}0.8  & G9                                      & ~                                     & {\cellcolor[rgb]{0.918,0.945,0.867}}45  \\ 
+\hline
+{\cellcolor[rgb]{0.918,0.945,0.867}}153 & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.9} & {\cellcolor[rgb]{0.918,0.945,0.867}}G10 & ~                                     & ~                                       \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{170} & ~                                        & {\cellcolor[rgb]{0.918,0.945,0.867}}G11 & ~                                     & ~                                       \\ 
+\hline
+~                                       & ~                                        & G12                                     & ~                                     & ~                                       \\ 
+\hline
+~                                       & ~                                        & G13                                     & ~                                     & ~                                       \\ 
+\hline
+~                                       & ~                                        & {\cellcolor[rgb]{0.918,0.945,0.867}}G14 & ~                                     & ~                                       \\ 
+\hline
+~                                       & ~                                        & G15                                     & ~                                     & ~                                       \\ 
+\hline
+~                                       & ~                                        & G16                                     & ~                                     & ~                                       \\ 
+\hline
+~                                       & ~                                        & {\cellcolor[rgb]{0.918,0.945,0.867}}G17 & ~                                     & ~                                       \\ 
+\hline
+~                                       & ~                                        & G18                                     & ~                                     & ~                                       \\ 
+\hline
+~                                       & ~                                        & G19                                     & ~                                     & ~                                       \\ 
+\hline
+~                                       & ~                                        & {\cellcolor[rgb]{0.918,0.945,0.867}}G20 & ~                                     & ~                                       \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+%Table~\ref{tab:3-4} Selected input values for training
+%
+%Orientation
+%
+%WWR
+%
+%Glass ID
+%
+%Aspect Ratio
+%
+%Overhang profile angle
+%
+%0
+%
+%0.05
+%
+%G1
+%
+%1
+%
+%2
+%
+%17
+%
+%0.14
+%
+%G2
+%
+%2
+%
+%7
+%
+%34
+%
+%0.23
+%
+%G3
+%
+%3
+%
+%12
+%
+%51
+%
+%0.33
+%
+%G4
+%
+%4
+%
+%18
+%
+%68
+%
+%0.42
+%
+%G5
+%
+%5
+%
+%23
+%
+%85
+%
+%0.52
+%
+%G6
+%
+% 
+%
+%28
+%
+%102
+%
+%0.61
+%
+%G7
+%
+% 
+%
+%34
+%
+%119
+%
+%0.71
+%
+%G8
+%
+% 
+%
+%39
+%
+%136
+%
+%0.8
+%
+%G9
+%
+% 
+%
+%45
+%
+%153
+%
+%0.9
+%
+%G10
+%
+% 
+%
+% 
+%
+%170
+%
+% 
+%
+%G11
+%
+% 
+%
+% 
+%
+% 
+%
+% 
+%
+%G12
+%
+% 
+%
+% 
+%
+% 
+%
+% 
+%
+%G13
+%
+% 
+%
+% 
+%
+% 
+%
+% 
+%
+%G14
+%
+% 
+%
+% 
+%
+% 
+%
+% 
+%
+%G15
+%
+% 
+%
+% 
+%
+% 
+%
+% 
+%
+%G16
+%
+% 
+%
+% 
+%
+% 
+%
+% 
+%
+%G17
+%
+% 
+%
+% 
+%
+% 
+%
+% 
+%
+%G18
+%
+% 
+%
+% 
+%
+% 
+%
+% 
+%
+%G19
+%
+% 
+%
+% 
+%
+% 
+%
+% 
+%
+%G20
+%
+% 
+
+\subsubsection{Results}
+
+
+Various results for the domain knowledge based sampling, followed by the regression are documented in this section. Approximately 2.5\% of the total input combinations are sampled and simulated for generating training dataset for Jaipur. Annual energy consumption is estimated for the rest of the samples. A comparison of MAPE and R2 values of SVR and kNN algorithms, for testing data can be seen in Table~\ref{tab:3-5}. Residual plots for SVR and kNN algorithms are shown in Figure~\ref{fig:f3_5} and ~\ref{fig:f3_6} respectively.
+
+\begin{center}
+\begin{table}[h]
+\caption{Mean Absolute Percentage Error (MAPE) and R2 for Jaipur}
+\label{tab:3-5}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}l!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}} 
+\hline
+\multirow{2}{*}{Algorithm} & \multicolumn{2}{l!{\color{black}\vrule}}{Training} & \multicolumn{2}{l!{\color{black}\vrule}}{Testing}  \\ 
+\cline{2-5}
+                           & MAPE  & R2                                         & MAPE & R2                                          \\ 
+\hline
+SVR (RBF)                  & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.244} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.99} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.30} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.997} \\ 
+\hline
+KNN                        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.61} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.98} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.88} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.97} \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+% Table~\ref{tab:3-5} Mean Absolute Percentage Error (MAPE) and R2 for Jaipur
+%
+%Algorithm
+%
+%Training
+%
+%Testing
+%
+%MAPE
+%
+%R2
+%
+%MAPE
+%
+%R2
+%
+%SVR (RBF)
+%
+%0.244
+%
+%0.99
+%
+%0.30
+%
+%0.997
+%
+%KNN
+%
+%0.61
+%
+%0.98
+%
+%0.88
+%
+%0.97
+
+
+
+Estimated values of EPI (kWh/m2.year)
+
+ \begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/3_5.png}
+\caption{   Residual plot for SVR, Jaipur}
+\label{fig:3-5}
+\label{fig:f3_5}
+\end{figure}
+%
+%Figure~\ref{fig:3-5}  Residual plot for SVR, Jaipur
+
+
+Estimated values of EPI (kWh/m2.year)
+ \begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/3_6.png}
+\caption{  Residual plot for kNN, Jaipur}
+\label{fig:3-6}
+\label{fig:f3_6}
+\end{figure}
+%Figure~\ref{fig:3-6}  Residual plot for kNN, Jaipur
+
+\subsection{Hyderabad}
+
+
+A hypothetical office building with a floor area of 1000 m2 located in Hyderabad has been considered. The climate of Hyderabad (17.3850°N, 78.4867°E) is a tropical wet and dry climate bordering on a hot semi-arid climate \cite{Kottek2006}. Buildings situated in the Hyderabad climate require cooling in the summer months. The user inputs are shown in Table~\ref{tab:3-6} and Table~\ref{tab:3-7}. Unlike Jaipur, for a climate like Hyderabad, there are only cooling requirements. It can be noticed that the total number of input combinations that would require energy simulation to be 100000.
+
+\begin{center}
+\begin{table}[h]
+\caption{Input parameters for the case study}
+\label{tab:3-6}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}l!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}} 
+\hline
+Parameter              & Minimum Value & Maximum Value & No. of values including min and max  \\ 
+\hline
+Aspect
+  Ratio         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{10} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{10} \\ 
+\hline
+Orientation
+  (Degree) & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{0} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{180} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{10} \\ 
+\hline
+Overhang
+  (Degree)    & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{45} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{10} \\ 
+\hline
+WWR
+  (\%)             & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{10} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{90} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{10} \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+%
+%Table~\ref{tab:3-6}  Input parameters for the case study
+%
+%Parameter
+%
+%Minimum Value
+%
+%Maximum Value
+%
+%No. of values including min and max
+%
+%Aspect Ratio
+%
+%1
+%
+%10
+%
+%10
+%
+%Orientation (Degree)
+%
+%0
+%
+%180
+%
+%10
+%
+%Overhang (Degree)
+%
+%1
+%
+%45
+%
+%10
+%
+%WWR (%)
+%
+%10
+%
+%90
+%
+%10
+
+\begin{center}
+\begin{table}[h]
+\caption{ Glass parameters for the case study}
+\label{tab:3-7}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}l!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}} 
+\hline
+Glass
+  ID & U-value
+  (W.m-2.K-1) & SHGC & VLT   \\ 
+\hline
+G1         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.50} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.26} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.5} \\ 
+\hline
+G2         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.59} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.24} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.4} \\ 
+\hline
+G3         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.50} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.32} \\ 
+\hline
+G4         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.68} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.44} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.7} \\ 
+\hline
+G5         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.83} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.57} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.71} \\ 
+\hline
+G6         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.81} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.57} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.7} \\ 
+\hline
+G7         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{6.31} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.72} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.82} \\ 
+\hline
+G8         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.56} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.78} \\ 
+\hline
+G9         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{6.17} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.81} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.88} \\ 
+\hline
+G10        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.58} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.82} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.83} \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+%
+%Table~\ref{tab:3-7}  Glass parameters for the case study
+%
+%Glass
+%
+%ID
+%
+%U-value
+%
+%(W.m-2.K-1)
+%
+%SHGC
+%
+%VLT
+%
+%G1
+%
+%1.50
+%
+%0.26
+%
+%0.5
+%
+%G2
+%
+%1.59
+%
+%0.24
+%
+%0.4
+%
+%G3
+%
+%1.50
+%
+%0.2
+%
+%0.32
+%
+%G4
+%
+%1.68
+%
+%0.44
+%
+%0.7
+%
+%G5
+%
+%1.83
+%
+%0.57
+%
+%0.71
+%
+%G6
+%
+%1.81
+%
+%0.57
+%
+%0.7
+%
+%G7
+%
+%6.31
+%
+%0.72
+%
+%0.82
+%
+%G8
+%
+%2.56
+%
+%0.7
+%
+%0.78
+%
+%G9
+%
+%6.17
+%
+%0.81
+%
+%0.88
+%
+%G10
+%
+%2.58
+%
+%0.82
+%
+%0.83
+
+\subsubsection{Data selection for training}
+
+
+Based on the experience of building science, domain samples were selected. Table~\ref{tab:3-8} shows the different input combinations considered for training datasets in Hyderabad. The cells input values considered are highlighted. It can be observed that (4x6x6x4x4) 2304 (2.3\%) input combinations for Hyderabad.  Other values are selected with an equal gap.
+\begin{center}
+\begin{table}[h]
+\caption{ Selected input values for training}
+\label{tab:3-8}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}l!{\color{black}\vrule}l!{\color{black}\vrule}l!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}} 
+\hline
+Orientation                           & WWR                                      & Glass ID                               & Aspect Ratio & Overhang profile angle  \\ 
+\hline
+\rowcolor[rgb]{0.918,0.945,0.867} 0   & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.05} & G1                                     & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{2} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{20} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.14} & G2                                     & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{6} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{40} & {\cellcolor[rgb]{0.918,0.945,0.867}}0.23 & {\cellcolor[rgb]{0.918,0.945,0.867}}G3 & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{11} \\ 
+\hline
+\rowcolor[rgb]{0.918,0.945,0.867} 60  & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.33} & G4                                     & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{16} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{80} & {\cellcolor[rgb]{0.918,0.945,0.867}}0.42 & {\cellcolor[rgb]{0.918,0.945,0.867}}G5 & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{21} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{100} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.52} & G6                                     & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{6} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{25} \\ 
+\hline
+\rowcolor[rgb]{0.918,0.945,0.867} 120 & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.61} & G7                                     & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{7} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{30} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{140} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.71} & G8                                     & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{8} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{35} \\ 
+\hline
+\raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{160} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.8} & G9                                     & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{9} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{40} \\ 
+\hline
+\rowcolor[rgb]{0.918,0.945,0.867} 180 & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.9} & G10                                    & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{10} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{45} \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+%Table~\ref{tab:3-8} Selected input values for training
+%
+%Orientation
+%
+%WWR
+%
+%Glass ID
+%
+%Aspect Ratio
+%
+%Overhang profile angle
+%
+%0
+%
+%0.05
+%
+%G1
+%
+%1
+%
+%2
+%
+%20
+%
+%0.14
+%
+%G2
+%
+%2
+%
+%6
+%
+%40
+%
+%0.23
+%
+%G3
+%
+%3
+%
+%11
+%
+%60
+%
+%0.33
+%
+%G4
+%
+%4
+%
+%16
+%
+%80
+%
+%0.42
+%
+%G5
+%
+%5
+%
+%21
+%
+%100
+%
+%0.52
+%
+%G6
+%
+%6
+%
+%25
+%
+%120
+%
+%0.61
+%
+%G7
+%
+%7
+%
+%30
+%
+%140
+%
+%0.71
+%
+%G8
+%
+%8
+%
+%35
+%
+%160
+%
+%0.8
+%
+%G9
+%
+%9
+%
+%40
+%
+%180
+%
+%0.9
+%
+%G10
+%
+%10
+%
+%45
+
+
+\subsubsection{Results}
+
+
+Various results for the domain knowledge based sampling, followed by regression are documented in this section. 2.3\% of the total input combinations are sampled and simulated for generating training dataset for Hyderabad.  A comparison of MAPE and R2 values of SVR and kNN algorithms, for testing data can be seen in Table~\ref{tab:3-9}. Residual plots for SVR and kNN algorithms are shown in Figure~\ref{fig:f3_7} and ~\ref{fig:f3_8} respectively.
+
+
+\begin{center}
+\begin{table}[h]
+\caption{Mean Absolute Percentage Error (MAPE) and R2 for Hyderabad}
+\label{tab:3-9}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}l!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}} 
+\hline
+\multirow{2}{*}{Algorithm} & \multicolumn{2}{l!{\color{black}\vrule}}{Training} & \multicolumn{2}{l!{\color{black}\vrule}}{Testing}  \\ 
+\cline{2-5}
+                           & MAPE & R2                                          & MAPE & R2                                          \\ 
+\hline
+SVR (RBF)                  & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.69} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.9} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.90} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.9} \\ 
+\hline
+KNN                        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.79} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.965} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.94} \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+%
+%Table~\ref{tab:3-9} Mean Absolute Percentage Error (MAPE) and R2 for Hyderabad
+%
+%Algorithm
+%
+%Training
+%
+%Testing
+%
+%MAPE
+%
+%R2
+%
+%MAPE
+%
+%R2
+%
+%SVR (RBF)
+%
+%0.69
+%
+%0.9
+%
+%0.90
+%
+%0.9
+%
+%KNN
+%
+%1.79
+%
+%0.965
+%
+%2.3
+%
+%0.94
+
+
+
+Estimated values of EPI (kWh/m2.year)
+ \begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/3_7.png}
+\caption{   Residual plot for SVR, Hyderabad}
+\label{fig:3-7}
+\label{fig:f3_7}
+\end{figure}
+%Figure~\ref{fig:3-7}  Residual plot for SVR, Hyderabad
+
+
+Estimated values of EPI (kWh/m2.year)
+ \begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/3_8.png}
+\caption{  Residual plot for kNN, Hyderabad}
+\label{fig:3-8}
+\label{fig:f3_8}
+\end{figure}
+%Figure~\ref{fig:3-8}  Residual plot for kNN, Hyderabad
+
+\subsection{Comparison of results for both cities}
+
+
+It can be seen from Table~\ref{tab:3-10} that SVR performed better for Jaipur and Hyderabad with R2 values of 0.997 and 0.9 respectively. Table~\ref{tab:3-11} shows the proportion of points falling within various error intervals. It can be seen that for both the cities, SVR accurately estimated the results with the error is less than 3\% for 97.75\% test data. Using any of these two methods, a speed gain of approximately 40 times can be achieved. 
+
+\begin{center}
+\begin{table}[h]
+\caption{Comparison for Mean Absolute Percentage Error (MAPE) and R2}
+\label{tab:3-10}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}l!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}} 
+\hline
+\multirow{3}{*}{Algorithm} & \multicolumn{4}{l!{\color{black}\vrule}}{Jaipur}                                                       & \multicolumn{4}{l!{\color{black}\vrule}}{Hyderabad}                                                     \\ 
+\cline{2-9}
+                           & \multicolumn{2}{l!{\color{black}\vrule}}{Training} & \multicolumn{2}{l!{\color{black}\vrule}}{Testing} & \multicolumn{2}{l!{\color{black}\vrule}}{Training} & \multicolumn{2}{l!{\color{black}\vrule}}{Testing}  \\ 
+\cline{2-9}
+                           & MAPE  & R2                                         & MAPE & R2                                         & MAPE & R2                                          & MAPE & R2                                          \\ 
+\hline
+SVR (RBF)                  & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.244} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.99} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.30} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.997} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.69} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.9} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.90} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.9} \\ 
+\hline
+KNN                        & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.61} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.98} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.88} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.97} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{1.79} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.3]{0.965} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{2.3} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.2]{0.94} \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+%Table~\ref{tab:3-10} Comparison for Mean Absolute Percentage Error (MAPE) and R2
+%
+%Algorithm
+%
+%Jaipur
+%
+%Hyderabad
+%
+%Training
+%
+%Testing
+%
+%Training
+%
+%Testing
+%
+%MAPE
+%
+%R2
+%
+%MAPE
+%
+%R2
+%
+%MAPE
+%
+%R2
+%
+%MAPE
+%
+%R2
+%
+%SVR (RBF)
+%
+%0.244
+%
+%0.99
+%
+%0.30
+%
+%0.997
+%
+%0.69
+%
+%0.9
+%
+%0.90
+%
+%0.9
+%
+%KNN
+%
+%0.61
+%
+%0.98
+%
+%0.88
+%
+%0.97
+%
+%1.79
+%
+%0.965
+%
+%2.3
+%
+%0.94
+
+\begin{center}
+\begin{table}[h]
+\caption{Percentage of predictions falling within a given error for both the cities}
+\label{tab:3-11}
+%\footnotesize\rm
+\centering
+\begin{tabular}{!{\color{black}\vrule}l!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}r!{\color{black}\vrule}} 
+\hline
+\multirow{2}{*}{~} & \multicolumn{3}{l!{\color{black}\vrule}}{Jaipur} & \multicolumn{3}{l!{\color{black}\vrule}}{Hyderabad}  \\ 
+\cline{2-7}
+                   & 3\%& 7\%& 10\%& 3\%& 7\%& 10\%\\ 
+\hline
+SVR (RBF kernel)   & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.2]{100} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{100} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{100} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.2]{97.75} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.2]{99.99} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.2]{100} \\ 
+\hline
+kNN                & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.2]{97.24} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{100} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.0]{100} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.2]{72.73} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.2]{94.22} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=3.2]{98.76} \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+%Table~\ref{tab:3-11} Percentage of predictions falling within a given error for both the cities
+%
+% 
+%
+%Jaipur
+%
+%Hyderabad
+%
+%<3%
+%
+%<7%
+%
+%<10%
+%
+%<3%
+%
+%<7%
+%
+%<10%
+%
+%SVR (RBF kernel)
+%
+%100
+%
+%100
+%
+%100
+%
+%97.75
+%
+%99.99
+%
+%100
+%
+%kNN
+%
+%97.24
+%
+%100
+%
+%100
+%
+%72.73
+%
+%94.22
+%
+%98.76
+
+\section{Parallel Computing}
+
+%3.5         Parallel Computing
+To speed up the process of simulations, one can use parallel computing. In this research, parallel computing on cloud resource is used. Different nodes for parallel computing have been created on the cloud. One master node is created to handle the distribution of simulation jobs to different nodes and collate energy simulation results. The process has been developed and tested on Amazon Web Services (AWS) \cite{aws} cloud.
+
+All simulations are performed parallel on the AWS cloud using several instances.  On AWS, each instance consists of CPU, memory, storage, and networking capacity that is required to run the application. The master instance was created using m4.large instance type, and slave instances ~\ref{fig:f3_9} were created with m3.medium machines.
+
+The configurations of AWS machines are shown in Table~\ref{tab:3-12}
+
+ \begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/3_9.png}
+\caption{   AWS slave nodes}
+\label{fig:3-9}
+\label{fig:f3_9}
+\end{figure}
+%Figure~\ref{fig:3-9} AWS slave nodes
+
+\begin{center}
+\begin{table}[h]
+\caption{Available configurations of AWS EC2 machines (adapted from \cite{aws})}
+\label{tab:3-12}
+%\footnotesize\rm
+\centering
+\footnotesize
+\begin{tabular}{|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|p{\dimexpr0.9700\textwidth/7-2\tabcolsep\relax}|} 
+\hline
+Instance Type & vCPU & Memory (GiB) & ~Storage (GB) & Physical Processor    & Clock Speed (GHz) & Cost (\$) for USA West Oregon per Hour  \\ 
+\hline
+t2.nano       & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.2]{0.5} & EBS Only      & Intel Xeon family     & up to 3.3         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.0059} \\ 
+\hline
+t2.micro      & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.2]{1} & EBS Only      & Intel Xeon family     & Up to 3.3         & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.012} \\ 
+\hline
+m4.large      & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.2]{8} & EBS Only      & Intel Xeon E5-2676 v3 & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{2.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.1} \\ 
+\hline
+m4.xlarge     & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.2]{16} & EBS Only      & Intel Xeon E5-2676 v3 & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{2.4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.2} \\ 
+\hline
+m3.medium     & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{1} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.2]{3.75} & 1 x 4 SSD     & Intel Xeon E5-2670 v2 & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{2.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.067} \\ 
+\hline
+m3.large      & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.2]{7.5} & 1 x 32 SSD    & Intel Xeon E5-2670 v2 & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{2.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.133} \\ 
+\hline
+m3.xlarge     & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{4} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.2]{15} & 2 x 40 SSD    & Intel Xeon E5-2670 v2 & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{2.5} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.266} \\ 
+\hline
+c4.xlarge     & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.2]{3.75} & EBS Only      & Intel Xeon E5-2666 v3 & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{2.9} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.4]{0.199} \\ 
+\hline
+c3.large      & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{36} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.2]{60} & EBS Only      & Intel Xeon E5-2666 v3 & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{2.9} & \$0.105                                 \\ 
+\hline
+c3.xlarge     & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.0]{2} & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=2.2]{3.75} & 2 x 16 SSD    & Intel Xeon E5-2680 v2 & \raggedleft\arraybackslash\tablenum[group-minimum-digits=9,table-format=1.1]{2.8} & \$0.21                                  \\
+\hline
+\end{tabular}
+
+\end{table}
+\end{center}
+
+
+%Table~\ref{tab:3-12} Available configurations of AWS EC2 machines (adapted from \cite{aws})
+%
+%Instance Type
+%
+%vCPU
+%
+%Memory (GiB)
+%
+% Storage (GB)
+%
+%Physical Processor
+%
+%Clock Speed (GHz)
+%
+%Cost (\$) for USA West Oregon per Hour
+%
+%t2.nano
+%
+%1
+%
+%0.5
+%
+%EBS Only
+%
+%Intel Xeon family
+%
+%up to 3.3
+%
+%0.0059
+%
+%t2.micro
+%
+%1
+%
+%1
+%
+%EBS Only
+%
+%Intel Xeon family
+%
+%Up to 3.3
+%
+%0.012
+%
+%m4.large
+%
+%2
+%
+%8
+%
+%EBS Only
+%
+%Intel Xeon E5-2676 v3
+%
+%2.4
+%
+%0.1
+%
+%m4.xlarge
+%
+%4
+%
+%16
+%
+%EBS Only
+%
+%Intel Xeon E5-2676 v3
+%
+%2.4
+%
+%0.2
+%
+%m3.medium
+%
+%1
+%
+%3.75
+%
+%1 x 4 SSD
+%
+%Intel Xeon E5-2670 v2
+%
+%2.5
+%
+%0.067
+%
+%m3.large
+%
+%2
+%
+%7.5
+%
+%1 x 32 SSD
+%
+%Intel Xeon E5-2670 v2
+%
+%2.5
+%
+%0.133
+%
+%m3.xlarge
+%
+%4
+%
+%15
+%
+%2 x 40 SSD
+%
+%Intel Xeon E5-2670 v2
+%
+%2.5
+%
+%0.266
+%
+%c4.xlarge
+%
+%2
+%
+%3.75
+%
+%EBS Only
+%
+%Intel Xeon E5-2666 v3
+%
+%2.9
+%
+%0.199
+%
+%c3.large
+%
+%36
+%
+%60
+%
+%EBS Only
+%
+%Intel Xeon E5-2666 v3
+%
+%2.9
+%
+%\$0.105
+%
+%c3.xlarge
+%
+%2
+%
+%3.75
+%
+%2 x 16 SSD
+%
+%Intel Xeon E5-2680 v2
+%
+%2.8
+%
+%\$0.21
+
+
+Initially, slave nodes were created with t2.micro instances for simulations that make use of 100\% of available CPU, and it was noticed that only 10‐15\% of the CPU resources were getting used. Upon reviewing the status of the instances, it was found that CPU performance dropped because instances from the t2 family burst above their CPU baseline for a limited time. How long the CPU can process above baseline depends on the available CPU credit balance. Instances from the t2 micro family earn burst credits when they are operating at or below their baseline. A t2.micro instance starts with 30 burst/CPU credits, and earns 6 CPU credits per hour, with a maximum 144 CPU credit balance. When a t2 instance bursts continuously, burst credits are depleted, and CPU performance will drop back down to its baseline.
+
+Hence it was found that instances from t2 family are not useful for running a large number of parametric simulations. Therefore, M3 and C3 instances were used and it was found that 100\% of the CPU utilisation for simulations with consistent performance can be achieved. CPU utilisation for both t2.micro and m3.large are shown in Figure~\ref{fig:f3_10} and ~\ref{fig:f3_11} respectively.
+
+ \begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/3_10.png}
+\caption{ CPU utilisation of t2.micro instance}
+\label{fig:3-10}
+\label{fig:f3_10}
+\end{figure}
+
+%Figure~\ref{fig:3-10} CPU utilisation of t2.micro instance
+
+
+ \begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/3_11.png}
+\caption{ CPU utilisation of m3.large instance}
+\label{fig:3-11}
+\label{fig:f3_11}
+\end{figure}
+%Figure~\ref{fig:3-11} CPU utilisation of m3.large instance
+
+With AWS cloud, 99,000 simulations were performed in 23 hours using 90 slave nodes, which would have taken about two months to finish the job on a single system.
+
+If there are more nodes available, further speedup is achieved by dividing each annual simulation into 12 monthly simulations \cite{ajawa2014}. Vishal et al. \cite{ajawa2014} showed the use of this method where one simulation is divided into 12 monthly segments \cite{ajawa2014}.  ~\ref{fig:f3_12}Figure~\ref{fig:3-12} shows how the post-synchronisation was done to increase the accuracy of the annual simulation results. The plot of speed gain and runtime is shown in  ~\ref{fig:f3_13}.
+
+
+ \begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/3_12.png}
+\caption{Methodology with post synchronisation (adapted from \cite{ajawa2014})}
+\label{fig:3-12}
+\label{fig:f3_12}
+\end{figure}
+
+
+%Figure~\ref{fig:3-12} Methodology with post synchronisation (adapted from [69])
+
+ 
+ \begin{figure}[h]
+\centering
+\includegraphics[width=0.7\columnwidth]{figures/3_13.png}
+\caption{ Simulation runtime vs speed gain (adapted from \cite{ajawa2014})}
+\label{fig:3-13}
+\label{fig:f3_13}
+\end{figure}
+
+
+%Figure~\ref{fig:3-13} Simulation runtime vs speed gain (adapted from \cite{ajawa2014})
+
+
+\section{Summary}
+
+
+In this chapter, the two methods for speedup of the parametric building energy simulations have been discussed.
+
+In the first method, machine learning techniques were utilised for speedup. In this method, only a few combinations of design parameters were simulated and the rest of them were estimated.  There were two case studies developed for Jaipur and Hyderabad cities. It can be seen that for both the cities, SVR accurately estimated the results. For Hyderabad, the error is less than 3\% for 97.75\% predicted data. For Jaipur, the error is less than 3\% for 100\% predicted data. Using this method, a speed gain of approximately 40 times can be achieved.
+
+In the second method, the use of multiple systems for running parallel simulations using AWS cloud was demonstrated. 
+
+ 
